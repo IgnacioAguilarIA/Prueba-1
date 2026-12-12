@@ -1,0 +1,253 @@
+/* Agenda FICH — E67: búsqueda y asignación de alimentos más sencillas.
+   Todos los selectores quedan limitados al modal de Alimentación. */
+#nutritionOverlay .e67-food-steps {
+  margin: 2px 0 12px;
+  padding: 10px 11px;
+  border: 1px solid rgba(96, 165, 250, .18);
+  border-radius: 13px;
+  background: rgba(59, 130, 246, .055);
+}
+#nutritionOverlay .e67-food-steps ol {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+#nutritionOverlay .e67-food-steps li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  color: #94a3b8;
+  font-size: .73rem;
+  line-height: 1.25;
+}
+#nutritionOverlay .e67-food-steps li > span {
+  display: grid;
+  place-items: center;
+  flex: 0 0 25px;
+  width: 25px;
+  height: 25px;
+  border: 1px solid rgba(148, 163, 184, .25);
+  border-radius: 50%;
+  font-size: .7rem;
+  font-weight: 900;
+}
+#nutritionOverlay .e67-food-steps li strong { min-width: 0; font-weight: 750; }
+#nutritionOverlay .e67-food-steps li[data-state="current"] { color: #bfdbfe; }
+#nutritionOverlay .e67-food-steps li[data-state="current"] > span {
+  color: #fff;
+  background: #2563eb;
+  border-color: #60a5fa;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, .14);
+}
+#nutritionOverlay .e67-food-steps li[data-state="complete"] { color: #86efac; }
+#nutritionOverlay .e67-food-steps li[data-state="complete"] > span {
+  color: #052e16;
+  background: #86efac;
+  border-color: #4ade80;
+}
+#nutritionOverlay .e67-food-steps-status {
+  margin: 7px 1px 0;
+  color: #a8b8cf;
+  font-size: .72rem;
+  line-height: 1.35;
+}
+#nutritionOverlay .e67-food-search-hint {
+  margin: -3px 1px 2px;
+  color: #9eacc1;
+  font-size: .75rem;
+  line-height: 1.45;
+}
+#nutritionOverlay .nutrition-food-catalog-find {
+  min-width: 142px;
+  white-space: normal;
+}
+#nutritionOverlay .e67-food-disclosure {
+  min-width: 0;
+  margin: 0;
+  border: 1px solid rgba(148, 163, 184, .17);
+  border-radius: 12px;
+  background: rgba(148, 163, 184, .035);
+}
+#nutritionOverlay .e67-food-disclosure + .e67-food-disclosure { margin-top: 7px; }
+#nutritionOverlay .e67-food-disclosure > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 48px;
+  padding: 9px 11px;
+  color: inherit;
+  cursor: pointer;
+  list-style: none;
+}
+#nutritionOverlay .e67-food-disclosure > summary::-webkit-details-marker { display: none; }
+#nutritionOverlay .e67-food-disclosure > summary:focus-visible {
+  outline: 3px solid #60a5fa;
+  outline-offset: 2px;
+  border-radius: 10px;
+}
+#nutritionOverlay .e67-food-disclosure-copy { display: grid; gap: 3px; min-width: 0; }
+#nutritionOverlay .e67-food-disclosure-copy strong { font-size: .78rem; line-height: 1.3; font-weight: 850; }
+#nutritionOverlay .e67-food-disclosure-copy small { color: #94a3b8; font-size: .68rem; line-height: 1.35; }
+#nutritionOverlay .e67-food-disclosure-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 25px;
+  width: 25px;
+  height: 25px;
+  border: 1px solid rgba(96, 165, 250, .22);
+  border-radius: 8px;
+  color: #93c5fd;
+  font-size: 1rem;
+  font-weight: 800;
+}
+#nutritionOverlay .e67-food-disclosure[open] > summary { border-bottom: 1px solid rgba(148, 163, 184, .13); }
+#nutritionOverlay .e67-food-disclosure[open] .e67-food-disclosure-icon { font-size: 0; }
+#nutritionOverlay .e67-food-disclosure[open] .e67-food-disclosure-icon::before { content: '−'; font-size: 1rem; }
+#nutritionOverlay .e67-food-disclosure-body { min-width: 0; padding: 9px; }
+#nutritionOverlay .e67-food-disclosure-quick-access .nutrition-food-quick-access {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+#nutritionOverlay .e67-food-disclosure-custom-foods .nutrition-advanced-catalog-actions {
+  display: flex;
+  align-items: stretch;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+}
+#nutritionOverlay .e67-food-disclosure-custom-foods .nutrition-advanced-catalog-actions-buttons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+#nutritionOverlay .e67-food-disclosure-custom-foods .nutrition-advanced-secondary {
+  min-width: 0;
+  min-height: 40px;
+  padding: 8px 10px;
+  white-space: normal;
+  line-height: 1.3;
+}
+#nutritionOverlay .e67-food-disclosure-custom-foods .nutrition-advanced-catalog-actions > span {
+  text-align: left;
+  font-size: .68rem;
+}
+#nutritionOverlay .nutrition-food-catalog-results:empty { display: none; }
+#nutritionOverlay .nutrition-food-result {
+  position: relative;
+  padding-bottom: 39px;
+  min-height: 136px;
+  text-align: left;
+}
+#nutritionOverlay .nutrition-food-result::after {
+  content: 'Elegir este alimento  →';
+  position: absolute;
+  left: 11px;
+  right: 11px;
+  bottom: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-height: 25px;
+  color: #93c5fd;
+  font-size: .72rem;
+  font-weight: 850;
+}
+#nutritionOverlay .nutrition-food-result:focus-visible {
+  outline: 3px solid #60a5fa;
+  outline-offset: 2px;
+}
+#nutritionOverlay .nutrition-food-catalog-qty > .e67-food-disclosure-quantity {
+  grid-column: 1 / -1;
+  margin-top: 2px;
+}
+#nutritionOverlay .e67-food-disclosure-quantity .e67-food-disclosure-body {
+  display: grid;
+  gap: 8px;
+  padding: 9px 10px 10px;
+}
+#nutritionOverlay .e67-food-disclosure-quantity .nutrition-food-preparation-field { margin: 0; }
+#nutritionOverlay .e67-food-disclosure-quantity .nutrition-food-preparation-field label {
+  display: block;
+  margin: 0 0 5px;
+  font-size: .75rem;
+}
+#nutritionOverlay .e67-food-disclosure-quantity .e67-food-quantity-note {
+  display: block;
+  margin: 0;
+  color: #94a3b8;
+  font-size: .69rem;
+  line-height: 1.45;
+}
+#nutritionOverlay .nutrition-food-catalog-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+#nutritionOverlay .nutrition-food-catalog-actions .nutrition-food-apply {
+  grid-column: 1;
+  grid-row: 1;
+  min-height: 48px;
+  font-size: .9rem;
+  font-weight: 900;
+}
+#nutritionOverlay .nutrition-food-catalog-actions .e67-food-disclosure-saved-actions {
+  grid-column: 1;
+  grid-row: 2;
+}
+#nutritionOverlay .e67-food-saved-actions-body {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+#nutritionOverlay .e67-food-saved-actions-body > button {
+  min-width: 0;
+  min-height: 40px;
+  margin: 0;
+  font-size: .73rem;
+  line-height: 1.3;
+  white-space: normal;
+}
+body.light #nutritionOverlay .e67-food-steps {
+  background: #f8fbff;
+  border-color: #dbeafe;
+}
+body.light #nutritionOverlay .e67-food-steps li { color: #64748b; }
+body.light #nutritionOverlay .e67-food-steps li[data-state="current"] { color: #1d4ed8; }
+body.light #nutritionOverlay .e67-food-steps li[data-state="complete"] { color: #166534; }
+body.light #nutritionOverlay .e67-food-steps-status,
+body.light #nutritionOverlay .e67-food-search-hint { color: #64748b; }
+body.light #nutritionOverlay .e67-food-disclosure { background: #fff; border-color: #dbe3ee; }
+body.light #nutritionOverlay .e67-food-disclosure-copy small { color: #64748b; }
+body.light #nutritionOverlay .e67-food-disclosure-icon { color: #1d4ed8; border-color: #bfdbfe; }
+body.light #nutritionOverlay .nutrition-food-result::after { color: #1d4ed8; }
+body.light #nutritionOverlay .e67-food-disclosure-quantity .e67-food-disclosure-body > small { color: #64748b; }
+@media (max-width: 600px) {
+  #nutritionOverlay .e67-food-steps { padding: 9px; }
+  #nutritionOverlay .e67-food-steps ol { gap: 4px; }
+  #nutritionOverlay .e67-food-steps li { align-items: flex-start; flex-direction: column; gap: 4px; font-size: .68rem; }
+  #nutritionOverlay .e67-food-steps li > span { flex-basis: 24px; width: 24px; height: 24px; }
+  #nutritionOverlay .nutrition-food-catalog-find { width: 100%; min-height: 44px; }
+  #nutritionOverlay .e67-food-disclosure-custom-foods .nutrition-advanced-catalog-actions-buttons { grid-template-columns: minmax(0, 1fr); }
+  #nutritionOverlay .e67-food-saved-actions-body { grid-template-columns: minmax(0, 1fr); }
+  #nutritionOverlay .nutrition-food-result { min-height: 0; padding-bottom: 39px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #nutritionOverlay .e67-food-disclosure,
+  #nutritionOverlay .nutrition-food-result { transition: none !important; }
+}
+@media (forced-colors: active) {
+  #nutritionOverlay .e67-food-steps,
+  #nutritionOverlay .e67-food-disclosure,
+  #nutritionOverlay .nutrition-food-result { border: 1px solid CanvasText; }
+  #nutritionOverlay .e67-food-steps li[data-state="current"] > span,
+  #nutritionOverlay .e67-food-steps li[data-state="complete"] > span,
+  #nutritionOverlay .e67-food-disclosure > summary:focus-visible,
+  #nutritionOverlay .nutrition-food-result:focus-visible { outline: 2px solid Highlight; }
+}

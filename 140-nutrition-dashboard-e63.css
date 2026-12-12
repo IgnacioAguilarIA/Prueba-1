@@ -1,0 +1,399 @@
+/* AgendaFICH — E63: jerarquía visual y navegación del panel principal de Alimentación.
+   Capa exclusivamente visual. No modifica datos, eventos, botones ni lógica de otras secciones. */
+
+#nutritionPanel {
+  --n63-card-radius: 18px;
+  --n63-soft-border: color-mix(in srgb, var(--n11-border, #2b3b53) 88%, transparent);
+  --n63-panel-surface: color-mix(in srgb, var(--n11-surface, #152238) 92%, transparent);
+  --n63-panel-muted: var(--n11-muted, #a4b2c7);
+}
+
+/* Cabecera: la acción principal queda clara y las herramientas siguen siendo secundarias. */
+#nutritionPanel .nutrition-head {
+  align-items: flex-end;
+  gap: 18px 28px;
+  padding-bottom: 20px;
+  margin-bottom: 17px;
+  border-bottom-color: var(--n63-soft-border);
+}
+#nutritionPanel .nutrition-head > div:first-child {
+  flex: 1 1 330px;
+  min-width: 0;
+}
+#nutritionPanel .nutrition-head h2 {
+  letter-spacing: -.042em;
+  text-wrap: balance;
+}
+#nutritionPanel .nutrition-head p {
+  max-width: 58ch;
+}
+#nutritionPanel .nutrition-actions {
+  gap: 8px;
+}
+#nutritionPanel .nutrition-actions > button {
+  min-height: 44px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, .045);
+}
+#nutritionPanel .nutrition-actions #addMealBtn {
+  min-width: 154px;
+  box-shadow: 0 8px 18px rgba(37, 99, 235, .2);
+}
+
+/* La sincronización se mantiene informativa: visible, compacta y sin competir con el resumen. */
+#nutritionPanel .nutrition-sync-status {
+  min-height: 34px;
+  margin-bottom: 14px;
+  padding: 7px 11px;
+  border-radius: 11px;
+  font-size: .72rem;
+  line-height: 1.4;
+}
+
+/* Resumen diario: fecha/estado a la izquierda y progreso a la derecha en escritorio. */
+#nutritionPanel .nutrition-day-summary {
+  margin-bottom: 17px;
+  padding: clamp(16px, 2vw, 23px);
+  border-radius: 21px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .075), inset 0 1px 0 rgba(255, 255, 255, .035);
+}
+#nutritionPanel .nutrition-day-summary-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(245px, 310px);
+  align-items: center;
+  gap: 20px 28px;
+  margin-bottom: 17px;
+}
+#nutritionPanel .nutrition-day-summary-head > div:first-child {
+  display: grid;
+  justify-items: start;
+  align-content: center;
+  min-width: 0;
+  gap: 5px;
+}
+#nutritionPanel .nutrition-summary-kicker {
+  margin: 0;
+  font-size: .64rem;
+  letter-spacing: .13em;
+}
+#nutritionPanel .nutrition-day-summary-head strong {
+  margin: 0;
+  font-size: clamp(1.4rem, 2.2vw, 1.9rem);
+  line-height: 1.16;
+  text-wrap: balance;
+}
+#nutritionPanel #nutritionSummaryMeals {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 30px;
+  margin: 3px 0 0;
+  padding: 5px 10px;
+  border: 1px solid var(--n63-soft-border);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--n11-surface, #152238) 70%, transparent);
+  color: var(--n11-muted, #a4b2c7);
+  font-size: .72rem;
+  font-weight: 720;
+  line-height: 1.35;
+  white-space: normal;
+}
+#nutritionPanel .nutrition-day-summary-head .nutrition-summary-progresses {
+  display: grid;
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  flex: initial;
+  gap: 12px;
+  padding: 13px 14px;
+  border: 1px solid var(--n63-soft-border);
+  border-radius: 15px;
+  background: color-mix(in srgb, var(--n11-surface, #152238) 68%, transparent);
+}
+#nutritionPanel .nutrition-summary-progress-row {
+  display: grid;
+  grid-template-columns: 82px minmax(0, 1fr);
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+#nutritionPanel .nutrition-summary-progress-row small {
+  color: var(--n11-muted, #a4b2c7);
+  font-size: .63rem;
+  font-weight: 850;
+  letter-spacing: .095em;
+  white-space: nowrap;
+}
+#nutritionPanel .nutrition-summary-progress {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  height: 9px;
+  border: 1px solid color-mix(in srgb, var(--n11-border, #2b3b53) 80%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--n11-muted, #a4b2c7) 15%, transparent);
+}
+#nutritionPanel .nutrition-summary-progress span {
+  min-width: 0;
+  border-radius: inherit;
+  transition: width .22s ease;
+}
+
+/* Al desplegar el detalle, planificado y consumido se leen como dos paneles paralelos. */
+#nutritionPanel .e13-nutrition-details .e13-disclosure-body {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 12px;
+}
+#nutritionPanel .e13-nutrition-details .nutrition-summary-block {
+  min-width: 0;
+  margin: 0;
+  padding: 13px;
+  border-radius: 15px;
+}
+#nutritionPanel .e13-nutrition-details .nutrition-summary-block + .nutrition-summary-block {
+  margin-top: 0;
+}
+#nutritionPanel .nutrition-summary-block-title {
+  min-height: 2.7em;
+  margin-bottom: 10px;
+  font-size: .72rem;
+}
+#nutritionPanel .nutrition-summary-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+#nutritionPanel .nutrition-summary-metric {
+  min-height: 68px;
+  padding: 10px 11px;
+  border-radius: 12px;
+}
+#nutritionPanel .nutrition-summary-metric > span {
+  font-size: .68rem;
+  line-height: 1.35;
+}
+#nutritionPanel .nutrition-summary-metric strong {
+  font-size: clamp(.98rem, 1.2vw, 1.12rem);
+}
+
+/* Selector semanal: siete días claros, sin modificar el contenido de sus botones. */
+#nutritionPanel #nutritionDays {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0 0 15px;
+  padding: 10px;
+  border: 1px solid var(--n63-soft-border);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--n11-surface-soft, #121f32) 78%, transparent);
+}
+#nutritionPanel #nutritionDays .workout-day-btn {
+  min-width: 0;
+  min-height: 46px;
+  padding: 9px 7px;
+  border-radius: 11px;
+  box-shadow: none;
+  overflow-wrap: anywhere;
+}
+#nutritionPanel #nutritionDays .workout-day-btn.active {
+  box-shadow: 0 5px 13px rgba(37, 99, 235, .18);
+}
+
+/* Objetivos: un bloque secundario pero fácil de encontrar y de entender. */
+#nutritionPanel .e13-goals-details {
+  margin-bottom: 15px;
+  border: 1px solid var(--n63-soft-border);
+  border-radius: 15px;
+  background: var(--n63-panel-surface);
+  overflow: clip;
+}
+#nutritionPanel .e13-goals-details > summary {
+  min-height: 52px;
+  padding: 10px 13px;
+  gap: 4px 10px;
+}
+#nutritionPanel .e13-goals-details > summary .e13-disclosure-title {
+  font-size: .82rem;
+}
+#nutritionPanel .e13-goals-details > summary .e13-disclosure-subtitle {
+  font-size: .7rem;
+}
+#nutritionPanel .e13-goals-details .e13-disclosure-body {
+  padding: 0 13px 13px;
+}
+#nutritionPanel .e13-goals-details #nutritionGoals {
+  gap: 9px;
+}
+#nutritionPanel .e13-goals-details .goal-card {
+  min-height: 96px;
+  border-radius: 13px;
+}
+
+/* Los tipos de comida mantienen el desplazamiento táctil, con una selección más legible. */
+#nutritionPanel .e13-meal-tabs-hint {
+  margin: 7px 2px 8px;
+}
+#nutritionPanel #mealTabs {
+  gap: 8px;
+  margin-bottom: 13px;
+}
+#nutritionPanel #mealTabs .meal-tab {
+  min-height: 46px;
+  border-radius: 12px;
+}
+
+/* La guía inicial se integra con el panel sin alterar su botón ni su comportamiento. */
+#nutritionPanel .e13-first-use {
+  margin-top: 9px;
+  border-radius: 16px;
+  box-shadow: 0 7px 18px rgba(0, 0, 0, .045);
+}
+
+body.light #nutritionPanel #nutritionDays {
+  border-color: #dce5ef;
+  background: #f3f7fc;
+}
+body.light #nutritionPanel #nutritionDays .workout-day-btn:not(.active) {
+  background: #fff;
+  color: #52647b;
+  border-color: #d9e3ef;
+}
+body.light #nutritionPanel .nutrition-day-summary-head .nutrition-summary-progresses {
+  border-color: #dce6f1;
+  background: rgba(255, 255, 255, .75);
+}
+body.light #nutritionPanel #nutritionSummaryMeals {
+  border-color: #dce6f1;
+  background: rgba(255, 255, 255, .76);
+  color: #50627a;
+}
+body.light #nutritionPanel .e13-goals-details {
+  border-color: #dce5ef;
+  background: #fff;
+}
+
+@media (min-width: 1100px) {
+  #nutritionPanel .e13-nutrition-details .nutrition-summary-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 701px) and (max-width: 900px) {
+  #nutritionPanel .nutrition-day-summary-head {
+    grid-template-columns: minmax(0, 1fr) minmax(210px, 260px);
+    gap: 15px;
+  }
+  #nutritionPanel .e13-nutrition-details .e13-disclosure-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #nutritionPanel #nutritionDays {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (max-width: 700px) {
+  #nutritionPanel .nutrition-head {
+    padding-bottom: 15px;
+    margin-bottom: 12px;
+    gap: 12px;
+  }
+  #nutritionPanel .nutrition-actions #addMealBtn {
+    min-width: 0;
+  }
+  #nutritionPanel .nutrition-sync-status {
+    margin-bottom: 12px;
+  }
+  #nutritionPanel .nutrition-day-summary {
+    padding: 14px;
+    border-radius: 18px;
+  }
+  #nutritionPanel .nutrition-day-summary-head {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  #nutritionPanel .nutrition-day-summary-head strong {
+    font-size: 1.38rem;
+  }
+  #nutritionPanel #nutritionSummaryMeals {
+    width: fit-content;
+    border-radius: 10px;
+  }
+  #nutritionPanel .nutrition-day-summary-head .nutrition-summary-progresses {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    padding: 11px;
+  }
+  #nutritionPanel .nutrition-summary-progress-row {
+    grid-template-columns: 78px minmax(0, 1fr);
+    gap: 9px;
+  }
+  #nutritionPanel .e13-nutrition-details .e13-disclosure-body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 9px;
+  }
+  #nutritionPanel .e13-nutrition-details .nutrition-summary-block {
+    padding: 11px;
+  }
+  #nutritionPanel .nutrition-summary-block-title {
+    min-height: 0;
+  }
+  #nutritionPanel #nutritionDays {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 7px;
+    padding: 8px;
+    border-radius: 14px;
+  }
+  #nutritionPanel #nutritionDays .workout-day-btn {
+    min-height: 44px;
+    padding: 8px 5px;
+    font-size: .72rem;
+  }
+  #nutritionPanel .e13-goals-details > summary {
+    min-height: 48px;
+  }
+  #nutritionPanel .e13-goals-details .e13-disclosure-body {
+    padding: 0 10px 10px;
+  }
+  #nutritionPanel #nutritionGoals .goal-card {
+    min-height: 88px;
+  }
+}
+@media (max-width: 380px) {
+  #nutritionPanel .nutrition-day-summary-head strong {
+    font-size: 1.25rem;
+  }
+  #nutritionPanel .nutrition-summary-progress-row {
+    grid-template-columns: 72px minmax(0, 1fr);
+    gap: 7px;
+  }
+  #nutritionPanel #nutritionDays {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    padding: 7px;
+  }
+  #nutritionPanel #nutritionDays .workout-day-btn {
+    min-height: 44px;
+    font-size: .7rem;
+  }
+  #nutritionPanel .nutrition-summary-metric {
+    min-height: 66px;
+    padding: 9px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #nutritionPanel .nutrition-summary-progress span,
+  #nutritionPanel #nutritionDays .workout-day-btn,
+  #nutritionPanel #mealTabs .meal-tab {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+@media (forced-colors: active) {
+  #nutritionPanel .nutrition-day-summary,
+  #nutritionPanel #nutritionDays,
+  #nutritionPanel .e13-goals-details,
+  #nutritionPanel .nutrition-summary-metric {
+    border: 1px solid CanvasText;
+  }
+}

@@ -1,0 +1,32 @@
+/* AgendaFICH E51 — handoff seguro del Plan de cocina a compras. */
+.e51-kitchen-shopping-action {
+  min-height: 42px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.nutrition-shopping-source-note-e51 {
+  margin: 0 0 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--border-color, rgba(111, 139, 121, .35));
+  border-radius: 12px;
+  background: var(--surface-muted, rgba(111, 139, 121, .09));
+  color: var(--text-color, inherit);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.nutrition-shopping-review-e27 .nutrition-shopping-review-group-e27 li,
+.nutrition-shopping-review-e27 .nutrition-shopping-review-note-e27,
+.nutrition-shopping-review-e27 .nutrition-shopping-review-warning-e27 {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 620px) {
+  .e51-kitchen-shopping-action { width: 100%; }
+  .nutrition-shopping-source-note-e51 { padding: 10px 11px; font-size: .94rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .e51-kitchen-shopping-action { transition: none !important; }
+}
+@media (forced-colors: active) {
+  .nutrition-shopping-source-note-e51 { border: 1px solid CanvasText; }
+  .e51-kitchen-shopping-action { border: 1px solid ButtonText; }
+}

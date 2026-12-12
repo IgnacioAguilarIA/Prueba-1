@@ -1,0 +1,310 @@
+/* AgendaFICH E87.6 — refinamiento visual del panel diario de Alimentación.
+   Capa exclusivamente visual: no cambia estructura, eventos, datos, cálculos,
+   guardado, sincronización ni los estilos de otras secciones. */
+
+/* Cabecera editorial: título y acción principal quedan agrupados en una superficie clara. */
+#nutritionPanel .nutrition-head {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  align-items: center;
+  gap: 14px 20px;
+  margin: 0 0 14px;
+  padding: 15px clamp(13px, 1.8vw, 19px);
+  border: 1px solid var(--af-color-border);
+  border-radius: 18px;
+  background: linear-gradient(
+    112deg,
+    color-mix(in srgb, var(--af-color-primary-subtle) 68%, var(--af-color-surface)) 0%,
+    var(--af-color-surface) 62%,
+    color-mix(in srgb, var(--af-color-success-bg) 30%, var(--af-color-surface)) 100%
+  );
+  box-shadow: var(--af-shadow-sm);
+}
+
+#nutritionPanel .nutrition-head::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -112px;
+  right: -66px;
+  width: 205px;
+  height: 205px;
+  border: 24px solid color-mix(in srgb, var(--af-color-primary) 7%, transparent);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+#nutritionPanel .nutrition-head > div:first-child,
+#nutritionPanel .nutrition-actions {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+}
+
+#nutritionPanel .nutrition-head > div:first-child {
+  flex: 1 1 310px;
+}
+
+#nutritionPanel .nutrition-head h2 {
+  text-wrap: balance;
+}
+
+#nutritionPanel .nutrition-head p {
+  max-width: 58ch;
+  line-height: 1.5;
+}
+
+#nutritionPanel .nutrition-actions {
+  flex: 0 1 auto;
+  gap: 8px;
+}
+
+#nutritionPanel .nutrition-actions > button,
+#nutritionPanel .nutrition-actions #nutritionMoreTools > summary {
+  min-height: 44px;
+  border-radius: 12px;
+}
+
+#nutritionPanel .nutrition-actions #addMealBtn {
+  min-height: 46px;
+  border-radius: 13px;
+  box-shadow: 0 7px 17px color-mix(in srgb, var(--af-color-primary) 20%, transparent);
+}
+
+/* El estado de sincronización es informativo, pero no compite con la cabecera ni el resumen. */
+#nutritionPanel .nutrition-sync-status {
+  max-width: 100%;
+  margin: 0 0 12px;
+  border-radius: 10px;
+  line-height: 1.4;
+}
+
+/* Resumen diario: cifras alineadas y jerarquía consistente en ambos temas. */
+#nutritionPanel .nutrition-day-summary {
+  margin-bottom: 14px;
+  border-radius: 19px;
+}
+
+#nutritionPanel .nutrition-day-summary-head strong,
+#nutritionPanel #nutritionSummaryMeals,
+#nutritionPanel .nutrition-summary-metric strong {
+  font-variant-numeric: tabular-nums;
+}
+
+#nutritionPanel .nutrition-summary-progress-row {
+  min-width: 0;
+}
+
+#nutritionPanel .nutrition-summary-progress-row small {
+  letter-spacing: .075em;
+}
+
+#nutritionPanel .nutrition-summary-progress span {
+  background: linear-gradient(90deg, var(--af-color-primary), color-mix(in srgb, var(--af-color-primary) 62%, #38bdf8));
+}
+
+#nutritionPanel .nutrition-summary-progress.consumed span {
+  background: linear-gradient(90deg, var(--af-color-success), color-mix(in srgb, var(--af-color-success) 65%, #34d399));
+}
+
+/* Selector semanal: botones uniformes y separación estable entre días. */
+#nutritionPanel #nutritionDays {
+  gap: 8px;
+  padding: 9px;
+  border-radius: 15px;
+}
+
+#nutritionPanel #nutritionDays .workout-day-btn {
+  min-height: 46px;
+  border-radius: 11px;
+  font-variant-numeric: tabular-nums;
+  transition: background-color .16s ease, border-color .16s ease, box-shadow .16s ease, transform .16s ease;
+}
+
+#nutritionPanel #nutritionDays .workout-day-btn:focus-visible,
+#nutritionPanel #mealTabs .meal-tab:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--af-color-primary) 68%, transparent);
+  outline-offset: 2px;
+}
+
+/* Etiqueta de tipo de comida más clara y alineada con el contenido que sigue. */
+#nutritionPanel .e13-meal-tabs-hint {
+  align-items: center;
+  gap: 10px;
+  margin: 4px 2px 8px;
+  padding: 0 2px;
+}
+
+#nutritionPanel .e13-meal-tabs-hint strong {
+  color: var(--af-color-text-secondary);
+  font-size: .67rem;
+  font-weight: 850;
+  letter-spacing: .12em;
+}
+
+#nutritionPanel .e13-meal-tabs-hint > span {
+  color: var(--af-color-text-muted);
+  font-size: .7rem;
+}
+
+#nutritionPanel #mealTabs {
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+#nutritionPanel #mealTabs .meal-tab {
+  min-height: 46px;
+  border-radius: 12px;
+  font-weight: 740;
+  scroll-snap-align: start;
+}
+
+/* Tarjetas: mejor separación y superficies sin cambiar la información ni las acciones. */
+#nutritionPanel #mealList {
+  gap: 12px;
+  padding: 2px 2px 5px;
+}
+
+#nutritionPanel #mealList .meal-card {
+  border-radius: 16px;
+}
+
+#nutritionPanel #mealList .meal-card-head {
+  min-width: 0;
+  gap: 10px;
+}
+
+#nutritionPanel #mealList .meal-name {
+  text-wrap: balance;
+}
+
+#nutritionPanel #mealList .meal-actions .meal-action {
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 11px;
+}
+
+#nutritionPanel #mealList .e15-meal-details > summary {
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  #nutritionPanel #nutritionDays .workout-day-btn:hover:not(.active),
+  #nutritionPanel #mealTabs .meal-tab:hover:not(.active) {
+    transform: translateY(-1px);
+    border-color: var(--af-color-primary-border);
+  }
+}
+
+@media (max-width: 700px) {
+  #nutritionPanel .nutrition-head {
+    align-items: flex-start;
+    gap: 12px;
+    padding: 13px;
+    border-radius: 16px;
+  }
+
+  #nutritionPanel .nutrition-head > div:first-child {
+    flex-basis: 100%;
+  }
+
+  #nutritionPanel .nutrition-actions {
+    width: 100%;
+    flex: 1 1 100%;
+    gap: 8px;
+  }
+
+  #nutritionPanel .nutrition-actions #addMealBtn {
+    min-height: 48px;
+  }
+
+  #nutritionPanel .nutrition-day-summary {
+    padding: 14px;
+    border-radius: 17px;
+  }
+
+  #nutritionPanel #nutritionDays {
+    gap: 7px;
+    padding: 8px;
+  }
+
+  #nutritionPanel #nutritionDays .workout-day-btn {
+    min-height: 44px;
+    padding-inline: 5px;
+  }
+
+  /* Los tipos se desplazan horizontalmente de forma intencional: coincide con la
+     indicación «Deslizá para ver más» y evita comprimir etiquetas largas. */
+  #nutritionPanel #mealTabs {
+    display: flex;
+    flex-wrap: nowrap;
+    width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 2px 2px 9px;
+    overscroll-behavior-inline: contain;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+    scrollbar-width: thin;
+    scrollbar-color: var(--af-color-border-strong) transparent;
+  }
+
+  #nutritionPanel #mealTabs .meal-tab {
+    flex: 0 0 auto;
+    width: auto;
+    min-width: min(8.25rem, 42vw);
+    min-height: 46px;
+    padding: 9px 11px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  #nutritionPanel #mealList .meal-card-head {
+    gap: 9px;
+  }
+
+  #nutritionPanel #mealList .meal-actions .meal-action {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 360px) {
+  #nutritionPanel .nutrition-head h2 {
+    font-size: 1.22rem;
+  }
+
+  #nutritionPanel .nutrition-head h2::before {
+    width: 38px;
+    height: 38px;
+    flex-basis: 38px;
+  }
+
+  #nutritionPanel #nutritionDays {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #nutritionPanel .nutrition-head *,
+  #nutritionPanel #nutritionDays .workout-day-btn,
+  #nutritionPanel #mealTabs .meal-tab,
+  #nutritionPanel #mealList .meal-card {
+    transition-duration: 1ms !important;
+    animation-duration: 1ms !important;
+  }
+}
+
+@media (forced-colors: active) {
+  #nutritionPanel .nutrition-head,
+  #nutritionPanel .nutrition-day-summary,
+  #nutritionPanel #nutritionDays,
+  #nutritionPanel #mealTabs .meal-tab,
+  #nutritionPanel #mealList .meal-card {
+    border: 1px solid CanvasText;
+  }
+}

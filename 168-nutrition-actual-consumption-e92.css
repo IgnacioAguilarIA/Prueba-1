@@ -1,0 +1,75 @@
+/* Agenda FICH — E92: cantidades realmente consumidas.
+ * Los colores usan los tokens globales de Agenda (00-inline-style-00.css).
+ * Como los tokens se redefinen en body.light, el diálogo sigue el tema actual
+ * incluso si el usuario cambia de tema mientras el diálogo está abierto.
+ * Todos los selectores permanecen limitados al diálogo E92 de Alimentación.
+ */
+#e92ActualConsumptionModal,
+#e92ActualConsumptionModal *{box-sizing:border-box}
+#e92ActualConsumptionModal.e92-backdrop{
+  position:fixed;inset:0;z-index:12000;display:grid;place-items:center;
+  padding:clamp(10px,2.5vw,28px);background:rgba(2,6,23,.68);
+  -webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);
+}
+#e92ActualConsumptionModal .e92-dialog{
+  width:min(780px,100%);max-height:min(92vh,900px);overflow:auto;overscroll-behavior:contain;
+  border:1px solid var(--line,rgba(127,127,127,.22));border-radius:22px;
+  background:var(--card,#111827);color:var(--text,#fff);
+  box-shadow:0 24px 90px rgba(0,0,0,.34);padding:clamp(16px,3vw,26px);
+}
+#e92ActualConsumptionModal .e92-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:20px}
+#e92ActualConsumptionModal .e92-eyebrow{margin:0 0 6px;color:var(--blue,#3b82f6);font-size:.68rem;font-weight:850;letter-spacing:.11em}
+#e92ActualConsumptionModal .e92-head h2{margin:0;color:var(--text,#fff);font-size:clamp(1.25rem,3vw,1.65rem);line-height:1.15}
+#e92ActualConsumptionModal .e92-head p:last-child{max-width:600px;margin:8px 0 0;color:var(--muted,#94a3b8);font-size:.88rem;line-height:1.5}
+#e92ActualConsumptionModal .e92-close{flex:0 0 38px;width:38px;height:38px;border:1px solid var(--line,#334155);border-radius:12px;background:var(--card2,#1e293b);color:var(--text,#fff);font-size:1.45rem;line-height:1;cursor:pointer}
+#e92ActualConsumptionModal .e92-food-list{display:grid;gap:10px}
+#e92ActualConsumptionModal .e92-food-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(118px,150px);align-items:center;gap:16px;padding:14px;border:1px solid var(--line,#334155);border-radius:15px;background:var(--card2,#1e293b);min-width:0;color:var(--text,#fff)}
+#e92ActualConsumptionModal .e92-food-copy{min-width:0}
+#e92ActualConsumptionModal .e92-food-name{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+#e92ActualConsumptionModal .e92-food-name strong{color:var(--text,#fff);font-size:.94rem;overflow-wrap:anywhere}
+#e92ActualConsumptionModal .e92-food-name span{padding:3px 7px;border-radius:999px;background:rgba(59,130,246,.14);color:var(--blue,#3b82f6);font-size:.65rem;font-weight:750}
+#e92ActualConsumptionModal .e92-planned-amount{margin:5px 0 0;color:var(--muted,#94a3b8);font-size:.73rem;line-height:1.4}
+#e92ActualConsumptionModal .e92-food-macros{margin:7px 0 0;color:var(--muted,#94a3b8);font-size:.72rem;line-height:1.45;overflow-wrap:anywhere}
+#e92ActualConsumptionModal .e92-grams-field{display:grid;gap:6px;min-width:0;color:var(--text,#fff);font-size:.73rem;font-weight:800}
+#e92ActualConsumptionModal .e92-grams-input-wrap{display:flex;align-items:center;gap:7px}
+#e92ActualConsumptionModal .e92-grams-input-wrap input{width:100%;min-width:0;height:42px;padding:8px 10px;border:1px solid var(--line,#334155);border-radius:10px;background:var(--bg,#0f172a);color:var(--text,#fff);font:inherit;font-size:.9rem;font-weight:750;font-variant-numeric:tabular-nums;outline:none;color-scheme:dark}
+#e92ActualConsumptionModal .e92-grams-input-wrap input::placeholder{color:var(--muted,#94a3b8);opacity:1}
+#e92ActualConsumptionModal .e92-grams-input-wrap input:focus{border-color:var(--blue,#3b82f6);box-shadow:0 0 0 3px rgba(59,130,246,.2)}
+#e92ActualConsumptionModal .e92-grams-input-wrap small{color:var(--muted,#94a3b8);font-size:.78rem;font-weight:800}
+#e92ActualConsumptionModal .e92-total-block{margin-top:16px;padding:15px;border:1px solid rgba(59,130,246,.3);border-radius:15px;background:rgba(59,130,246,.09);color:var(--text,#fff)}
+#e92ActualConsumptionModal .e92-total-heading{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+#e92ActualConsumptionModal .e92-total-heading strong{color:var(--text,#fff);font-size:.83rem}
+#e92ActualConsumptionModal .e92-total-heading span{color:var(--muted,#94a3b8);font-size:.68rem}
+#e92ActualConsumptionModal .e92-total-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#e92ActualConsumptionModal .e92-total-grid>div{display:grid;gap:4px;min-width:0;padding:10px;border:1px solid var(--line,#334155);border-radius:11px;background:var(--card,#111827);color:var(--text,#fff)}
+#e92ActualConsumptionModal .e92-total-grid strong{color:var(--text,#fff);font-size:clamp(.78rem,2vw,.95rem);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#e92ActualConsumptionModal .e92-total-grid span{color:var(--muted,#94a3b8);font-size:.66rem}
+#e92ActualConsumptionModal .e92-error{min-height:0;margin:10px 0 0;color:var(--danger,#ef4444);font-size:.78rem;line-height:1.4}
+#e92ActualConsumptionModal .e92-actions,#e92ActualConsumptionModal .e92-legacy-actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:9px;margin-top:16px}
+#e92ActualConsumptionModal .e92-primary,#e92ActualConsumptionModal .e92-secondary{min-height:42px;padding:9px 15px;border:1px solid transparent;border-radius:11px;font:inherit;font-size:.79rem;font-weight:800;cursor:pointer}
+#e92ActualConsumptionModal .e92-primary{background:var(--blue2,#2563eb);color:#fff}
+#e92ActualConsumptionModal .e92-secondary{border-color:var(--line,#334155);background:var(--card2,#1e293b);color:var(--text,#fff)}
+#e92ActualConsumptionModal button:disabled{opacity:.62;cursor:wait}
+#e92ActualConsumptionModal .e92-footnote{margin:13px 0 0;color:var(--muted,#94a3b8);font-size:.68rem;line-height:1.5}
+#e92ActualConsumptionModal .e92-legacy-note{margin:0 0 13px;padding:12px 13px;border:1px solid rgba(245,158,11,.35);border-radius:12px;background:rgba(245,158,11,.12);color:var(--text,#fff);font-size:.78rem;line-height:1.5}
+#e92ActualConsumptionModal .e92-legacy-row{grid-template-columns:minmax(0,1fr) auto}
+#e92ActualConsumptionModal .e92-legacy-row p{margin:5px 0 0;color:var(--muted,#94a3b8);font-size:.73rem;line-height:1.45}
+#e92ActualConsumptionModal .e92-legacy-state{color:var(--muted,#94a3b8);font-size:.72rem;font-weight:750}
+#e92ActualConsumptionModal button:focus-visible{outline:3px solid var(--blue,#3b82f6);outline-offset:3px}
+@media(max-width:560px){
+  #e92ActualConsumptionModal.e92-backdrop{padding:8px;align-items:end}
+  #e92ActualConsumptionModal .e92-dialog{max-height:94vh;border-radius:20px 20px 14px 14px;padding:15px}
+  #e92ActualConsumptionModal .e92-head{gap:10px;margin-bottom:14px}
+  #e92ActualConsumptionModal .e92-food-row{grid-template-columns:minmax(0,1fr) 105px;gap:10px;padding:11px}
+  #e92ActualConsumptionModal .e92-food-name strong{font-size:.85rem}
+  #e92ActualConsumptionModal .e92-grams-input-wrap input{height:40px;padding:7px 8px}
+  #e92ActualConsumptionModal .e92-total-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #e92ActualConsumptionModal .e92-actions{display:grid;grid-template-columns:1fr 1.35fr}
+  #e92ActualConsumptionModal .e92-actions button{width:100%}
+}
+@media(max-width:360px){#e92ActualConsumptionModal .e92-food-row{grid-template-columns:minmax(0,1fr)}#e92ActualConsumptionModal .e92-grams-field{max-width:150px}}
+@media(prefers-reduced-motion:reduce){#e92ActualConsumptionModal *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+@media(forced-colors:active){#e92ActualConsumptionModal .e92-food-row,#e92ActualConsumptionModal .e92-total-block,#e92ActualConsumptionModal .e92-total-grid>div{border:1px solid CanvasText}#e92ActualConsumptionModal button,#e92ActualConsumptionModal input{border:1px solid ButtonText}}
+
+/* El navegador también debe usar controles nativos acordes al tema activo. */
+body.light #e92ActualConsumptionModal .e92-grams-input-wrap input{color-scheme:light}

@@ -1,0 +1,180 @@
+/* Agenda FICH E87.7 — captura móvil simplificada del alta de alimentos.
+   Solo cambia la presentación del catálogo dentro del modal de Alimentación.
+   Escritorio conserva íntegra la distribución anterior. */
+
+@media (max-width: 600px) {
+  #nutritionOverlay .nutrition-food-catalog {
+    margin-top: 7px;
+    padding: 9px;
+    border-radius: 12px;
+  }
+
+  /* Las instrucciones extensas siguen disponibles para lectores de pantalla,
+     pero dejan de ocupar la parte inicial de la pantalla del teléfono. */
+  #nutritionOverlay .nutrition-food-catalog-intro,
+  #nutritionOverlay .e67-food-steps,
+  #nutritionOverlay .e67-food-search-hint,
+  #nutritionOverlay .nutrition-barcode-head > div {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+  }
+
+  /* El lector de barras pasa de una tarjeta alta a una acción secundaria compacta. */
+  #nutritionOverlay #nutritionBarcodeScanner {
+    margin: 2px 0 7px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    overflow: visible;
+  }
+
+  #nutritionOverlay .nutrition-barcode-head {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 0;
+  }
+
+  #nutritionOverlay .nutrition-barcode-toggle {
+    width: auto !important;
+    min-height: 36px;
+    padding: 7px 10px;
+    border: 1px solid rgba(96, 165, 250, .28);
+    border-radius: 9px;
+    background: transparent;
+    color: inherit;
+    font-size: .72rem;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+
+  body.light #nutritionOverlay .nutrition-barcode-toggle {
+    border-color: #cbdcf5;
+    background: #f8fbff;
+    color: #1e40af;
+  }
+
+  #nutritionOverlay .nutrition-food-catalog-head {
+    display: flex;
+    align-items: stretch;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 7px;
+  }
+
+  #nutritionOverlay .nutrition-food-catalog-search label {
+    margin-bottom: 5px;
+    font-size: .78rem;
+  }
+
+  #nutritionOverlay .nutrition-food-catalog-search input {
+    height: 48px !important;
+    min-height: 48px !important;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    font-size: 16px;
+  }
+
+  /* La búsqueda general sigue disponible, pero deja de parecer una segunda
+     acción principal del mismo tamaño que el campo de búsqueda. */
+  #nutritionOverlay .nutrition-food-catalog-find {
+    align-self: flex-start;
+    width: auto !important;
+    min-width: 0;
+    min-height: 35px;
+    padding: 7px 11px;
+    border: 1px solid rgba(96, 165, 250, .28);
+    border-radius: 9px;
+    background: transparent;
+    color: inherit;
+    font-size: .72rem;
+    line-height: 1.2;
+    font-weight: 800;
+  }
+
+  body.light #nutritionOverlay .nutrition-food-catalog-find {
+    border-color: #cbdcf5;
+    background: #f8fbff;
+    color: #1d4ed8;
+  }
+
+  #nutritionOverlay .nutrition-food-catalog-status {
+    min-height: 0;
+    margin: 2px 0 7px;
+    font-size: .68rem;
+    line-height: 1.35;
+  }
+
+  /* Recientes/favoritos y herramientas propias siguen a mano, pero ocupan
+     menos altura cuando están plegados. */
+  #nutritionOverlay .e67-food-disclosure {
+    border-radius: 10px;
+  }
+
+  #nutritionOverlay .e67-food-disclosure > summary {
+    min-height: 39px;
+    padding: 6px 9px;
+    gap: 7px;
+  }
+
+  #nutritionOverlay .e67-food-disclosure-copy strong {
+    font-size: .72rem;
+    line-height: 1.25;
+  }
+
+  #nutritionOverlay .e67-food-disclosure-copy small {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+  }
+
+  #nutritionOverlay .e67-food-disclosure-icon {
+    flex-basis: 22px;
+    width: 22px;
+    height: 22px;
+    border-radius: 7px;
+    font-size: .85rem;
+  }
+
+  #nutritionOverlay .e67-food-disclosure + .e67-food-disclosure {
+    margin-top: 5px;
+  }
+
+  #nutritionOverlay .nutrition-food-catalog-results {
+    max-height: min(36dvh, 300px);
+    padding-right: 1px;
+  }
+
+  #nutritionOverlay .nutrition-food-catalog-actions .nutrition-food-apply {
+    min-height: 46px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #nutritionOverlay .nutrition-barcode-toggle,
+  #nutritionOverlay .nutrition-food-catalog-find,
+  #nutritionOverlay .e67-food-disclosure {
+    transition: none !important;
+  }
+}
+
+@media (forced-colors: active) {
+  #nutritionOverlay .nutrition-barcode-toggle,
+  #nutritionOverlay .nutrition-food-catalog-find,
+  #nutritionOverlay .e67-food-disclosure > summary {
+    border: 1px solid ButtonText !important;
+  }
+}

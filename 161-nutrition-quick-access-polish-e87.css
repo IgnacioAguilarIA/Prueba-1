@@ -1,0 +1,128 @@
+/* AgendaFICH E87.4 — primer pulido visual de accesos rápidos.
+   Capa exclusivamente visual y limitada al diálogo de Alimentación.
+   No altera estructura, identificadores, eventos, datos ni lógica JavaScript. */
+
+#nutritionOverlay .nutrition-food-quick-access .nutrition-food-quick-access-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+#nutritionOverlay .nutrition-food-quick-access-head > div:first-child {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+}
+
+#nutritionOverlay .nutrition-food-quick-access-head strong {
+  display: block;
+  font-size: .82rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+#nutritionOverlay .nutrition-food-quick-access-head small {
+  display: block;
+  max-width: 34rem;
+  font-size: .72rem;
+  line-height: 1.45;
+  opacity: .72;
+}
+
+#nutritionOverlay .nutrition-food-quick-tabs {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  min-width: 0;
+}
+
+#nutritionOverlay .nutrition-food-quick-tab {
+  min-height: 38px;
+  padding: 8px 12px;
+  border: 1px solid var(--af-color-border, rgba(148, 163, 184, .3));
+  border-radius: 10px;
+  background: var(--af-color-surface, rgba(148, 163, 184, .07));
+  color: var(--af-color-text-secondary, inherit);
+  font-size: .74rem;
+  font-weight: 750;
+  line-height: 1.2;
+  text-align: center;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+#nutritionOverlay .nutrition-food-quick-tab:hover {
+  border-color: var(--af-color-primary-border, rgba(96, 165, 250, .48));
+  background: var(--af-color-primary-subtle, rgba(59, 130, 246, .09));
+}
+
+#nutritionOverlay .nutrition-food-quick-tab.is-active {
+  border-color: var(--af-color-primary-border, rgba(96, 165, 250, .52));
+  background: var(--af-color-primary-subtle, rgba(59, 130, 246, .14));
+  color: var(--af-color-primary, #2563eb);
+  box-shadow: inset 0 0 0 1px var(--af-color-primary-border, rgba(96, 165, 250, .16));
+}
+
+#nutritionOverlay .nutrition-food-quick-tab:focus-visible {
+  outline: 2px solid var(--af-color-focus, #60a5fa);
+  outline-offset: 3px;
+}
+
+#nutritionOverlay .nutrition-food-quick-note {
+  margin-top: 10px;
+  font-size: .68rem;
+  line-height: 1.5;
+  opacity: .66;
+}
+
+@media (max-width: 600px) {
+  #nutritionOverlay .nutrition-food-quick-access {
+    padding: 12px;
+  }
+
+  #nutritionOverlay .nutrition-food-quick-access .nutrition-food-quick-access-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    margin-bottom: 11px;
+  }
+
+  #nutritionOverlay .nutrition-food-quick-access-head > div:first-child {
+    gap: 5px;
+  }
+
+  #nutritionOverlay .nutrition-food-quick-access-head small {
+    max-width: none;
+  }
+
+  #nutritionOverlay .nutrition-food-quick-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    width: 100%;
+  }
+
+  #nutritionOverlay .nutrition-food-quick-tab {
+    width: 100%;
+    min-height: 40px;
+    padding: 9px 10px;
+  }
+}
+
+@media (forced-colors: active) {
+  #nutritionOverlay .nutrition-food-quick-tab {
+    border: 1px solid ButtonText;
+  }
+
+  #nutritionOverlay .nutrition-food-quick-tab:focus-visible {
+    outline: 2px solid Highlight;
+  }
+}

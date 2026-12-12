@@ -1,0 +1,348 @@
+/* AgendaFICH E84 — corrección de cantidades, unidades y equivalencias.
+   Todo el alcance visual queda limitado a los editores de Alimentación. */
+
+/* Catálogo: etiqueta arriba y control en una fila completa. La regla anterior
+   repartía el rótulo y el campo en dos columnas; en móvil el campo numérico
+   terminaba compartiendo un ancho demasiado pequeño con el selector de unidad. */
+#nutritionOverlay .nutrition-food-catalog-qty {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  align-items: stretch;
+  gap: 8px;
+  min-width: 0;
+}
+#nutritionOverlay .nutrition-food-catalog-qty > label {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+#nutritionOverlay .nutrition-food-quantity-wrap {
+  display: grid !important;
+  grid-template-columns: minmax(112px, 1fr) minmax(124px, .62fr);
+  align-items: stretch;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+}
+#nutritionOverlay #nutritionFoodQuantity {
+  display: block;
+  width: 100%;
+  min-width: 112px;
+  min-height: 56px;
+  box-sizing: border-box;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 1.2rem;
+  font-weight: 850;
+  line-height: 1.2;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+#nutritionOverlay #nutritionFoodQuantityUnit {
+  width: 100%;
+  min-width: 0;
+  min-height: 56px;
+  box-sizing: border-box;
+  padding-inline: 9px;
+  font-size: .88rem;
+}
+#nutritionOverlay .nutrition-food-quantity-wrap .e65-quantity-stepper {
+  grid-column: 1 / -1;
+  width: 100%;
+}
+#nutritionOverlay .nutrition-food-catalog-qty > .e84-quantity-field-hint {
+  grid-column: 1 / -1;
+  margin: -1px 0 0;
+  color: var(--af-color-text-muted, #94a3b8);
+  font-size: .73rem;
+  line-height: 1.4;
+}
+
+/* Constructor: ampliar el campo de gramos en las tarjetas ya agregadas. */
+#nutritionOverlay .nutrition-meal-builder-item {
+  grid-template-columns: minmax(0, 1fr) minmax(118px, .42fr) 95px 62px;
+}
+#nutritionOverlay .nutrition-meal-builder-item-qty {
+  min-width: 0;
+}
+#nutritionOverlay .nutrition-meal-builder-qty-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  gap: 5px;
+}
+#nutritionOverlay .nutrition-meal-builder-qty {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 52px;
+  box-sizing: border-box;
+  padding: 9px 11px;
+  border-radius: 10px;
+  font-size: 1.12rem;
+  font-weight: 850;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+#nutritionOverlay .nutrition-meal-builder-qty-wrap > span {
+  position: static;
+  display: block;
+  transform: none;
+  margin-top: -2px;
+  padding-inline: 2px;
+  font-size: .72rem;
+  font-weight: 750;
+  opacity: .72;
+}
+#nutritionOverlay .nutrition-meal-builder-qty-wrap .e65-quantity-stepper {
+  grid-column: 1 / -1;
+  width: 100%;
+}
+
+/* En pantallas compactas, el alimento ocupa la fila superior y la cantidad
+   tiene un ancho real, sin quedar comprimida entre el nombre y los botones. */
+@media (max-width: 620px) {
+  #nutritionOverlay .nutrition-food-quantity-wrap {
+    grid-template-columns: minmax(112px, 1fr) minmax(124px, .62fr);
+    gap: 7px;
+  }
+  #nutritionOverlay .nutrition-meal-builder-item {
+    grid-template-columns: minmax(72px, .65fr) minmax(120px, 1.2fr) !important;
+    align-items: stretch;
+    gap: 8px;
+  }
+  #nutritionOverlay .nutrition-meal-builder-item-main {
+    grid-column: 1 / -1;
+    min-width: 0;
+  }
+  #nutritionOverlay .nutrition-meal-builder-item-qty {
+    grid-column: 2;
+    grid-row: 2;
+    min-width: 0;
+  }
+  #nutritionOverlay .nutrition-meal-builder-item-qty label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: .75rem;
+  }
+  #nutritionOverlay .nutrition-meal-builder-item-total {
+    grid-column: 1;
+    grid-row: 2;
+    align-items: flex-start;
+    justify-content: center;
+    min-width: 0;
+    flex-direction: column;
+    gap: 4px;
+  }
+  #nutritionOverlay .nutrition-meal-builder-item-actions {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-end;
+    gap: 7px;
+    min-width: 0;
+  }
+  #nutritionOverlay .nutrition-meal-builder-qty {
+    min-height: 54px;
+    padding-inline: 9px;
+    font-size: 1.1rem;
+  }
+  #nutritionOverlay .nutrition-meal-builder-qty-wrap .e65-quantity-stepper {
+    gap: 4px;
+  }
+}
+@media (max-width: 360px) {
+  #nutritionOverlay .nutrition-food-quantity-wrap {
+    grid-template-columns: minmax(108px, 1fr) minmax(116px, .62fr);
+    gap: 6px;
+  }
+  #nutritionOverlay #nutritionFoodQuantityUnit { padding-inline: 6px; font-size: .82rem; }
+  #nutritionOverlay .nutrition-meal-builder-item {
+    grid-template-columns: minmax(68px, .65fr) minmax(116px, 1.2fr) !important;
+    gap: 6px;
+  }
+}
+
+/* Equivalencias de alimentos propios: datos avanzados plegables, con una
+   apertura automática si el alimento ya tiene densidad/pesos guardados. */
+#nutritionAdvancedModal .e84-equivalence-details {
+  min-width: 0;
+  margin: 4px 0 10px;
+  border: 1px solid var(--af-color-border, rgba(127,127,127,.24));
+  border-radius: 12px;
+  background: var(--af-color-surface-muted, rgba(127,127,127,.045));
+  overflow: clip;
+}
+#nutritionAdvancedModal .e84-equivalence-details > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 50px;
+  padding: 9px 12px;
+  cursor: pointer;
+  list-style: none;
+}
+#nutritionAdvancedModal .e84-equivalence-details > summary::-webkit-details-marker { display: none; }
+#nutritionAdvancedModal .e84-equivalence-summary-copy { display: grid; min-width: 0; gap: 3px; }
+#nutritionAdvancedModal .e84-equivalence-summary-copy strong {
+  color: var(--af-color-text-primary, inherit);
+  font-size: .83rem;
+}
+#nutritionAdvancedModal .e84-equivalence-summary-copy small {
+  color: var(--af-color-text-muted, inherit);
+  font-size: .72rem;
+  line-height: 1.4;
+}
+#nutritionAdvancedModal .e84-equivalence-icon {
+  flex: 0 0 auto;
+  color: var(--af-color-primary, #3b82f6);
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+#nutritionAdvancedModal .e84-equivalence-details[open] > summary {
+  border-bottom: 1px solid var(--af-color-border, rgba(127,127,127,.2));
+}
+#nutritionAdvancedModal .e84-equivalence-body {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  padding: 11px;
+}
+#nutritionAdvancedModal .e84-equivalence-body .field { min-width: 0; margin: 0; }
+#nutritionAdvancedModal .e84-equivalence-body .field small {
+  display: block;
+  margin-top: 4px;
+  color: var(--af-color-text-muted, #94a3b8);
+  font-size: .68rem;
+  line-height: 1.4;
+}
+#nutritionAdvancedModal .e84-recipe-food-hint {
+  display: block;
+  margin: 6px 0 0;
+  color: var(--af-color-text-muted, #94a3b8);
+  font-size: .72rem;
+  line-height: 1.45;
+}
+#nutritionAdvancedModal .nutrition-recipe-editor-quantity {
+  min-width: 0;
+}
+#nutritionAdvancedModal .nutrition-recipe-editor-quantity input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 50px;
+  box-sizing: border-box;
+  padding: 9px 11px;
+  font-size: 1.05rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 620px) {
+  #nutritionAdvancedModal .e84-equivalence-body { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #nutritionAdvancedModal .e84-equivalence-details > summary { scroll-behavior: auto; }
+}
+@media (forced-colors: active) {
+  #nutritionAdvancedModal .e84-equivalence-details { border: 1px solid CanvasText; }
+  #nutritionAdvancedModal .nutrition-recipe-editor-quantity input { border: 1px solid CanvasText; }
+}
+
+/* E84 — refuerzo de legibilidad en cantidades pequeñas.
+   En celulares, el campo numérico ocupa su propia fila completa; el selector
+   de unidad va debajo. Así no compiten por los mismos pocos píxeles. */
+@media (max-width: 420px) {
+  #nutritionOverlay .nutrition-food-quantity-wrap {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 8px;
+  }
+  #nutritionOverlay #nutritionFoodQuantity {
+    width: 100%;
+    min-width: 0;
+    min-height: 62px;
+    padding: 12px 15px;
+    font-size: 1.3rem;
+    letter-spacing: .01em;
+  }
+  #nutritionOverlay #nutritionFoodQuantityUnit {
+    width: 100%;
+    min-height: 48px;
+    font-size: .95rem;
+  }
+  #nutritionOverlay .nutrition-food-quantity-wrap .e65-quantity-stepper {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  #nutritionOverlay .nutrition-food-quantity-wrap .e65-quantity-step {
+    min-height: 44px;
+    font-size: .9rem;
+  }
+}
+
+/* Constructor: en móvil cada dato tiene una fila propia. El campo de cantidad
+   ocupa todo el ancho disponible para mostrar números largos y decimales. */
+@media (max-width: 620px) {
+  #nutritionOverlay .nutrition-meal-builder-item {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 9px;
+  }
+  #nutritionOverlay .nutrition-meal-builder-item-main,
+  #nutritionOverlay .nutrition-meal-builder-item-qty,
+  #nutritionOverlay .nutrition-meal-builder-item-total,
+  #nutritionOverlay .nutrition-meal-builder-item-actions {
+    grid-column: 1 !important;
+    min-width: 0;
+  }
+  #nutritionOverlay .nutrition-meal-builder-item-main { grid-row: 1; }
+  #nutritionOverlay .nutrition-meal-builder-item-qty { grid-row: 2; }
+  #nutritionOverlay .nutrition-meal-builder-item-total {
+    grid-row: 3;
+    align-items: center;
+    justify-content: flex-start;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  #nutritionOverlay .nutrition-meal-builder-item-actions {
+    grid-row: 4;
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+  #nutritionOverlay .nutrition-meal-builder-item-qty > label {
+    margin-bottom: 6px;
+    font-size: .78rem;
+  }
+  #nutritionOverlay .nutrition-meal-builder-qty-wrap {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 7px;
+  }
+  #nutritionOverlay .nutrition-meal-builder-qty {
+    width: 100%;
+    min-width: 0;
+    min-height: 62px;
+    padding: 12px 14px;
+    font-size: 1.25rem;
+  }
+  #nutritionOverlay .nutrition-meal-builder-qty-wrap > span {
+    font-size: .8rem;
+  }
+  #nutritionOverlay .nutrition-meal-builder-qty-wrap .e65-quantity-stepper {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  #nutritionOverlay .nutrition-meal-builder-qty-wrap .e65-quantity-step {
+    min-height: 44px;
+    font-size: .9rem;
+  }
+  #nutritionOverlay .nutrition-meal-builder-item-total strong { font-size: .95rem; }
+}
+@media (max-width: 360px) {
+  #nutritionOverlay .nutrition-food-quantity-wrap { grid-template-columns: minmax(0, 1fr) !important; }
+  #nutritionOverlay #nutritionFoodQuantity { min-height: 60px; font-size: 1.25rem; }
+  #nutritionOverlay .nutrition-meal-builder-item { grid-template-columns: minmax(0, 1fr) !important; }
+}

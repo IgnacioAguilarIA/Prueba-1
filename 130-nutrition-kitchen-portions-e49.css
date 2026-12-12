@@ -1,0 +1,20 @@
+/* E49 — escala de porciones para el plan de cocina; aislado del resto de Alimentación. */
+.e48-kitchen-planner .e48-kitchen-recipe-choice { display: grid; grid-template-columns: 18px minmax(0, 1fr); align-items: start; gap: 9px 10px; }
+.e48-kitchen-planner .e48-kitchen-recipe-choice > input[type="checkbox"] { grid-column: 1; grid-row: 1; margin-top: 3px; }
+.e48-kitchen-planner .e48-kitchen-recipe-choice-content { grid-column: 2; grid-row: 1; }
+.e49-kitchen-portions-control { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr); gap: 5px; border-top: 1px solid var(--border-color, #dce5df); padding-top: 9px; margin-top: 2px; min-width: 0; }
+.e49-kitchen-portions-control[hidden] { display: none; }
+.e49-kitchen-portions-control label { font-size: .82rem; line-height: 1.35; font-weight: 700; }
+.e49-kitchen-portions-control input { width: 100%; max-width: 200px; min-width: 0; min-height: 40px; padding: 8px 10px; border: 1px solid var(--border-color, #cdd9d1); border-radius: 8px; color: var(--text-color, inherit); background: var(--surface-elevated, var(--card-bg, #fff)); }
+.e49-kitchen-portions-control small { color: var(--muted-text, #627168); font-size: .76rem; line-height: 1.45; overflow-wrap: anywhere; }
+.e48-kitchen-planner .e48-kitchen-recipe-choice:focus-within { outline: 2px solid var(--success-color, #3b8062); outline-offset: 2px; }
+@media (max-width: 620px) {
+  .e49-kitchen-portions-control input { max-width: none; }
+}
+@media (forced-colors: active) {
+  .e49-kitchen-portions-control input { border: 1px solid CanvasText; }
+}
+.e49-kitchen-portions-summary { display: grid; gap: 7px; list-style: none; margin: 0; padding: 0; min-width: 0; }
+.e49-kitchen-portion-summary-item { display: grid; gap: 3px; min-width: 0; padding: 10px 11px; border: 1px solid var(--border-color, #dce5df); border-radius: 9px; }
+.e49-kitchen-portion-summary-item strong { font-size: .87rem; overflow-wrap: anywhere; }
+.e49-kitchen-portion-summary-item span { color: var(--muted-text, #627168); font-size: .8rem; line-height: 1.45; overflow-wrap: anywhere; }

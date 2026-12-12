@@ -1,0 +1,96 @@
+/* AgendaFICH E90 — búsqueda compacta para las herramientas agrupadas de Alimentación. */
+#nutritionPanel #nutritionMoreTools .e90-tool-search {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  min-width: 0;
+  padding: 0 0 2px;
+}
+
+#nutritionPanel #nutritionMoreTools .e90-tool-search-label {
+  color: var(--af-color-text-secondary, #64748b);
+  font-size: .74rem;
+  font-weight: 800;
+}
+
+#nutritionPanel #nutritionMoreTools .e90-tool-search-input {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 9px 12px;
+  border: 1px solid var(--af-color-border-strong, #94a3b8);
+  border-radius: 11px;
+  background: var(--af-color-surface, #fff);
+  color: var(--af-color-text-primary, #172338);
+  font: inherit;
+  font-size: .86rem;
+  line-height: 1.35;
+}
+
+#nutritionPanel #nutritionMoreTools .e90-tool-search-input::placeholder {
+  color: var(--af-color-text-muted, #64748b);
+  opacity: 1;
+}
+
+#nutritionPanel #nutritionMoreTools .e90-tool-search-input:focus-visible {
+  outline: 3px solid var(--af-color-focus-ring, #60a5fa);
+  outline-offset: 2px;
+  border-color: var(--af-color-primary, #2563eb);
+}
+
+#nutritionPanel #nutritionMoreTools .e90-tool-search-status {
+  min-height: 1.2em;
+  margin: 0;
+  color: var(--af-color-text-secondary, #64748b);
+  font-size: .72rem;
+  line-height: 1.4;
+}
+
+#nutritionPanel #nutritionMoreTools .e90-tool-search-status[hidden] {
+  display: none !important;
+}
+
+#nutritionPanel #nutritionMoreTools .e90-search-filtered {
+  display: none !important;
+}
+
+body.light #nutritionPanel #nutritionMoreTools .e90-tool-search-label,
+body.light #nutritionPanel #nutritionMoreTools .e90-tool-search-status {
+  color: #53647a;
+}
+
+body.light #nutritionPanel #nutritionMoreTools .e90-tool-search-input {
+  border-color: #cbd5e1;
+  background: #fff;
+  color: #172338;
+}
+
+body.light #nutritionPanel #nutritionMoreTools .e90-tool-search-input::placeholder {
+  color: #64748b;
+}
+
+@media (max-width: 700px) {
+  #nutritionPanel #nutritionMoreTools .e90-tool-search {
+    gap: 5px;
+    padding-bottom: 3px;
+  }
+
+  #nutritionPanel #nutritionMoreTools .e90-tool-search-input {
+    min-height: 46px;
+    font-size: .9rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #nutritionPanel #nutritionMoreTools .e90-tool-search-input {
+    scroll-behavior: auto;
+    transition: none !important;
+  }
+}
+
+@media (forced-colors: active) {
+  #nutritionPanel #nutritionMoreTools .e90-tool-search-input {
+    border: 1px solid CanvasText;
+  }
+}

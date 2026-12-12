@@ -1,0 +1,344 @@
+/*
+ * AgendaFICH — E75: refinamiento visual de paneles y navegación.
+ *
+ * Capa de presentación exclusivamente visual. Se carga después de E74 y
+ * consume los tokens --af-* de E73. No cambia el DOM, estados, geometría de
+ * navegación, visibilidad de secciones, eventos, datos ni lógica de negocio.
+ * La navegación superior continúa oculta en móviles por la regla V96
+ * preexistente; la navegación flotante inferior permanece como único menú.
+ */
+
+/* Barra superior: una superficie coherente con los temas existentes. */
+.topbar {
+  background: var(--af-color-surface);
+  background: color-mix(in srgb, var(--af-color-surface) 94%, transparent);
+  border-bottom-color: var(--af-color-border-subtle);
+  box-shadow: var(--af-shadow-sm);
+}
+
+.brand {
+  color: var(--af-color-text-primary);
+  letter-spacing: -0.02em;
+}
+
+.brand small,
+.user-email {
+  color: var(--af-color-text-muted);
+}
+
+/* La navegación #v32SectionNav permanece oculta en el proyecto base E72.
+   Se respeta ese comportamiento y se refina el menú flotante existente. */
+
+/* Navegación flotante: se conservan posición, tamaño y cinco destinos. */
+.mobile-nav {
+  background: var(--af-color-surface) !important;
+  background: color-mix(in srgb, var(--af-color-surface) 94%, transparent) !important;
+  border-color: var(--af-color-border) !important;
+  box-shadow: var(--af-shadow-lg) !important;
+}
+
+.mobile-nav-btn {
+  color: var(--af-color-text-muted) !important;
+  transition:
+    background-color var(--af-motion-duration-fast) var(--af-motion-ease-standard),
+    color var(--af-motion-duration-fast) var(--af-motion-ease-standard),
+    box-shadow var(--af-motion-duration-fast) var(--af-motion-ease-standard) !important;
+}
+
+.mobile-nav-btn:hover:not(.active) {
+  background: var(--af-color-primary-subtle) !important;
+  color: var(--af-color-text-primary) !important;
+}
+
+.mobile-nav-btn.active {
+  background: var(--af-color-primary-subtle) !important;
+  color: var(--af-color-text-primary) !important;
+  box-shadow: inset 0 0 0 1px var(--af-color-primary-border) !important;
+}
+
+body.light .mobile-nav-btn.active {
+  background: var(--af-color-primary-subtle) !important;
+  color: var(--af-color-primary-active) !important;
+  box-shadow: inset 0 0 0 1px var(--af-color-primary-border) !important;
+}
+
+.mobile-nav-btn .nav-sub {
+  color: var(--af-color-text-muted) !important;
+}
+
+.mobile-nav-btn.active .nav-sub {
+  color: var(--af-color-primary) !important;
+  opacity: 1 !important;
+}
+
+body.light .mobile-nav-btn.active .nav-sub {
+  color: var(--af-color-primary-active) !important;
+}
+
+/* Encabezados de sección: jerarquía consistente sin cambiar contenido. */
+.v32-section-title {
+  color: var(--af-color-text-primary);
+}
+
+.v32-section-title strong {
+  letter-spacing: -0.02em;
+}
+
+.v32-section-title span {
+  color: var(--af-color-text-muted);
+}
+
+/* Panel principal y resumen diario. Se preservan las columnas y breakpoints E72. */
+.dashboard {
+  background: linear-gradient(135deg, var(--af-color-primary-subtle), transparent 58%), var(--af-color-surface);
+  border-color: var(--af-color-border);
+  box-shadow: var(--af-shadow-md);
+}
+
+.dashboard-head h2 {
+  color: var(--af-color-text-primary);
+  letter-spacing: -0.025em;
+}
+
+.dashboard-head p {
+  color: var(--af-color-text-muted);
+}
+
+.dashboard-date {
+  background: var(--af-color-primary-subtle);
+  border-color: var(--af-color-primary-border);
+  color: var(--af-color-primary);
+  font-weight: var(--af-font-weight-bold);
+}
+
+.home-quick-item {
+  background: var(--af-color-surface-raised);
+  border-color: var(--af-color-border-subtle);
+  box-shadow: var(--af-shadow-sm);
+}
+
+.home-quick-label,
+.home-quick-meta {
+  color: var(--af-color-text-muted);
+}
+
+.home-quick-value {
+  color: var(--af-color-text-primary);
+}
+
+.dashboard-card {
+  background: var(--af-color-surface-raised);
+  border-color: var(--af-color-border-subtle);
+  box-shadow: var(--af-shadow-sm);
+}
+
+.dashboard-card h3 {
+  color: var(--af-color-primary);
+}
+
+.dashboard-main {
+  color: var(--af-color-text-primary);
+}
+
+.dashboard-sub,
+.dashboard-empty {
+  color: var(--af-color-text-muted);
+}
+
+.dashboard-chip {
+  background: var(--af-color-surface-muted);
+  border-color: var(--af-color-border);
+  color: var(--af-color-text-secondary);
+}
+
+.dashboard-progress {
+  background: var(--af-color-surface-muted);
+}
+
+.dashboard-btn {
+  background: var(--af-color-surface-muted);
+  border-color: var(--af-color-border);
+  color: var(--af-color-text-secondary);
+  transition:
+    color var(--af-motion-duration-fast) var(--af-motion-ease-standard),
+    background-color var(--af-motion-duration-fast) var(--af-motion-ease-standard),
+    border-color var(--af-motion-duration-fast) var(--af-motion-ease-standard),
+    box-shadow var(--af-motion-duration-fast) var(--af-motion-ease-standard);
+}
+
+.dashboard-btn:hover {
+  background: var(--af-color-primary-subtle);
+  border-color: var(--af-color-primary-border);
+  color: var(--af-color-primary);
+}
+
+/* Resumen semanal: días, estadísticas y racha distinguidos sin alterar datos. */
+.insights-panel {
+  background: var(--af-color-surface);
+  border-color: var(--af-color-border);
+  box-shadow: var(--af-shadow-sm);
+}
+
+.insights-head h3 {
+  color: var(--af-color-text-primary);
+}
+
+.insights-head p,
+.insight-day-date,
+.insight-day-meta,
+.insight-stat span {
+  color: var(--af-color-text-muted);
+}
+
+.insight-day,
+.insight-stat {
+  background: var(--af-color-surface-raised);
+  border-color: var(--af-color-border-subtle);
+}
+
+.insight-day-name {
+  color: var(--af-color-text-secondary);
+}
+
+.insight-day.today {
+  background: var(--af-color-primary-subtle);
+  border-color: var(--af-color-primary-border);
+}
+
+.insight-progress {
+  background: var(--af-color-surface-muted);
+}
+
+.insight-stat strong {
+  color: var(--af-color-text-primary);
+}
+
+.streak-badge {
+  background: var(--af-color-warning-bg);
+  border-color: var(--af-color-warning-border);
+  color: var(--af-color-warning-text);
+}
+
+.weekly-detail .tag {
+  background: var(--af-color-surface-muted);
+  border-color: var(--af-color-border);
+  color: var(--af-color-text-secondary);
+}
+
+/* Próximas actividades: lectura clara del horario y sus estados existentes. */
+.today-timeline {
+  background: var(--af-color-surface);
+  border-color: var(--af-color-border);
+  box-shadow: var(--af-shadow-sm);
+}
+
+.today-timeline-head h3 {
+  color: var(--af-color-text-primary);
+}
+
+.today-timeline-head p,
+.timeline-sub {
+  color: var(--af-color-text-muted);
+}
+
+.today-now-badge {
+  background: var(--af-color-primary-subtle);
+  border-color: var(--af-color-primary-border);
+  color: var(--af-color-primary);
+}
+
+.timeline-item {
+  background: var(--af-color-surface-raised);
+  border-color: var(--af-color-border-subtle);
+}
+
+.timeline-title {
+  color: var(--af-color-text-primary);
+}
+
+.timeline-time {
+  color: var(--af-color-primary);
+}
+
+.timeline-type {
+  background: var(--af-color-surface-muted);
+  border-color: var(--af-color-border);
+  color: var(--af-color-text-secondary);
+}
+
+.timeline-item.next {
+  background: var(--af-color-primary-subtle);
+  border-color: var(--af-color-primary-border);
+}
+
+/* Centro de control: conserva su estructura y sus estados, unifica superficies. */
+.smart-panel {
+  background: linear-gradient(135deg, var(--af-color-primary-subtle), transparent 62%), var(--af-color-surface);
+  border-color: var(--af-color-border);
+  box-shadow: var(--af-shadow-sm);
+}
+
+.smart-head h3 {
+  color: var(--af-color-text-primary);
+}
+
+.smart-head p {
+  color: var(--af-color-text-muted);
+}
+
+.smart-badge {
+  background: var(--af-color-surface-muted);
+  border-color: var(--af-color-border);
+  color: var(--af-color-text-secondary);
+}
+
+.smart-primary,
+.smart-side {
+  background: var(--af-color-surface-raised);
+  border-color: var(--af-color-border-subtle);
+}
+
+.smart-primary .label {
+  color: var(--af-color-text-muted);
+}
+
+.smart-primary .big,
+.smart-side strong,
+.quick-summary-card strong {
+  color: var(--af-color-text-primary);
+}
+
+.smart-primary .sub,
+.smart-side span,
+.quick-summary-card span {
+  color: var(--af-color-text-muted);
+}
+
+.smart-bar {
+  background: var(--af-color-surface-muted);
+}
+
+.quick-summary-card {
+  background: var(--af-color-surface-raised);
+  border-color: var(--af-color-border-subtle);
+}
+
+.smart-action {
+  background: var(--af-color-surface-muted);
+  border-color: var(--af-color-border);
+  color: var(--af-color-text-secondary);
+}
+
+.smart-action:hover {
+  background: var(--af-color-primary-subtle);
+  border-color: var(--af-color-primary-border);
+  color: var(--af-color-primary);
+}
+
+/* Accesibilidad: sin animaciones cuando el usuario solicita movimiento reducido. */
+@media (prefers-reduced-motion: reduce) {
+  .mobile-nav-btn,
+  .dashboard-btn {
+    transition: none !important;
+  }
+}

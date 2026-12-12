@@ -1,0 +1,31 @@
+/* AgendaFICH E87.5 — panel principal más compacto al iniciar.
+   Solo afecta los desplegables de Alimentación; conserva sus controles y contenido. */
+
+/* Los botones de herramientas siguen agrupados en el DOM, pero no ocupan espacio
+   hasta que el usuario abre «Más herramientas». */
+#nutritionPanel .e13-tools-disclosure:not([open]) > .e13-tools-content,
+#nutritionPanel .e13-tools-disclosure:not([open]) > .e18-last-tool-spotlight {
+  display: none !important;
+}
+
+/* Defensa adicional: el cuerpo de cada comida no ocupa espacio mientras está plegado. */
+#nutritionPanel #mealList .e15-meal-details:not([open]) > .e15-meal-details-body {
+  display: none !important;
+}
+
+/* Al expandir, se conserva el diseño de grilla definido por las capas existentes. */
+#nutritionPanel .e13-tools-disclosure[open] > .e13-tools-content {
+  visibility: visible;
+}
+
+#nutritionPanel .e13-tools-disclosure > summary,
+#nutritionPanel #mealList .e15-meal-details > summary {
+  touch-action: manipulation;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #nutritionPanel .e13-tools-disclosure > summary,
+  #nutritionPanel #mealList .e15-meal-details > summary {
+    scroll-behavior: auto;
+  }
+}

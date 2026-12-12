@@ -1,0 +1,117 @@
+/* AgendaFICH — E44: acabado responsivo y accesibilidad de Alimentación.
+   Esta capa corrige el ancho fijo heredado de las barras del resumen diario y refuerza
+   los estados accesibles. Todos los selectores visuales quedan limitados a Alimentación. */
+
+/* E11 dejó una regla de ancho fijo después de sus breakpoints. Esta capa restablece
+   una composición fluida sin cambiar qué datos se muestran ni cómo se calculan. */
+#nutritionPanel .nutrition-day-summary-head .nutrition-summary-progresses {
+  box-sizing: border-box;
+  width: min(270px, 38%);
+  max-width: 270px;
+  min-width: 205px;
+  flex: 0 1 270px;
+}
+#nutritionPanel .nutrition-day-summary-head .nutrition-summary-progress-row {
+  display: grid;
+  grid-template-columns: max-content minmax(44px, 1fr);
+  align-items: center;
+  min-width: 0;
+  gap: 9px;
+}
+#nutritionPanel .nutrition-day-summary-head .nutrition-summary-progress-row small {
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+#nutritionPanel .nutrition-summary-progress[role="progressbar"] {
+  min-width: 0;
+  isolation: isolate;
+}
+
+/* El aviso de sincronización siempre puede crecer con el texto, incluso con mensajes largos. */
+#nutritionPanel #nutritionSyncStatus {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+#nutritionPanel #nutritionSyncStatus > span:last-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Los selectores mantienen un área táctil cómoda y un foco claro sin depender del color. */
+#nutritionPanel #nutritionDays .workout-day-btn,
+#nutritionPanel #mealTabs .meal-tab {
+  min-width: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+#nutritionPanel #nutritionDays .workout-day-btn:focus-visible,
+#nutritionPanel #mealTabs .meal-tab:focus-visible,
+#nutritionPanel .nutrition-meal-order-toggle:focus-visible,
+#nutritionPanel .e13-progressive-disclosure > summary:focus-visible {
+  outline: 3px solid var(--n11-blue, #4786e8);
+  outline-offset: 3px;
+}
+
+/* En tablet se permite que el resumen se adapte al espacio real disponible. */
+@media (min-width: 701px) and (max-width: 900px) {
+  #nutritionPanel .nutrition-day-summary-head .nutrition-summary-progresses {
+    width: min(100%, 320px);
+    max-width: 100%;
+    min-width: 0;
+    flex: 1 1 240px;
+  }
+}
+
+/* En móvil las barras pasan debajo del título y ocupan el ancho disponible completo. */
+@media (max-width: 700px) {
+  #nutritionPanel .nutrition-day-summary-head .nutrition-summary-progresses {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    flex: 1 1 100%;
+  }
+  #nutritionPanel .nutrition-day-summary-head .nutrition-summary-progress-row {
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 10px;
+  }
+  #nutritionPanel #nutritionSummaryMeals {
+    max-width: 100%;
+    white-space: normal;
+  }
+  #nutritionPanel .nutrition-sync-status.is-warning,
+  #nutritionPanel .nutrition-sync-status.is-error {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 380px) {
+  #nutritionPanel .nutrition-day-summary-head .nutrition-summary-progress-row {
+    gap: 7px;
+  }
+  #nutritionPanel .nutrition-day-summary-head .nutrition-summary-progress-row small {
+    font-size: .63rem;
+    letter-spacing: .04em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #nutritionPanel .nutrition-day-summary-head .nutrition-summary-progress span,
+  #nutritionPanel #nutritionDays .workout-day-btn,
+  #nutritionPanel #mealTabs .meal-tab {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+@media (forced-colors: active) {
+  #nutritionPanel .nutrition-day-summary-head .nutrition-summary-progress,
+  #nutritionPanel #nutritionDays .workout-day-btn,
+  #nutritionPanel #mealTabs .meal-tab {
+    forced-color-adjust: auto;
+    border: 1px solid CanvasText;
+  }
+  #nutritionPanel #nutritionDays .workout-day-btn:focus-visible,
+  #nutritionPanel #mealTabs .meal-tab:focus-visible,
+  #nutritionPanel .e13-progressive-disclosure > summary:focus-visible {
+    outline: 2px solid Highlight;
+  }
+}

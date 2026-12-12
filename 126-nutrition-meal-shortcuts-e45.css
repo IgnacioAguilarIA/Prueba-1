@@ -1,0 +1,160 @@
+/* AgendaFICH E45 — acceso claro y aislado a comidas habituales de Alimentación. */
+body.e45-shortcut-open { overflow: hidden; overscroll-behavior: none; }
+#nutritionPanel .e45-shortcut-open-btn {
+  border-color: color-mix(in srgb, var(--n11-blue, #3478f6) 24%, var(--border, #dce4ef));
+}
+
+.e45-shortcut-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 1400;
+  display: grid;
+  place-items: center;
+  padding: clamp(8px, 2.5vw, 28px);
+  color: var(--text, #192a41);
+  font-family: inherit;
+}
+.e45-shortcut-backdrop {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: inherit;
+  background: rgb(12 23 40 / 58%);
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+  animation: e45-shortcut-fade .16s ease-out both;
+}
+.e45-shortcut-dialog {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(880px, 100%);
+  max-height: min(90dvh, 880px);
+  overflow: hidden;
+  border: 1px solid var(--border, #dce4ef);
+  border-radius: 24px;
+  background: var(--panel, var(--card, #fff));
+  color: var(--text, #192a41);
+  box-shadow: 0 28px 95px rgb(4 19 42 / 32%);
+  outline: none;
+  animation: e45-shortcut-rise .2s ease-out both;
+}
+.e45-shortcut-dialog:focus-visible { outline: 3px solid var(--n11-blue, #3478f6); outline-offset: 3px; }
+.e45-shortcut-dialog-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  padding: clamp(20px, 4vw, 30px) clamp(18px, 4vw, 32px) 20px;
+  border-bottom: 1px solid var(--border, #e0e7f0);
+  background: linear-gradient(118deg, color-mix(in srgb, var(--n11-blue, #3478f6) 7%, transparent), transparent 70%);
+}
+.e45-shortcut-eyebrow {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--n11-blue, #3478f6);
+  font-size: .68rem;
+  font-weight: 800;
+  letter-spacing: .15em;
+}
+.e45-shortcut-dialog-title-wrap h2 { margin: 0; font-size: clamp(1.28rem, 3vw, 1.7rem); line-height: 1.18; letter-spacing: -.035em; }
+.e45-shortcut-dialog-title-wrap p { max-width: 590px; margin: 9px 0 0; color: var(--muted, #65758c); font-size: .92rem; line-height: 1.5; }
+.e45-shortcut-close {
+  flex: 0 0 42px; width: 42px; height: 42px; display: grid; place-items: center;
+  border: 1px solid var(--border, #dce4ef); border-radius: 13px; background: var(--card, #fff);
+  color: var(--text, #192a41); font-size: 1.55rem; line-height: 1; cursor: pointer;
+}
+.e45-shortcut-dialog-body { min-height: 0; overflow: auto; padding: clamp(16px, 3vw, 26px); overscroll-behavior: contain; }
+.e45-shortcut-save-panel {
+  padding: 18px; border: 1px solid color-mix(in srgb, var(--n11-blue, #3478f6) 22%, var(--border, #dce4ef));
+  border-radius: 18px; background: color-mix(in srgb, var(--n11-blue, #3478f6) 4.5%, var(--card, #fff));
+}
+.e45-shortcut-save-heading { display: flex; align-items: flex-start; gap: 12px; }
+.e45-shortcut-save-icon { display: grid; place-items: center; flex: 0 0 38px; width: 38px; height: 38px; border-radius: 12px; background: color-mix(in srgb, var(--n11-blue, #3478f6) 13%, var(--card, #fff)); color: var(--n11-blue, #3478f6); font-size: 1.35rem; font-weight: 700; }
+.e45-shortcut-save-heading h3, .e45-shortcut-list-heading h3 { margin: 0; font-size: 1rem; font-weight: 800; letter-spacing: -.015em; }
+.e45-shortcut-save-heading p, .e45-shortcut-list-heading p { margin: 5px 0 0; color: var(--muted, #65758c); font-size: .83rem; line-height: 1.45; }
+.e45-shortcut-save-form { display: grid; gap: 8px; margin-top: 15px; }
+.e45-shortcut-save-form > label, .e45-shortcut-scale-label { color: var(--text, #24364e); font-size: .79rem; font-weight: 750; }
+.e45-shortcut-save-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 9px; }
+.e45-shortcut-save-row input, .e45-shortcut-scale-label input {
+  width: 100%; min-width: 0; min-height: 44px; box-sizing: border-box; padding: 10px 12px;
+  border: 1px solid var(--border, #d9e2ed); border-radius: 11px; background: var(--input-bg, var(--card, #fff));
+  color: var(--text, #192a41); font: inherit; font-size: .9rem; outline: none;
+}
+.e45-shortcut-save-row input:focus-visible, .e45-shortcut-scale-label input:focus-visible { border-color: var(--n11-blue, #3478f6); outline: 3px solid color-mix(in srgb, var(--n11-blue, #3478f6) 24%, transparent); outline-offset: 1px; }
+.e45-shortcut-primary, .e45-shortcut-use {
+  min-height: 44px; padding: 10px 15px; border: 1px solid var(--n11-blue, #3478f6); border-radius: 11px;
+  background: var(--n11-blue, #3478f6); color: #fff; font: inherit; font-size: .83rem; font-weight: 800; cursor: pointer;
+  transition: transform .14s ease, box-shadow .14s ease, opacity .14s ease;
+}
+.e45-shortcut-primary:hover:not(:disabled), .e45-shortcut-use:hover:not(:disabled) { box-shadow: 0 6px 16px rgb(36 104 220 / 18%); transform: translateY(-1px); }
+.e45-shortcut-primary:disabled, .e45-shortcut-use:disabled { opacity: .45; cursor: not-allowed; box-shadow: none; }
+.e45-shortcut-save-hint { color: var(--muted, #65758c); font-size: .75rem; line-height: 1.45; }
+.e45-shortcut-list-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin: 24px 0 12px; }
+.e45-shortcut-list-heading > span { flex: 0 0 auto; padding: 5px 9px; border: 1px solid var(--border, #dce4ef); border-radius: 999px; color: var(--muted, #65758c); font-size: .74rem; font-weight: 750; }
+.e45-shortcut-list { display: grid; gap: 11px; }
+.e45-shortcut-card { min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(190px, 235px); gap: 18px; padding: 16px; border: 1px solid var(--border, #e0e7f0); border-radius: 16px; background: var(--card, #fff); }
+.e45-shortcut-card-main { min-width: 0; align-self: center; }
+.e45-shortcut-card-heading { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.e45-shortcut-card-heading h3 { margin: 0; max-width: 100%; overflow-wrap: anywhere; font-size: 1rem; font-weight: 850; letter-spacing: -.02em; }
+.e45-shortcut-count-pill { padding: 4px 8px; border-radius: 999px; background: color-mix(in srgb, var(--n11-blue, #3478f6) 9%, var(--card, #fff)); color: var(--n11-blue, #3478f6); font-size: .68rem; font-weight: 750; }
+.e45-shortcut-food-preview { margin: 8px 0 6px; color: var(--muted, #65758c); font-size: .82rem; line-height: 1.5; overflow-wrap: anywhere; }
+.e45-shortcut-date { color: var(--muted, #7d8ba0); font-size: .72rem; }
+.e45-shortcut-card-actions { display: grid; align-content: center; gap: 8px; min-width: 0; }
+.e45-shortcut-scale-label { display: grid; grid-template-columns: 1fr; gap: 5px; font-size: .72rem; }
+.e45-shortcut-scale-label input { min-height: 39px; padding: 7px 10px; }
+.e45-shortcut-delete, .e45-shortcut-delete-confirm button, .e45-shortcut-dialog-footer button {
+  min-height: 38px; padding: 8px 11px; border: 1px solid var(--border, #dce4ef); border-radius: 10px; background: transparent;
+  color: var(--muted, #65758c); font: inherit; font-size: .78rem; font-weight: 750; cursor: pointer;
+}
+.e45-shortcut-delete:hover { color: var(--danger, #bf3c48); border-color: color-mix(in srgb, var(--danger, #bf3c48) 40%, var(--border, #dce4ef)); }
+.e45-shortcut-delete-confirm { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 5px; }
+.e45-shortcut-delete-confirm span { grid-column: 1 / -1; color: var(--text, #24364e); font-size: .75rem; font-weight: 750; }
+.e45-shortcut-delete-confirm .is-danger { color: var(--danger, #bf3c48); border-color: color-mix(in srgb, var(--danger, #bf3c48) 40%, var(--border, #dce4ef)); }
+.e45-shortcut-empty, .e45-shortcut-loading { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 150px; padding: 24px; border: 1px dashed var(--border, #dce4ef); border-radius: 16px; color: var(--muted, #65758c); text-align: center; gap: 8px; }
+.e45-shortcut-empty > span { font-size: 2rem; }
+.e45-shortcut-empty strong { color: var(--text, #24364e); font-size: .93rem; }
+.e45-shortcut-empty p { max-width: 430px; margin: 0; font-size: .82rem; line-height: 1.55; }
+.e45-shortcut-loading { flex-direction: row; min-height: 75px; font-size: .84rem; }
+.e45-shortcut-spinner { width: 17px; height: 17px; border: 2px solid var(--border, #dce4ef); border-top-color: var(--n11-blue, #3478f6); border-radius: 50%; animation: e45-shortcut-spin .65s linear infinite; }
+.e45-meal-shortcut-status { display: none; margin-top: 12px; padding: 11px 12px; border: 1px solid var(--border, #dce4ef); border-radius: 11px; font-size: .8rem; line-height: 1.45; overflow-wrap: anywhere; }
+.e45-meal-shortcut-status:not(:empty) { display: block; }
+.e45-meal-shortcut-status.is-success { border-color: color-mix(in srgb, #17865b 30%, var(--border, #dce4ef)); background: color-mix(in srgb, #17865b 8%, var(--card, #fff)); color: var(--text, #245844); }
+.e45-meal-shortcut-status.is-warning { border-color: color-mix(in srgb, #b5791d 32%, var(--border, #dce4ef)); background: color-mix(in srgb, #b5791d 9%, var(--card, #fff)); color: var(--text, #6c4b13); }
+.e45-meal-shortcut-status.is-error { border-color: color-mix(in srgb, var(--danger, #bf3c48) 35%, var(--border, #dce4ef)); background: color-mix(in srgb, var(--danger, #bf3c48) 7%, var(--card, #fff)); color: var(--text, #7d2730); }
+.e45-shortcut-dialog-footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px clamp(16px, 3vw, 26px); border-top: 1px solid var(--border, #e0e7f0); background: color-mix(in srgb, var(--card, #fff) 95%, var(--n11-blue, #3478f6)); }
+.e45-shortcut-dialog-footer > span { color: var(--muted, #65758c); font-size: .74rem; }
+.e45-shortcut-dialog-footer button { min-width: 92px; color: var(--text, #24364e); }
+.e45-shortcut-dialog button:focus-visible { outline: 3px solid var(--n11-blue, #3478f6); outline-offset: 2px; }
+@keyframes e45-shortcut-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes e45-shortcut-rise { from { opacity: 0; transform: translateY(8px) scale(.99); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes e45-shortcut-spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 620px) {
+  .e45-shortcut-layer { padding: 0; align-items: end; }
+  .e45-shortcut-backdrop { padding: 0; align-items: end; }
+  .e45-shortcut-dialog { width: 100%; max-height: 94dvh; border-radius: 22px 22px 0 0; border-bottom: 0; }
+  .e45-shortcut-dialog-head { padding: 21px 18px 16px; gap: 12px; }
+  .e45-shortcut-dialog-title-wrap p { font-size: .84rem; }
+  .e45-shortcut-dialog-body { padding: 14px; }
+  .e45-shortcut-save-panel { padding: 14px; border-radius: 15px; }
+  .e45-shortcut-save-row { grid-template-columns: minmax(0, 1fr); }
+  .e45-shortcut-primary { width: 100%; }
+  .e45-shortcut-list-heading { margin-top: 20px; }
+  .e45-shortcut-card { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 14px; }
+  .e45-shortcut-card-actions { grid-template-columns: minmax(0, 1fr) minmax(0, .55fr); gap: 8px; }
+  .e45-shortcut-scale-label { grid-column: 1 / -1; grid-template-columns: auto minmax(80px, 120px); align-items: center; justify-content: space-between; }
+  .e45-shortcut-use { grid-column: 1 / -1; }
+  .e45-shortcut-delete { grid-column: 1 / -1; }
+  .e45-shortcut-delete-confirm { grid-column: 1 / -1; }
+  .e45-shortcut-dialog-footer { padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .e45-shortcut-backdrop, .e45-shortcut-dialog, .e45-shortcut-primary, .e45-shortcut-use, .e45-shortcut-spinner { animation: none !important; transition: none !important; }
+}
+@media (forced-colors: active) {
+  .e45-shortcut-dialog, .e45-shortcut-save-panel, .e45-shortcut-card, .e45-shortcut-empty, .e45-shortcut-save-row input { border: 1px solid CanvasText; }
+  .e45-shortcut-primary, .e45-shortcut-use { border: 1px solid ButtonText; }
+  .e45-shortcut-dialog button:focus-visible, .e45-shortcut-save-row input:focus-visible { outline: 2px solid Highlight; }
+}

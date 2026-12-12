@@ -1,0 +1,53 @@
+/* E47 — ayuda a usar ingredientes con vencimiento próximo, sin editar inventario. */
+.e47-recipe-expiry-panel {
+  margin: 12px 0 16px;
+  padding: 15px;
+  border: 1px solid var(--border-color, #d8e1dc);
+  border-radius: 14px;
+  background: var(--surface-subtle, rgba(100, 120, 108, .045));
+  color: var(--text-color, inherit);
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+.e47-recipe-expiry-panel[hidden] { display: none !important; }
+.e47-recipe-expiry-heading h4 { margin: 0 0 4px; font-size: .98rem; line-height: 1.35; }
+.e47-recipe-expiry-heading p,
+.e47-recipe-expiry-summary,
+.e47-recipe-expiry-status,
+.e47-recipe-expiry-filter-status,
+.e47-recipe-expiry-caution { margin: 0; font-size: .86rem; line-height: 1.5; overflow-wrap: anywhere; }
+.e47-recipe-expiry-heading p,
+.e47-recipe-expiry-filter-status { color: var(--muted-text, #59665e); }
+.e47-recipe-expiry-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-items: end; }
+.e47-recipe-expiry-controls label { display: grid; gap: 5px; min-width: 0; font-size: .84rem; font-weight: 650; }
+.e47-recipe-expiry-controls select { width: 100%; max-width: 100%; min-width: 0; }
+.e47-recipe-expiry-controls button { min-height: 42px; grid-column: 1 / -1; justify-self: start; max-width: 100%; white-space: normal; }
+.e47-recipe-expiry-status[data-state="success"] { color: var(--success-color, #26754c); }
+.e47-recipe-expiry-status[data-state="error"] { color: var(--danger-color, #a52b2b); }
+.e47-recipe-expiry-summary { font-weight: 700; }
+.e47-recipe-expiry-caution { padding: 9px 10px; border-radius: 9px; background: var(--surface-elevated, rgba(100, 120, 108, .065)); color: var(--muted-text, #59665e); }
+.e47-recipe-expiry-badge { display: inline-flex; width: fit-content; max-width: 100%; margin-top: 7px; padding: 5px 9px; border: 1px solid var(--warning-color, #946200); border-radius: 999px; color: var(--warning-color, #875800); background: color-mix(in srgb, var(--warning-color, #946200) 8%, transparent); font-size: .78rem; font-weight: 700; line-height: 1.35; overflow-wrap: anywhere; }
+.e47-recipe-expiry-detail { display: block; margin-top: 5px; line-height: 1.5; overflow-wrap: anywhere; }
+.nutrition-recipe-card[data-e47-expiry-filter-hidden="true"] { display: none !important; }
+@media (max-width: 520px) {
+  .e47-recipe-expiry-panel { padding: 12px; }
+  .e47-recipe-expiry-controls { grid-template-columns: minmax(0, 1fr); }
+  .e47-recipe-expiry-controls button { grid-column: auto; width: 100%; justify-self: stretch; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .e47-recipe-expiry-panel *, .e47-recipe-expiry-badge { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
+@media (forced-colors: active) {
+  .e47-recipe-expiry-panel, .e47-recipe-expiry-badge { border: 1px solid CanvasText; }
+}
+.e47-recipe-expiry-inventory { min-width: 0; border: 1px solid var(--border-color, #d8e1dc); border-radius: 10px; padding: 10px 12px; background: var(--surface-elevated, rgba(255,255,255,.55)); }
+.e47-recipe-expiry-inventory > summary { cursor: pointer; font-size: .86rem; font-weight: 700; line-height: 1.45; }
+.e47-recipe-expiry-inventory > summary:focus-visible { outline: 2px solid var(--focus-color, #246b4b); outline-offset: 3px; border-radius: 3px; }
+.e47-recipe-expiry-inventory-status { margin: 8px 0 0; color: var(--muted-text, #59665e); font-size: .82rem; line-height: 1.45; }
+.e47-recipe-expiry-inventory-list { display: grid; gap: 8px; margin: 9px 0 0; padding: 0; list-style: none; }
+.e47-expiry-inventory-item { display: grid; gap: 2px; min-width: 0; padding: 8px 0; border-top: 1px solid var(--border-color, #d8e1dc); }
+.e47-expiry-inventory-item strong { font-size: .85rem; overflow-wrap: anywhere; }
+.e47-expiry-inventory-item span { color: var(--muted-text, #59665e); font-size: .81rem; line-height: 1.45; overflow-wrap: anywhere; }
+.e47-expiry-inventory-review { width: fit-content; padding: 2px 6px; border: 1px solid var(--warning-color, #946200); border-radius: 999px; color: var(--warning-color, #875800); font-size: .73rem; font-weight: 700; }
+.e47-expiry-inventory-more { padding-top: 4px; color: var(--muted-text, #59665e); font-size: .81rem; }

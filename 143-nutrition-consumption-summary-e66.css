@@ -1,0 +1,170 @@
+/* Agenda FICH — E66: lectura visual del resumen y del avance de consumo.
+   Capa exclusivamente presentacional; acotada al panel de Alimentación. */
+#nutritionPanel .nutrition-summary-consumed .nutrition-summary-metric {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 0;
+}
+
+#nutritionPanel .e66-metric-comparison {
+  display: grid;
+  gap: 5px;
+  margin-top: 7px;
+  min-width: 0;
+}
+
+#nutritionPanel .e66-metric-comparison-text {
+  display: block;
+  color: var(--muted, #94a3b8);
+  font-size: .66rem;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+#nutritionPanel .e66-metric-comparison-track,
+#nutritionPanel .e66-meal-consumption-track {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(127, 127, 127, .17);
+}
+
+#nutritionPanel .e66-metric-comparison-fill,
+#nutritionPanel .e66-meal-consumption-fill {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent, #3b82f6);
+  transition: width .22s ease;
+}
+
+#nutritionPanel .e66-metric-comparison[data-state="over"] .e66-metric-comparison-fill {
+  background: var(--accent, #3b82f6);
+}
+
+#nutritionPanel .e66-metric-comparison[data-state="unknown"] .e66-metric-comparison-track,
+#nutritionPanel .e66-metric-comparison[data-state="empty"] .e66-metric-comparison-track {
+  display: none;
+}
+
+/* Progreso independiente por comida: utiliza exclusivamente las filas ya renderizadas por E54. */
+#nutritionPanel #mealList .nutrition-consumption-panel {
+  box-sizing: border-box;
+  padding: 13px;
+  border: 1px solid rgba(127, 127, 127, .17);
+  border-radius: 14px;
+  background: rgba(127, 127, 127, .045);
+}
+
+#nutritionPanel #mealList .e66-meal-consumption-progress {
+  display: grid;
+  gap: 6px;
+  margin: 0 0 10px;
+  padding: 0 1px 10px;
+  border-bottom: 1px solid rgba(127, 127, 127, .13);
+}
+
+#nutritionPanel #mealList .e66-meal-consumption-progress-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+}
+
+#nutritionPanel #mealList .e66-meal-consumption-status {
+  min-width: 0;
+  color: var(--muted, #94a3b8);
+  font-size: .69rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+#nutritionPanel #mealList .e66-meal-consumption-count {
+  flex: 0 0 auto;
+  color: inherit;
+  font-size: .69rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+#nutritionPanel #mealList .e66-meal-consumption-progress[data-state="complete"] .e66-meal-consumption-status {
+  color: var(--success, #16a34a);
+}
+
+#nutritionPanel #mealList .nutrition-consumption-item {
+  min-width: 0;
+  border-color: rgba(127, 127, 127, .14);
+}
+
+#nutritionPanel #mealList .nutrition-consumption-item.is-consumed .nutrition-consumption-name {
+  opacity: 1;
+}
+
+#nutritionPanel #mealList .nutrition-consumption-item.is-consumed .nutrition-consumption-name strong {
+  color: inherit;
+}
+
+#nutritionPanel #mealList .nutrition-consumption-item.is-consumed .nutrition-consumption-name small {
+  opacity: .82;
+}
+
+#nutritionPanel #mealList .nutrition-consumption-toggle:focus-visible,
+#nutritionPanel #mealList .nutrition-consumption-all:focus-visible {
+  outline: 2px solid var(--accent, #3b82f6);
+  outline-offset: 2px;
+}
+
+body.light #nutritionPanel .e66-metric-comparison-text,
+body.light #nutritionPanel #mealList .e66-meal-consumption-status {
+  color: #64748b;
+}
+
+body.light #nutritionPanel #mealList .nutrition-consumption-panel {
+  border-color: #dbe4ef;
+  background: #f8fafc;
+}
+
+body.light #nutritionPanel #mealList .nutrition-consumption-item {
+  border-color: #e2e8f0;
+  background: #fff;
+}
+
+@media (max-width: 560px) {
+  #nutritionPanel #mealList .nutrition-consumption-panel {
+    padding: 11px;
+  }
+  #nutritionPanel #mealList .e66-meal-consumption-progress-head {
+    align-items: flex-start;
+  }
+  #nutritionPanel .e66-metric-comparison-text {
+    font-size: .64rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #nutritionPanel .e66-metric-comparison-fill,
+  #nutritionPanel .e66-meal-consumption-fill {
+    transition: none !important;
+  }
+}
+
+@media (forced-colors: active) {
+  #nutritionPanel .e66-metric-comparison-track,
+  #nutritionPanel .e66-meal-consumption-track,
+  #nutritionPanel #mealList .nutrition-consumption-panel,
+  #nutritionPanel #mealList .nutrition-consumption-item {
+    border: 1px solid CanvasText;
+  }
+  #nutritionPanel .e66-metric-comparison-fill,
+  #nutritionPanel .e66-meal-consumption-fill {
+    background: Highlight;
+  }
+}

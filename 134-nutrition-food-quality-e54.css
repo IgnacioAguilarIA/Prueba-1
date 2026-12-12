@@ -1,0 +1,40 @@
+/* E54 — etiquetas de procedencia y revisión de posibles duplicados.
+   Los selectores quedan limitados al autocompletado y al modal de Alimentación. */
+.nutrition-food-e54-quality-chip{display:inline-flex;align-items:center;align-self:flex-start;gap:.3rem;max-width:100%;width:max-content;margin-top:.15rem;padding:.18rem .48rem;border:1px solid var(--border-color,rgba(120,130,140,.28));border-radius:999px;font-size:.69rem;font-weight:650;line-height:1.35;white-space:normal;color:var(--text-secondary,#596579);background:var(--surface-secondary,#f3f5f8)}
+.nutrition-food-e54-quality-chip.is-verified{color:#17663e;background:#e9f7ef;border-color:#b9e5ca}
+.nutrition-food-e54-quality-chip.is-incomplete{color:#8b4b08;background:#fff3df;border-color:#f0d3a1}
+.nutrition-food-e54-quality-chip.is-source,.nutrition-food-e54-quality-chip.is-manual,.nutrition-food-e54-quality-chip.is-legacy{color:#694c0c;background:#fff9e8;border-color:#eadba7}
+.nutrition-food-e54-review{display:grid;gap:.85rem;margin:1rem 0;padding:1rem;border:1px solid rgba(185,125,34,.42);border-radius:15px;background:var(--surface,#fff);color:var(--text,#202631);box-shadow:0 8px 22px rgba(20,28,40,.07)}
+.nutrition-food-e54-review-head{display:flex;gap:.7rem;align-items:flex-start}
+.nutrition-food-e54-review-head>span{display:grid;place-items:center;flex:0 0 2rem;width:2rem;height:2rem;border-radius:50%;background:#fff0d4;color:#8b4b08;font-weight:850;font-size:1.2rem}
+.nutrition-food-e54-review h4{margin:0;font-size:1rem;line-height:1.35}
+.nutrition-food-e54-review p{margin:.28rem 0 0;color:var(--text-secondary,#596579);font-size:.88rem;line-height:1.5}
+.nutrition-food-e54-match-list{display:grid;gap:.6rem;max-height:19rem;overflow:auto;overscroll-behavior:contain}
+.nutrition-food-e54-match{display:grid;gap:.28rem;padding:.8rem;border:1px solid var(--border-color,rgba(120,130,140,.28));border-radius:12px;background:var(--surface-secondary,#f7f8fa);min-width:0}
+.nutrition-food-e54-match-top{display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap}
+.nutrition-food-e54-match-kind{font-size:.72rem;font-weight:750;border-radius:999px;padding:.2rem .48rem;background:#fff0d4;color:#8b4b08}
+.nutrition-food-e54-match-kind.is-brand-variant,.nutrition-food-e54-match-kind.is-prep-variant,.nutrition-food-e54-match-kind.is-unit-variant{background:#edf2fb;color:#35557b}
+.nutrition-food-e54-match-source{font-size:.72rem;color:var(--text-secondary,#596579)}
+.nutrition-food-e54-match>strong{font-size:.96rem;overflow-wrap:anywhere}
+.nutrition-food-e54-match>span,.nutrition-food-e54-match>small{color:var(--text-secondary,#596579);font-size:.8rem;line-height:1.45;overflow-wrap:anywhere}
+.nutrition-food-e54-quality-note.is-verified{color:#17663e}
+.nutrition-food-e54-quality-note.is-incomplete{color:#8b4b08}
+.nutrition-food-e54-diff{color:#8b4b08!important}
+.nutrition-food-e54-use{justify-self:start;min-height:38px;margin-top:.3rem;padding:.45rem .7rem;border:1px solid var(--border-color,rgba(120,130,140,.35));border-radius:9px;background:var(--surface,#fff);color:var(--text,#202631);font:inherit;font-size:.82rem;font-weight:650;cursor:pointer}
+.nutrition-food-e54-review-actions{display:flex;gap:.55rem;flex-wrap:wrap;align-items:center}
+.nutrition-food-e54-review-actions button{min-height:42px}
+.nutrition-food-e54-confirm{border:1px solid #9b6220;border-radius:10px;background:#9b6220;color:#fff;padding:.65rem .9rem;font:inherit;font-weight:700;cursor:pointer}
+.nutrition-food-e54-confirm:hover{background:#825019}
+.nutrition-food-e54-footnote{font-size:.78rem!important}
+#nutritionAdvancedModal .nutrition-food-e54-review button:focus-visible,.nutrition-food-e54-quality-chip:focus-visible{outline:3px solid #4c8bf5;outline-offset:2px}
+@media(max-width:420px){.nutrition-food-e54-review{padding:.75rem;margin:.75rem 0}.nutrition-food-e54-review-actions{display:grid;grid-template-columns:1fr}.nutrition-food-e54-review-actions button{width:100%}.nutrition-food-e54-match-top{align-items:flex-start}}
+@media(prefers-color-scheme:dark){.nutrition-food-e54-quality-chip.is-verified{color:#9de1b9;background:#173d2b;border-color:#2f6e4c}.nutrition-food-e54-quality-chip.is-incomplete{color:#ffd28d;background:#4d361b;border-color:#86602d}.nutrition-food-e54-quality-chip.is-source,.nutrition-food-e54-quality-chip.is-manual,.nutrition-food-e54-quality-chip.is-legacy{color:#e8d5a0;background:#3e371f;border-color:#72602b}.nutrition-food-e54-review{background:var(--surface,#181d25);color:var(--text,#edf0f5)}.nutrition-food-e54-match{background:var(--surface-secondary,#222a35)}.nutrition-food-e54-use{background:var(--surface,#181d25);color:var(--text,#edf0f5)}.nutrition-food-e54-match-kind.is-brand-variant,.nutrition-food-e54-match-kind.is-prep-variant,.nutrition-food-e54-match-kind.is-unit-variant{background:#26374c;color:#c4dcff}}
+body.dark .nutrition-food-e54-quality-chip.is-verified,[data-theme="dark"] .nutrition-food-e54-quality-chip.is-verified{color:#9de1b9;background:#173d2b;border-color:#2f6e4c}
+body.dark .nutrition-food-e54-quality-chip.is-incomplete,[data-theme="dark"] .nutrition-food-e54-quality-chip.is-incomplete{color:#ffd28d;background:#4d361b;border-color:#86602d}
+body.dark .nutrition-food-e54-quality-chip.is-source,body.dark .nutrition-food-e54-quality-chip.is-manual,body.dark .nutrition-food-e54-quality-chip.is-legacy,[data-theme="dark"] .nutrition-food-e54-quality-chip.is-source,[data-theme="dark"] .nutrition-food-e54-quality-chip.is-manual,[data-theme="dark"] .nutrition-food-e54-quality-chip.is-legacy{color:#e8d5a0;background:#3e371f;border-color:#72602b}
+body.dark .nutrition-food-e54-review,[data-theme="dark"] .nutrition-food-e54-review{background:var(--surface,#181d25);color:var(--text,#edf0f5)}
+body.dark .nutrition-food-e54-match,[data-theme="dark"] .nutrition-food-e54-match{background:var(--surface-secondary,#222a35)}
+body.dark .nutrition-food-e54-use,[data-theme="dark"] .nutrition-food-e54-use{background:var(--surface,#181d25);color:var(--text,#edf0f5)}
+body.dark .nutrition-food-e54-match-kind.is-brand-variant,body.dark .nutrition-food-e54-match-kind.is-prep-variant,body.dark .nutrition-food-e54-match-kind.is-unit-variant,[data-theme="dark"] .nutrition-food-e54-match-kind.is-brand-variant,[data-theme="dark"] .nutrition-food-e54-match-kind.is-prep-variant,[data-theme="dark"] .nutrition-food-e54-match-kind.is-unit-variant{background:#26374c;color:#c4dcff}
+@media(prefers-reduced-motion:reduce){.nutrition-food-e54-review *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+@media(forced-colors:active){.nutrition-food-e54-review,.nutrition-food-e54-match,.nutrition-food-e54-quality-chip{border:1px solid CanvasText}.nutrition-food-e54-confirm,.nutrition-food-e54-use{border:1px solid ButtonText}}

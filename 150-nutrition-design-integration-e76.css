@@ -1,0 +1,366 @@
+/* AgendaFICH — E76: integración visual de Alimentación con el sistema E73–E75.
+   Capa exclusivamente visual. No cambia estructura, identificadores, eventos,
+   cálculos, validaciones, persistencia, sincronización ni navegación.
+   Los selectores quedan limitados al panel nutricional y sus diálogos. */
+
+/* 1. Un único origen de color: conserva --n11-* como contrato interno existente,
+   pero los conecta a los tokens globales para evitar una paleta paralela. */
+#nutritionPanel,
+body.light #nutritionPanel {
+  --n11-bg: var(--af-color-canvas);
+  --n11-surface: var(--af-color-surface);
+  --n11-surface-raised: var(--af-color-surface-raised);
+  --n11-surface-soft: var(--af-color-surface-muted);
+  --n11-border: var(--af-color-border);
+  --n11-border-strong: var(--af-color-border-strong);
+  --n11-text: var(--af-color-text-primary);
+  --n11-muted: var(--af-color-text-muted);
+  --n11-blue: var(--af-color-primary);
+  --n11-blue-strong: var(--af-color-primary-hover);
+  --n11-green: var(--af-color-success);
+  --n11-green-soft: var(--af-color-success-bg);
+  --n11-shadow: var(--af-shadow-lg);
+  color: var(--af-color-text-primary);
+}
+
+/* Los formularios nutricionales y sus ventanas avanzadas reciben los mismos
+   tokens sin afectar los modales de Entrenamiento ni los modales compartidos. */
+#nutritionOverlay,
+#goalOverlay,
+.nutrition-advanced-modal,
+.nutrition-routine-modal,
+.nutrition-week-modal,
+.nutrition-plan-editor-dialog,
+.nutrition-quality-dialog,
+.nutrition-pantry-modal {
+  --n11-bg: var(--af-color-canvas);
+  --n11-surface: var(--af-color-surface);
+  --n11-surface-raised: var(--af-color-surface-raised);
+  --n11-surface-soft: var(--af-color-surface-muted);
+  --n11-border: var(--af-color-border);
+  --n11-border-strong: var(--af-color-border-strong);
+  --n11-text: var(--af-color-text-primary);
+  --n11-muted: var(--af-color-text-muted);
+  --n11-blue: var(--af-color-primary);
+  --n11-blue-strong: var(--af-color-primary-hover);
+  --n11-green: var(--af-color-success);
+  --n11-green-soft: var(--af-color-success-bg);
+}
+
+/* 2. Jerarquía y superficies del panel diario. */
+#nutritionPanel .nutrition-head {
+  border-bottom-color: var(--af-color-border);
+}
+
+#nutritionPanel .nutrition-day-summary {
+  border: 1px solid var(--af-color-border);
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--af-color-surface) 95%, var(--af-color-primary-subtle)) 0%,
+    var(--af-color-surface) 68%,
+    color-mix(in srgb, var(--af-color-surface) 94%, var(--af-color-success-bg)) 100%
+  );
+  box-shadow: var(--af-shadow-sm);
+}
+
+#nutritionPanel .nutrition-day-summary-head .nutrition-summary-progresses {
+  border-color: var(--af-color-border);
+  background: color-mix(in srgb, var(--af-color-surface-muted) 72%, transparent);
+}
+
+#nutritionPanel #nutritionSummaryMeals {
+  border-color: var(--af-color-border);
+  background: var(--af-color-surface-muted);
+  color: var(--af-color-text-secondary);
+}
+
+#nutritionPanel .nutrition-summary-progress {
+  border-color: var(--af-color-border);
+  background: color-mix(in srgb, var(--af-color-text-muted) 16%, var(--af-color-surface-muted));
+}
+
+#nutritionPanel .nutrition-summary-progress-row small,
+#nutritionPanel .nutrition-summary-metric > span,
+#nutritionPanel .nutrition-summary-block-title {
+  color: var(--af-color-text-secondary);
+}
+
+#nutritionPanel .nutrition-summary-planned .nutrition-summary-metric {
+  border-color: var(--af-color-border);
+  background: var(--af-color-surface);
+}
+
+#nutritionPanel .nutrition-summary-planned .nutrition-summary-metric strong {
+  color: var(--af-color-text-primary);
+}
+
+#nutritionPanel .nutrition-summary-consumed {
+  border-color: var(--af-color-success-border);
+  background: color-mix(in srgb, var(--af-color-success-bg) 72%, var(--af-color-surface));
+}
+
+#nutritionPanel .nutrition-summary-consumed .nutrition-summary-metric {
+  border-color: var(--af-color-success-border);
+  background: var(--af-color-success-bg);
+}
+
+#nutritionPanel .nutrition-summary-consumed .nutrition-summary-block-title,
+#nutritionPanel .nutrition-summary-consumed .nutrition-summary-metric strong {
+  color: var(--af-color-success-text);
+}
+
+/* 3. Selectores: mismo lenguaje visual en días y tipos de comida; no se cambia
+   el estado activo ni el orden que administra JavaScript. */
+#nutritionPanel #nutritionDays {
+  border-color: var(--af-color-border);
+  background: color-mix(in srgb, var(--af-color-surface-muted) 82%, transparent);
+}
+
+#nutritionPanel #nutritionDays .workout-day-btn:not(.active) {
+  border-color: var(--af-color-border);
+  background: var(--af-color-surface);
+  color: var(--af-color-text-secondary);
+}
+
+#nutritionPanel #nutritionDays .workout-day-btn.active {
+  border-color: var(--af-color-primary);
+  background: var(--af-color-primary);
+  color: var(--af-color-on-primary);
+  box-shadow: var(--af-shadow-sm);
+}
+
+#nutritionPanel #mealTabs .meal-tab {
+  border-color: var(--af-color-border);
+  background: var(--af-color-surface);
+  color: var(--af-color-text-secondary);
+}
+
+#nutritionPanel #mealTabs .meal-tab.active,
+body.light #nutritionPanel #mealTabs .meal-tab.active,
+body:not(.light) #nutritionPanel #mealTabs .meal-tab.active {
+  border-color: var(--af-color-primary-border);
+  background: var(--af-color-primary-subtle);
+  color: var(--af-color-primary);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--af-color-primary) 10%, transparent);
+}
+
+/* 4. Herramientas agrupadas y tarjetas de comida. */
+#nutritionPanel .nutrition-actions .e13-tools-disclosure {
+  border-color: var(--af-color-border);
+  background: var(--af-color-surface);
+  color: var(--af-color-text-primary);
+}
+
+#nutritionPanel .e15-tool-group {
+  border-color: var(--af-color-border);
+  background: color-mix(in srgb, var(--af-color-surface-muted) 66%, var(--af-color-surface));
+}
+
+#nutritionPanel .e15-tool-group-title-wrap h4 {
+  color: var(--af-color-text-primary);
+}
+
+#nutritionPanel .e15-tool-group-title-wrap small,
+#nutritionPanel .e15-tool-group-count {
+  color: var(--af-color-text-muted);
+}
+
+#nutritionPanel .nutrition-actions .e15-tool-group-actions > button {
+  border-color: var(--af-color-border);
+  background: var(--af-color-surface);
+  color: var(--af-color-text-primary);
+}
+
+#nutritionPanel #mealList .meal-card,
+body.light #nutritionPanel #mealList .meal-card {
+  border-color: var(--af-color-border);
+  background: var(--af-color-surface);
+  box-shadow: var(--af-shadow-sm);
+}
+
+#nutritionPanel #mealList .meal-name {
+  color: var(--af-color-text-primary);
+}
+
+#nutritionPanel #mealList .meal-foods,
+#nutritionPanel #mealList .meal-description,
+#nutritionPanel #mealList .e15-meal-card-preview {
+  color: var(--af-color-text-muted);
+}
+
+#nutritionPanel #mealList .meal-chip,
+#nutritionPanel #mealList .meal-actions .meal-action {
+  border-color: var(--af-color-border);
+  background: var(--af-color-surface-muted);
+  color: var(--af-color-text-secondary);
+}
+
+#nutritionPanel #mealList .meal-actions .meal-action.delete {
+  color: var(--af-color-danger);
+}
+
+#nutritionPanel #mealList .e15-meal-details {
+  border-top-color: var(--af-color-border);
+  background: color-mix(in srgb, var(--af-color-surface-muted) 62%, var(--af-color-surface));
+}
+
+#nutritionPanel #mealList .e15-meal-details > summary {
+  color: var(--af-color-text-secondary);
+}
+
+#nutritionPanel #mealList .meal-empty {
+  border-color: var(--af-color-border-strong);
+  background: var(--af-color-surface-muted);
+  color: var(--af-color-text-secondary);
+}
+
+/* 5. Objetivos y estados informativos se mantienen secundarios y legibles. */
+#nutritionPanel .e13-goals-details {
+  border-color: var(--af-color-border);
+  background: var(--af-color-surface);
+}
+
+#nutritionPanel .e13-goals-details > summary .e13-disclosure-title {
+  color: var(--af-color-text-primary);
+}
+
+#nutritionPanel .e13-goals-details > summary .e13-disclosure-subtitle {
+  color: var(--af-color-text-muted);
+}
+
+#nutritionPanel .e13-goals-details .goal-card {
+  border-color: var(--af-color-border);
+  background: var(--af-color-surface);
+}
+
+#nutritionPanel .goal-settings {
+  border-color: var(--af-color-border);
+  background: var(--af-color-surface-muted);
+  color: var(--af-color-text-secondary);
+}
+
+/* 6. Formularios: contraste y foco coherentes en el editor y en los diálogos
+   nutricionales avanzados; se conservan tamaños y comportamiento responsive. */
+#nutritionOverlay .modal,
+#goalOverlay .modal,
+.nutrition-advanced-modal,
+.nutrition-routine-modal,
+.nutrition-week-modal,
+.nutrition-plan-editor-dialog,
+.nutrition-quality-dialog,
+.nutrition-pantry-modal {
+  border-color: var(--af-color-border);
+  background-color: var(--af-color-surface);
+  color: var(--af-color-text-primary);
+}
+
+body.light #nutritionOverlay .modal,
+body.light #goalOverlay .modal {
+  border-color: var(--af-color-border);
+}
+
+#nutritionOverlay .modal-head,
+#goalOverlay .modal-head {
+  border-bottom-color: var(--af-color-border);
+  background-color: var(--af-color-surface);
+}
+
+#nutritionOverlay .nutrition-entry-section {
+  border-color: var(--af-color-border);
+  background: var(--af-color-surface-muted);
+}
+
+#nutritionOverlay :is(input, select, textarea),
+#goalOverlay :is(input, select, textarea),
+.nutrition-advanced-modal :is(input, select, textarea),
+.nutrition-routine-modal :is(input, select, textarea),
+.nutrition-week-modal :is(input, select, textarea),
+.nutrition-plan-editor-dialog :is(input, select, textarea),
+.nutrition-quality-dialog :is(input, select, textarea),
+.nutrition-pantry-modal :is(input, select, textarea) {
+  border-color: var(--af-color-border-strong);
+  background-color: var(--af-color-surface);
+  color: var(--af-color-text-primary);
+}
+
+body.light #nutritionOverlay :is(input, select, textarea),
+body.light #goalOverlay :is(input, select, textarea) {
+  border-color: var(--af-color-border-strong);
+  background-color: var(--af-color-surface);
+  color: var(--af-color-text-primary);
+}
+
+#nutritionOverlay :is(input, select, textarea)::placeholder,
+#goalOverlay :is(input, select, textarea)::placeholder,
+.nutrition-advanced-modal :is(input, select, textarea)::placeholder,
+.nutrition-routine-modal :is(input, select, textarea)::placeholder,
+.nutrition-week-modal :is(input, select, textarea)::placeholder,
+.nutrition-plan-editor-dialog :is(input, select, textarea)::placeholder,
+.nutrition-quality-dialog :is(input, select, textarea)::placeholder,
+.nutrition-pantry-modal :is(input, select, textarea)::placeholder {
+  color: var(--af-color-text-muted);
+  opacity: 1;
+}
+
+#nutritionOverlay :is(input, select, textarea):focus-visible,
+#goalOverlay :is(input, select, textarea):focus-visible,
+.nutrition-advanced-modal :is(input, select, textarea):focus-visible,
+.nutrition-routine-modal :is(input, select, textarea):focus-visible,
+.nutrition-week-modal :is(input, select, textarea):focus-visible,
+.nutrition-plan-editor-dialog :is(input, select, textarea):focus-visible,
+.nutrition-quality-dialog :is(input, select, textarea):focus-visible,
+.nutrition-pantry-modal :is(input, select, textarea):focus-visible,
+#nutritionPanel :is(button, summary, a[href]):focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--af-color-primary) 68%, transparent);
+  outline-offset: 2px;
+}
+
+/* 7. Stati coerenti per mouse, tastiera, contrasto elevato e movimento ridotto. */
+@media (hover: hover) and (pointer: fine) {
+  #nutritionPanel #mealList .meal-card:hover {
+    border-color: var(--af-color-border-strong);
+    box-shadow: var(--af-shadow-md);
+  }
+
+  #nutritionPanel #mealList .meal-actions .meal-action:hover:not(:disabled),
+  #nutritionPanel .nutrition-actions .e15-tool-group-actions > button:hover:not(:disabled) {
+    border-color: var(--af-color-primary-border);
+    color: var(--af-color-primary);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #nutritionPanel *,
+  #nutritionOverlay *,
+  #goalOverlay *,
+  .nutrition-advanced-modal *,
+  .nutrition-routine-modal *,
+  .nutrition-week-modal *,
+  .nutrition-plan-editor-dialog *,
+  .nutrition-quality-dialog *,
+  .nutrition-pantry-modal * {
+    scroll-behavior: auto !important;
+    transition-duration: 1ms !important;
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+@media (forced-colors: active) {
+  #nutritionPanel .nutrition-day-summary,
+  #nutritionPanel #nutritionDays,
+  #nutritionPanel #mealTabs .meal-tab,
+  #nutritionPanel #mealList .meal-card,
+  #nutritionPanel .e13-goals-details,
+  #nutritionPanel .e15-tool-group,
+  #nutritionOverlay .modal,
+  #goalOverlay .modal {
+    border: 1px solid CanvasText;
+  }
+
+  #nutritionPanel :is(button, summary, a[href]):focus-visible,
+  #nutritionOverlay :is(input, select, textarea):focus-visible,
+  #goalOverlay :is(input, select, textarea):focus-visible {
+    outline: 2px solid Highlight;
+  }
+}

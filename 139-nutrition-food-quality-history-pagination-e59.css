@@ -1,0 +1,14 @@
+/* E59 — Herramientas compactas para explorar, paginar y exportar el historial de alimentos. */
+.e58-controls label:has(#e59-from),
+.e58-controls label:has(#e59-to) { min-width: 138px; }
+.e58-controls input[type="date"] { width: 100%; min-width: 0; box-sizing: border-box; }
+.e59-toolbar { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin:12px 0 4px; }
+.e59-toolbar .small-btn { min-height:40px; }
+#e59-pagination-note { margin:8px 0; }
+#e59-more:disabled, #e59-export:disabled { opacity:.58; cursor:not-allowed; }
+@media (max-width:560px) {
+  .e58-controls label:has(#e59-from), .e58-controls label:has(#e59-to) { min-width:0; width:100%; }
+  .e59-toolbar { display:grid; grid-template-columns:1fr; }
+  .e59-toolbar .small-btn { width:100%; }
+}
+@media (prefers-reduced-motion:reduce) { .e59-toolbar *, #e59-more, #e59-export { scroll-behavior:auto!important; transition:none!important; animation:none!important; } }

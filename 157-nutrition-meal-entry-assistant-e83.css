@@ -1,0 +1,94 @@
+/* AgendaFICH E83 — flujo directo para agregar varios alimentos a una comida.
+   Todos los selectores quedan limitados al modal de Alimentación. */
+#nutritionOverlay .e83-meal-add-hint {
+  display: grid;
+  gap: 3px;
+  margin: 8px 0 2px;
+  padding: 10px 12px;
+  border: 1px solid rgba(59, 130, 246, .2);
+  border-radius: 12px;
+  background: rgba(59, 130, 246, .07);
+  color: #cbd5e1;
+  font-size: .76rem;
+  line-height: 1.45;
+}
+#nutritionOverlay .e83-meal-add-hint strong {
+  color: #dbeafe;
+  font-size: .79rem;
+  font-weight: 850;
+}
+#nutritionOverlay .e83-meal-add-hint span { color: #9eacc1; }
+#nutritionOverlay .e83-unit-equivalence-hint {
+  margin: 7px 0 0;
+  color: #94a3b8;
+  font-size: .72rem;
+  line-height: 1.45;
+}
+#nutritionOverlay .e83-meal-ingredient-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  min-height: 27px;
+  margin-inline-start: auto;
+  padding: 4px 9px;
+  border: 1px solid rgba(148, 163, 184, .2);
+  border-radius: 999px;
+  background: rgba(148, 163, 184, .08);
+  color: #aebbd0;
+  font-size: .7rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+#nutritionOverlay .e83-meal-ingredient-count.is-filled {
+  border-color: rgba(34, 197, 94, .28);
+  background: rgba(34, 197, 94, .09);
+  color: #86efac;
+}
+#nutritionOverlay .nutrition-meal-builder-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+#nutritionOverlay .nutrition-meal-builder-heading > .nutrition-entry-step { flex: 0 0 36px; }
+#nutritionOverlay .nutrition-meal-builder-heading > div { min-width: 0; flex: 1 1 180px; }
+#nutritionOverlay #nutritionFoodCatalogStatus[role="status"] { min-height: 1.4em; }
+#nutritionOverlay #nutritionFoodSearch:focus-visible,
+#nutritionOverlay #nutritionMealBuilderAdd:focus-visible,
+#nutritionOverlay #nutritionFoodApply:focus-visible,
+#nutritionOverlay #saveMealBtn:focus-visible {
+  outline: 3px solid #60a5fa;
+  outline-offset: 2px;
+}
+@media (max-width: 600px) {
+  #nutritionOverlay .e83-meal-add-hint { padding: 9px 10px; font-size: .73rem; }
+  #nutritionOverlay .e83-meal-ingredient-count { margin-inline-start: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #nutritionOverlay .e83-meal-add-hint { scroll-behavior: auto; }
+}
+@media (forced-colors: active) {
+  #nutritionOverlay .e83-meal-add-hint,
+  #nutritionOverlay .e83-meal-ingredient-count { border: 1px solid CanvasText; }
+}
+
+/* Contraste de la capa de ayuda en tema claro. */
+body.light #nutritionOverlay .e83-meal-add-hint {
+  border-color: #bfdbfe;
+  background: #eff6ff;
+  color: #334155;
+}
+body.light #nutritionOverlay .e83-meal-add-hint strong { color: #1d4ed8; }
+body.light #nutritionOverlay .e83-meal-add-hint span { color: #475569; }
+body.light #nutritionOverlay .e83-unit-equivalence-hint { color: #526176; }
+body.light #nutritionOverlay .e83-meal-ingredient-count {
+  border-color: #cbd5e1;
+  background: #f1f5f9;
+  color: #475569;
+}
+body.light #nutritionOverlay .e83-meal-ingredient-count.is-filled {
+  border-color: #bbf7d0;
+  background: #f0fdf4;
+  color: #166534;
+}

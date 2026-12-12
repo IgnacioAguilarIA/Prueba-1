@@ -1,0 +1,14 @@
+/* AgendaFICH E55 — cola de revisión accionable, limitada al informe de calidad de Alimentación. */
+.nutrition-quality-workbench{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:end;margin:10px 0 12px;padding:12px;border:1px solid var(--line,rgba(148,163,184,.25));border-radius:12px;background:var(--soft-bg,rgba(148,163,184,.05));min-width:0}
+.nutrition-quality-workbench label{display:grid;gap:5px;min-width:0;color:var(--muted,#64748b);font-size:11px;font-weight:750}
+.nutrition-quality-workbench input,.nutrition-quality-workbench select{width:100%;min-width:0;min-height:42px;padding:8px 10px;border:1px solid var(--line,#cbd5e1);border-radius:9px;background:var(--card,#fff);color:var(--text,#0f172a);font:inherit;box-sizing:border-box}
+.nutrition-quality-workbench .nutrition-quality-note{grid-column:1/-1;margin:0}
+.nutrition-quality-food-actions{flex-wrap:wrap;gap:8px}
+.nutrition-quality-food-actions button{min-height:42px}
+.nutrition-quality-edit{border:1px solid var(--line,#cbd5e1);background:var(--soft-bg,rgba(148,163,184,.08));color:var(--text,#0f172a);border-radius:9px;padding:8px 12px;font:inherit;font-size:12px;font-weight:750;cursor:pointer}
+body.light .nutrition-quality-workbench{background:#f8fafc;border-color:#dbe3ee}
+body.light .nutrition-quality-workbench input,body.light .nutrition-quality-workbench select{background:#fff;color:#0f172a;border-color:#cbd5e1}
+body.light .nutrition-quality-edit{background:#fff;color:#0f172a;border-color:#cbd5e1}
+.nutrition-quality-workbench input:focus-visible,.nutrition-quality-workbench select:focus-visible,.nutrition-quality-edit:focus-visible{outline:3px solid var(--blue,#2563eb);outline-offset:2px}
+@media(max-width:760px){.nutrition-quality-workbench{grid-template-columns:1fr}.nutrition-quality-workbench .nutrition-quality-note{grid-column:auto}.nutrition-quality-food-actions{display:grid;grid-template-columns:1fr}.nutrition-quality-food-actions button{width:100%;min-height:44px}}
+@media(forced-colors:active){.nutrition-quality-workbench,.nutrition-quality-workbench input,.nutrition-quality-workbench select,.nutrition-quality-edit{border:1px solid CanvasText}.nutrition-quality-workbench input:focus-visible,.nutrition-quality-workbench select:focus-visible,.nutrition-quality-edit:focus-visible{outline:2px solid Highlight}}

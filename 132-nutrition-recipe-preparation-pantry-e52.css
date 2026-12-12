@@ -1,0 +1,52 @@
+/* AgendaFICH E52 — isolated UI for real recipe preparation + pantry transaction. */
+.e52-recipe-prep-launch{width:100%;white-space:normal;line-height:1.35;text-align:center;margin-top:.35rem}
+.e52-recipe-prep-overlay{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:clamp(8px,2vw,24px);background:rgba(9,18,28,.68);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);overflow:auto}
+.e52-recipe-prep-dialog{box-sizing:border-box;width:min(760px,100%);max-height:min(92dvh,1000px);overflow:auto;border:1px solid var(--border-color,rgba(127,140,160,.28));border-radius:22px;background:var(--card-bg,var(--surface,#fff));color:var(--text-color,inherit);box-shadow:0 28px 90px rgba(0,0,0,.32);outline:none}
+.e52-recipe-prep-head{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;padding:clamp(16px,3vw,25px);border-bottom:1px solid var(--border-color,rgba(127,140,160,.24));position:sticky;top:0;z-index:2;background:var(--card-bg,var(--surface,#fff))}
+.e52-recipe-prep-eyebrow{display:block;font-size:.68rem;letter-spacing:.12em;font-weight:800;opacity:.68;margin-bottom:.45rem}
+.e52-recipe-prep-head h2{font-size:clamp(1.15rem,3.5vw,1.55rem);line-height:1.2;margin:0 0 .45rem;font-weight:800}
+.e52-recipe-prep-head p{margin:0;line-height:1.45;opacity:.78;font-size:.92rem;max-width:55ch}
+.e52-recipe-prep-close{flex:0 0 auto;width:40px;height:40px;border:1px solid var(--border-color,rgba(127,140,160,.35));border-radius:12px;background:transparent;color:inherit;font-size:1.5rem;cursor:pointer}
+.e52-recipe-prep-body{padding:clamp(14px,3vw,24px)}
+.e52-recipe-prep-recipe-card{display:grid;gap:.3rem;padding:14px 16px;margin-bottom:16px;border:1px solid var(--border-color,rgba(127,140,160,.26));border-radius:15px;background:var(--subtle-bg,rgba(120,130,150,.07))}
+.e52-recipe-prep-recipe-card strong{font-size:1.04rem;font-weight:800}
+.e52-recipe-prep-recipe-card span,.e52-recipe-prep-recipe-card small{line-height:1.45;opacity:.78}
+.e52-recipe-prep-form{display:grid;gap:14px}
+.e52-recipe-prep-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.e52-recipe-prep-fields label,.e52-recipe-prep-notes{display:grid;gap:7px;min-width:0;font-size:.88rem;font-weight:700}
+.e52-recipe-prep-fields input,.e52-recipe-prep-notes textarea{box-sizing:border-box;width:100%;min-width:0;max-width:100%;padding:11px 12px;border:1px solid var(--input-border,var(--border-color,rgba(127,140,160,.4)));border-radius:11px;background:var(--input-bg,var(--surface,#fff));color:inherit;font:inherit;font-weight:500}
+.e52-recipe-prep-fields input:focus,.e52-recipe-prep-notes textarea:focus,.e52-recipe-prep-dialog button:focus-visible{outline:3px solid var(--focus-ring,#5598f0);outline-offset:2px}
+.e52-recipe-prep-notes textarea{resize:vertical}
+.e52-recipe-prep-refresh-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.e52-recipe-prep-refresh-row span{font-size:.78rem;opacity:.72}
+.e52-recipe-prep-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:12px 0}
+.e52-recipe-prep-summary>div{min-width:0;border:1px solid var(--border-color,rgba(127,140,160,.24));border-radius:13px;padding:11px 12px;display:grid;gap:5px;background:var(--subtle-bg,rgba(120,130,150,.06))}
+.e52-recipe-prep-summary span{font-size:.75rem;line-height:1.3;opacity:.73}
+.e52-recipe-prep-summary strong{font-size:1.15rem;overflow-wrap:anywhere}
+.e52-recipe-prep-preview-note,.e52-recipe-prep-preview-foot{font-size:.82rem;line-height:1.5;opacity:.8;margin:8px 0}
+.e52-recipe-prep-ingredients{list-style:none;margin:12px 0;padding:0;display:grid;gap:8px}
+.e52-recipe-prep-ingredient{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:11px 12px;border:1px solid var(--border-color,rgba(127,140,160,.25));border-radius:13px}
+.e52-recipe-prep-ingredient>div{min-width:0;display:grid;gap:4px}
+.e52-recipe-prep-ingredient strong{overflow-wrap:anywhere;font-size:.91rem}
+.e52-recipe-prep-ingredient small,.e52-recipe-prep-ingredient span{font-size:.78rem;line-height:1.4;overflow-wrap:anywhere}
+.e52-recipe-prep-ingredient small{opacity:.75}
+.e52-recipe-prep-pill{flex:0 0 auto;padding:4px 8px;border-radius:999px;font-size:.72rem!important;font-weight:800;border:1px solid currentColor}
+.e52-recipe-prep-ingredient.is-covered .e52-recipe-prep-pill{color:var(--success-text,#18734a);background:var(--success-bg,rgba(35,160,100,.1))}
+.e52-recipe-prep-ingredient.is-partial .e52-recipe-prep-pill,.e52-recipe-prep-ingredient.is-missing .e52-recipe-prep-pill{color:var(--warning-text,#946000);background:var(--warning-bg,rgba(230,160,30,.1))}
+.e52-recipe-prep-ingredient.is-review .e52-recipe-prep-pill{color:var(--danger-text,#a92c34);background:var(--danger-bg,rgba(210,65,75,.1))}
+.e52-recipe-prep-warning,.e52-recipe-prep-danger-note{margin:10px 0;padding:12px 14px;border:1px solid var(--warning-border,rgba(190,135,25,.4));border-radius:12px;background:var(--warning-bg,rgba(230,160,30,.08));font-size:.82rem;line-height:1.5}
+.e52-recipe-prep-danger-note{border-color:var(--danger-border,rgba(190,60,65,.32));background:var(--danger-bg,rgba(210,65,75,.06))}
+.e52-recipe-prep-error{padding:12px 14px;border:1px solid var(--danger-border,rgba(190,60,65,.4));border-radius:12px;color:var(--danger-text,#a92c34);background:var(--danger-bg,rgba(210,65,75,.08));line-height:1.5}
+.e52-recipe-prep-status{min-height:1.3em;font-size:.84rem;line-height:1.5;overflow-wrap:anywhere}
+.e52-recipe-prep-actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;padding-top:6px}
+.e52-recipe-prep-primary,.e52-recipe-prep-secondary{min-height:42px;padding:10px 14px;border:1px solid var(--border-color,rgba(127,140,160,.3));border-radius:11px;font:inherit;font-size:.86rem;font-weight:800;cursor:pointer}
+.e52-recipe-prep-primary{background:var(--accent,#2563eb);color:var(--accent-contrast,#fff);border-color:transparent;flex:1 1 250px}
+.e52-recipe-prep-secondary{background:transparent;color:inherit}
+.e52-recipe-prep-dialog button:disabled{opacity:.55;cursor:not-allowed}
+.e52-recipe-prep-loading{padding:24px;text-align:center;line-height:1.5}
+.e52-recipe-prep-toast{position:fixed;z-index:100001;right:16px;bottom:16px;max-width:min(520px,calc(100vw - 32px));padding:14px 16px;border:1px solid var(--border-color,rgba(127,140,160,.28));border-radius:14px;background:var(--card-bg,var(--surface,#fff));color:var(--text-color,inherit);box-shadow:0 12px 40px rgba(0,0,0,.22);font-size:.9rem;line-height:1.5}
+.e52-recipe-prep-toast.is-success{border-color:var(--success-border,rgba(35,160,100,.45))}.e52-recipe-prep-toast.is-warning{border-color:var(--warning-border,rgba(190,135,25,.5))}.e52-recipe-prep-toast.is-error{border-color:var(--danger-border,rgba(190,60,65,.5))}
+@media(max-width:620px){.e52-recipe-prep-overlay{padding:0;align-items:flex-end}.e52-recipe-prep-dialog{width:100%;max-height:94dvh;border-radius:20px 20px 0 0;border-bottom:0}.e52-recipe-prep-head{padding:15px 15px 13px}.e52-recipe-prep-body{padding:14px}.e52-recipe-prep-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.e52-recipe-prep-fields label:first-child{grid-column:1/-1}.e52-recipe-prep-summary{gap:7px}.e52-recipe-prep-summary>div{padding:9px}.e52-recipe-prep-summary strong{font-size:1rem}.e52-recipe-prep-ingredient{padding:10px;gap:8px}.e52-recipe-prep-pill{max-width:78px;white-space:normal;text-align:center}.e52-recipe-prep-actions{display:grid;grid-template-columns:1fr}.e52-recipe-prep-primary,.e52-recipe-prep-secondary{width:100%;min-height:44px}.e52-recipe-prep-toast{left:12px;right:12px;bottom:12px;max-width:none}}
+@media(max-width:360px){.e52-recipe-prep-fields{grid-template-columns:minmax(0,1fr)}.e52-recipe-prep-fields label:first-child{grid-column:auto}.e52-recipe-prep-summary{grid-template-columns:1fr 1fr}.e52-recipe-prep-summary>div:last-child{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){.e52-recipe-prep-overlay,.e52-recipe-prep-dialog,.e52-recipe-prep-toast{scroll-behavior:auto;animation:none;transition:none}}
+@media(forced-colors:active){.e52-recipe-prep-dialog,.e52-recipe-prep-ingredient,.e52-recipe-prep-summary>div,.e52-recipe-prep-primary,.e52-recipe-prep-secondary{border:1px solid CanvasText}.e52-recipe-prep-pill{border:1px solid CanvasText}.e52-recipe-prep-dialog button:focus-visible{outline:2px solid Highlight}}

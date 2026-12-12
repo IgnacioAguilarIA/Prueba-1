@@ -1,0 +1,188 @@
+/* AgendaFICH E91 — flujo contextual Planificar → Compras → Despensa. */
+.e91-kitchen-flow {
+  display: grid;
+  gap: 11px;
+  min-width: 0;
+  margin: 0 0 14px;
+  padding: 13px 14px;
+  border: 1px solid var(--border-color, rgba(116, 139, 166, .34));
+  border-radius: 15px;
+  background: var(--surface-muted, rgba(116, 139, 166, .08));
+  color: var(--text-color, inherit);
+}
+.e91-kitchen-flow-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+}
+.e91-kitchen-flow-heading strong {
+  min-width: 0;
+  font-size: .96rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.e91-kitchen-flow-heading > span {
+  color: var(--text-muted, #64748b);
+  font-size: .78rem;
+  text-align: right;
+}
+.e91-kitchen-flow-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.e91-kitchen-flow-steps li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 0;
+  min-height: 37px;
+  padding: 6px 8px;
+  border: 1px solid var(--border-color, rgba(116, 139, 166, .25));
+  border-radius: 10px;
+  background: var(--surface-color, rgba(255, 255, 255, .45));
+  color: var(--text-muted, #64748b);
+  font-size: .82rem;
+  font-weight: 650;
+  line-height: 1.2;
+}
+.e91-kitchen-flow-steps li.is-current {
+  border-color: var(--accent-color, #4b91e8);
+  background: var(--accent-soft, rgba(59, 130, 246, .12));
+  color: var(--text-color, inherit);
+}
+.e91-kitchen-flow-steps li.is-complete .e91-kitchen-flow-index {
+  background: var(--success-color, #198754);
+  color: #fff;
+}
+.e91-kitchen-flow-index {
+  display: inline-grid;
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--surface-strong, rgba(100, 116, 139, .16));
+  font-size: .75rem;
+  font-weight: 750;
+}
+.e91-kitchen-flow-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.e91-kitchen-flow-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 44px;
+  padding: 9px 13px;
+  border: 1px solid var(--border-color, rgba(116, 139, 166, .4));
+  border-radius: 10px;
+  background: var(--surface-color, transparent);
+  color: var(--text-color, inherit);
+  font: inherit;
+  font-size: .88rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  transition: border-color .16s ease, background-color .16s ease, transform .16s ease;
+}
+.e91-kitchen-flow-button:hover {
+  border-color: var(--accent-color, #4b91e8);
+  background: var(--accent-soft, rgba(59, 130, 246, .1));
+}
+.e91-kitchen-flow-button:focus-visible {
+  outline: 3px solid var(--focus-ring, rgba(59, 130, 246, .6));
+  outline-offset: 2px;
+}
+.e91-kitchen-flow-button.is-primary {
+  border-color: var(--accent-color, #3578dc);
+  background: var(--accent-color, #3578dc);
+  color: #fff;
+}
+.e91-kitchen-flow-button.is-primary:hover {
+  filter: brightness(1.06);
+}
+.e91-kitchen-flow-note {
+  margin: 0;
+  color: var(--text-muted, #64748b);
+  font-size: .82rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 620px) {
+  .e91-kitchen-flow {
+    gap: 9px;
+    padding: 11px;
+    border-radius: 13px;
+  }
+  .e91-kitchen-flow-heading {
+    display: grid;
+    gap: 2px;
+  }
+  .e91-kitchen-flow-heading > span {
+    text-align: left;
+  }
+  .e91-kitchen-flow-steps {
+    gap: 5px;
+  }
+  .e91-kitchen-flow-steps li {
+    gap: 5px;
+    min-height: 35px;
+    padding: 5px 4px;
+    font-size: .75rem;
+  }
+  .e91-kitchen-flow-index {
+    flex-basis: 20px;
+    width: 20px;
+    height: 20px;
+  }
+  .e91-kitchen-flow-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .e91-kitchen-flow-button {
+    min-height: 46px;
+    padding: 8px 9px;
+    font-size: .83rem;
+  }
+  .e91-kitchen-flow-note {
+    font-size: .78rem;
+  }
+}
+@media (max-width: 350px) {
+  .e91-kitchen-flow-steps li {
+    gap: 3px;
+    font-size: .69rem;
+  }
+  .e91-kitchen-flow-index {
+    flex-basis: 18px;
+    width: 18px;
+    height: 18px;
+  }
+  .e91-kitchen-flow-actions {
+    grid-template-columns: 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .e91-kitchen-flow-button { transition: none; }
+}
+@media (forced-colors: active) {
+  .e91-kitchen-flow,
+  .e91-kitchen-flow-steps li,
+  .e91-kitchen-flow-button { border: 1px solid CanvasText; }
+  .e91-kitchen-flow-steps li.is-current,
+  .e91-kitchen-flow-button.is-primary { outline: 1px solid Highlight; }
+}

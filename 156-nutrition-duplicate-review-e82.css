@@ -1,0 +1,61 @@
+/* AgendaFICH E82 — retiro del bloque repetido de objetivos y comparación de duplicados. */
+
+/* Las cuatro tarjetas de consumo/objetivo repetían datos que el usuario pidió retirar.
+   Se conserva el nodo y sus descendientes para que renderGoalCards()/renderNutritionGoals()
+   puedan seguir actualizando estado sin romper listeners ni cálculos. */
+#nutritionPanel #nutritionGoalsDisclosure {
+  display: none !important;
+}
+
+/* Comparación explícita de los dos registros sugeridos como posibles duplicados. */
+#e79NutritionLibraryOverlay .e82-library-duplicate-records {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+#e79NutritionLibraryOverlay .e82-library-duplicate-record {
+  display: grid;
+  align-content: start;
+  gap: 7px;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid var(--af-color-border, rgba(127,127,127,.22));
+  border-radius: 11px;
+  background: var(--af-color-surface-muted, rgba(127,127,127,.045));
+}
+#e79NutritionLibraryOverlay .e82-library-duplicate-record strong {
+  display: block;
+  color: var(--af-color-text-primary, inherit);
+  font-size: .8rem;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+#e79NutritionLibraryOverlay .e82-library-duplicate-record small {
+  display: block;
+  color: var(--af-color-text-secondary, inherit);
+  font-size: .68rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+#e79NutritionLibraryOverlay .e82-library-duplicate-record .e79-library-action {
+  width: 100%;
+  min-height: 40px;
+  margin-top: auto;
+}
+#e79NutritionLibraryOverlay .e82-library-duplicate-record .e79-library-action:focus-visible {
+  outline: 3px solid var(--af-color-focus-ring, #60a5fa);
+  outline-offset: 2px;
+}
+#e79NutritionLibraryOverlay .e82-library-duplicate-comparison-note {
+  margin: 10px 0 0;
+  color: var(--af-color-text-muted, inherit);
+  font-size: .68rem;
+  line-height: 1.45;
+}
+@media (max-width: 440px) {
+  #e79NutritionLibraryOverlay .e82-library-duplicate-records { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #e79NutritionLibraryOverlay .e82-library-duplicate-record { scroll-behavior: auto; }
+}

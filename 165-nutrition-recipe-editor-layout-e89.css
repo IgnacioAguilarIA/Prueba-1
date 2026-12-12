@@ -1,0 +1,127 @@
+/* AgendaFICH E89 — jerarquía y divulgación progresiva del editor de recetas.
+   Todos los selectores quedan limitados al modal de Alimentación. */
+#nutritionAdvancedModal .e89-recipe-ingredient-workspace {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  padding: clamp(11px, 2vw, 16px);
+  border: 1px solid var(--af-color-border, rgba(127,127,127,.24));
+  border-radius: 16px;
+  background: var(--af-color-surface-muted, rgba(127,127,127,.045));
+}
+#nutritionAdvancedModal .e89-recipe-ingredient-intro {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+#nutritionAdvancedModal .e89-recipe-ingredient-intro strong {
+  color: var(--af-color-text-primary, inherit);
+  font-size: .94rem;
+  font-weight: 800;
+}
+#nutritionAdvancedModal .e89-recipe-ingredient-intro small {
+  color: var(--af-color-text-muted, currentColor);
+  font-size: .76rem;
+  line-height: 1.45;
+}
+#nutritionAdvancedModal .e89-recipe-ingredient-workspace .nutrition-recipe-add-ingredient {
+  display: grid;
+  gap: 9px;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--af-color-border, rgba(127,127,127,.2));
+  border-radius: 12px;
+  background: var(--af-color-surface, rgba(255,255,255,.42));
+}
+#nutritionAdvancedModal .e89-recipe-ingredient-workspace .nutrition-recipe-editor-section {
+  display: grid;
+  gap: 9px;
+  min-width: 0;
+  padding-top: 2px;
+}
+#nutritionAdvancedModal .e89-recipe-ingredient-workspace .nutrition-recipe-search-row {
+  align-items: stretch;
+}
+#nutritionAdvancedModal .e89-recipe-ingredient-workspace .nutrition-recipe-search-row input {
+  min-height: 44px;
+}
+#nutritionAdvancedModal .e89-recipe-ingredient-workspace .nutrition-recipe-search-row button {
+  min-width: 82px;
+  min-height: 44px;
+}
+#nutritionAdvancedModal .e89-recipe-optional {
+  min-width: 0;
+  border: 1px solid var(--af-color-border, rgba(127,127,127,.24));
+  border-radius: 13px;
+  background: var(--af-color-surface-muted, rgba(127,127,127,.035));
+  overflow: clip;
+}
+#nutritionAdvancedModal .e89-recipe-optional > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 54px;
+  padding: 11px 14px;
+  color: var(--af-color-text-primary, inherit);
+  cursor: pointer;
+  list-style: none;
+  -webkit-tap-highlight-color: transparent;
+}
+#nutritionAdvancedModal .e89-recipe-optional > summary::-webkit-details-marker { display: none; }
+#nutritionAdvancedModal .e89-recipe-optional-copy {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+#nutritionAdvancedModal .e89-recipe-optional-copy strong {
+  font-size: .84rem;
+  font-weight: 800;
+}
+#nutritionAdvancedModal .e89-recipe-optional-copy small {
+  color: var(--af-color-text-muted, currentColor);
+  font-size: .73rem;
+  line-height: 1.4;
+}
+#nutritionAdvancedModal .e89-recipe-optional-icon {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+  place-items: center;
+  border: 1px solid var(--af-color-border, rgba(127,127,127,.25));
+  border-radius: 9px;
+  color: var(--af-color-text-secondary, inherit);
+  font-size: 1rem;
+  transition: transform .16s ease;
+}
+#nutritionAdvancedModal .e89-recipe-optional[open] .e89-recipe-optional-icon { transform: rotate(180deg); }
+#nutritionAdvancedModal .e89-recipe-optional-body {
+  display: grid;
+  gap: 12px;
+  padding: 0 14px 14px;
+  border-top: 1px solid var(--af-color-border-subtle, rgba(127,127,127,.14));
+}
+#nutritionAdvancedModal .e89-recipe-optional-body > .field:first-child { margin-top: 12px; }
+#nutritionAdvancedModal .e89-recipe-optional-body .nutrition-recipe-procedure { margin: 0; }
+#nutritionAdvancedModal .e89-recipe-optional-body .nutrition-advanced-note { margin: 0; }
+#nutritionAdvancedModal .e89-recipe-optional > summary:focus-visible {
+  outline: 3px solid var(--af-color-focus-ring, #397fc5);
+  outline-offset: -3px;
+}
+@media (max-width: 620px) {
+  #nutritionAdvancedModal .e89-recipe-ingredient-workspace { gap: 10px; padding: 10px; }
+  #nutritionAdvancedModal .e89-recipe-ingredient-workspace .nutrition-recipe-add-ingredient { padding: 10px; }
+  #nutritionAdvancedModal .e89-recipe-optional > summary { min-height: 52px; padding: 10px 12px; }
+  #nutritionAdvancedModal .e89-recipe-optional-body { padding: 0 11px 11px; }
+  #nutritionAdvancedModal .e89-recipe-optional-body .nutrition-recipe-procedure { padding: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #nutritionAdvancedModal .e89-recipe-optional-icon { transition: none; }
+}
+@media (forced-colors: active) {
+  #nutritionAdvancedModal .e89-recipe-ingredient-workspace,
+  #nutritionAdvancedModal .e89-recipe-ingredient-workspace .nutrition-recipe-add-ingredient,
+  #nutritionAdvancedModal .e89-recipe-optional { border: 1px solid CanvasText; }
+  #nutritionAdvancedModal .e89-recipe-optional > summary:focus-visible { outline: 2px solid Highlight; }
+}

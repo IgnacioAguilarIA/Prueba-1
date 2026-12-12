@@ -1,0 +1,171 @@
+/* AgendaFICH E68 — señales claras de calidad y descripción plegable en tarjetas. */
+#nutritionPanel #mealList .e15-meal-card-preview[hidden] {
+  display: none !important;
+}
+#nutritionPanel #mealList .e15-meal-card-preview:not([hidden]) {
+  display: block;
+}
+
+#nutritionOverlay .e68-food-quality,
+#nutritionAdvancedModal .e68-user-food-quality {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  width: max-content;
+  max-width: 100%;
+  margin-top: 5px;
+  padding: 3px 8px;
+  border: 1px solid #d8e0ea;
+  border-radius: 999px;
+  background: #f4f7fb;
+  color: #46566c;
+  font-size: .68rem;
+  font-weight: 750;
+  line-height: 1.35;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+#nutritionOverlay .e68-food-quality.is-verified,
+#nutritionAdvancedModal .e68-user-food-quality.is-verified {
+  color: #17633d;
+  background: #e9f7ef;
+  border-color: #b9e5ca;
+}
+#nutritionOverlay .e68-food-quality.is-optional,
+#nutritionAdvancedModal .e68-user-food-quality.is-optional {
+  color: #315a80;
+  background: #eaf3fb;
+  border-color: #c4d9ed;
+}
+#nutritionOverlay .e68-food-quality.is-incomplete,
+#nutritionAdvancedModal .e68-user-food-quality.is-incomplete {
+  color: #8b4b08;
+  background: #fff3df;
+  border-color: #f0d3a1;
+}
+#nutritionOverlay .e68-food-quality.is-source,
+#nutritionOverlay .e68-food-quality.is-manual,
+#nutritionOverlay .e68-food-quality.is-legacy,
+#nutritionAdvancedModal .e68-user-food-quality.is-source,
+#nutritionAdvancedModal .e68-user-food-quality.is-manual,
+#nutritionAdvancedModal .e68-user-food-quality.is-legacy {
+  color: #72520d;
+  background: #fff9e8;
+  border-color: #eadba7;
+}
+#nutritionOverlay .nutrition-food-result-per100 {
+  display: block;
+  margin-top: 4px;
+  color: #64748b;
+  font-size: .66rem;
+  font-weight: 650;
+}
+#nutritionOverlay .nutrition-food-result-missing,
+#nutritionAdvancedModal .e68-user-food-missing {
+  display: block;
+  margin-top: 4px;
+  color: #8b4b08;
+  font-size: .7rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+#nutritionOverlay .nutrition-food-result-macros b,
+#nutritionAdvancedModal .e68-user-food-macros {
+  font-variant-numeric: tabular-nums;
+}
+#nutritionAdvancedModal .e68-user-food-quality {
+  margin-top: 4px;
+}
+#nutritionAdvancedModal .e68-user-food-source {
+  color: var(--muted, #64748b);
+  font-size: .7rem;
+  overflow-wrap: anywhere;
+}
+#nutritionAdvancedModal .e68-food-form-advisory {
+  margin: 8px 0 12px;
+  padding: 9px 11px;
+  border: 1px solid #d8e3f0;
+  border-radius: 10px;
+  background: #f5f8fc;
+  color: #43546b;
+  font-size: .76rem;
+  line-height: 1.45;
+}
+#nutritionAdvancedModal .e68-food-form-advisory[data-state="warning"] {
+  border-color: #e8c58b;
+  background: #fff7e8;
+  color: #81500d;
+}
+#nutritionAdvancedModal .e68-food-form-advisory[data-state="ok"] {
+  border-color: #b9e5ca;
+  background: #effaf3;
+  color: #17633d;
+}
+#nutritionAdvancedModal .nutrition-user-food-card { min-width: 0; }
+#nutritionAdvancedModal .nutrition-user-food-main { min-width: 0; }
+#nutritionAdvancedModal .nutrition-user-food-main > * { overflow-wrap: anywhere; }
+#nutritionAdvancedModal .e68-user-food-macros { line-height: 1.5; }
+
+body.light #nutritionOverlay .e68-food-quality.is-verified,
+body.light #nutritionAdvancedModal .e68-user-food-quality.is-verified { color: #17633d; background: #e9f7ef; border-color: #b9e5ca; }
+body.light #nutritionOverlay .e68-food-quality.is-optional,
+body.light #nutritionAdvancedModal .e68-user-food-quality.is-optional { color: #315a80; background: #eaf3fb; border-color: #c4d9ed; }
+body.light #nutritionOverlay .e68-food-quality.is-incomplete,
+body.light #nutritionAdvancedModal .e68-user-food-quality.is-incomplete { color: #8b4b08; background: #fff3df; border-color: #f0d3a1; }
+body.light #nutritionOverlay .e68-food-quality.is-source,
+body.light #nutritionOverlay .e68-food-quality.is-manual,
+body.light #nutritionOverlay .e68-food-quality.is-legacy,
+body.light #nutritionAdvancedModal .e68-user-food-quality.is-source,
+body.light #nutritionAdvancedModal .e68-user-food-quality.is-manual,
+body.light #nutritionAdvancedModal .e68-user-food-quality.is-legacy { color: #72520d; background: #fff9e8; border-color: #eadba7; }
+body.dark #nutritionOverlay .e68-food-quality.is-verified,
+body.dark #nutritionAdvancedModal .e68-user-food-quality.is-verified { color: #9de1b9; background: #173d2b; border-color: #2f6e4c; }
+body.dark #nutritionOverlay .e68-food-quality.is-optional,
+body.dark #nutritionAdvancedModal .e68-user-food-quality.is-optional { color: #a9d4f5; background: #203b52; border-color: #456a89; }
+body.dark #nutritionOverlay .e68-food-quality.is-incomplete,
+body.dark #nutritionAdvancedModal .e68-user-food-quality.is-incomplete { color: #ffd28d; background: #4d361b; border-color: #86602d; }
+body.dark #nutritionOverlay .e68-food-quality.is-source,
+body.dark #nutritionOverlay .e68-food-quality.is-manual,
+body.dark #nutritionOverlay .e68-food-quality.is-legacy,
+body.dark #nutritionAdvancedModal .e68-user-food-quality.is-source,
+body.dark #nutritionAdvancedModal .e68-user-food-quality.is-manual,
+body.dark #nutritionAdvancedModal .e68-user-food-quality.is-legacy { color: #e8d5a0; background: #3e371f; border-color: #72602b; }
+body.dark #nutritionAdvancedModal .e68-food-form-advisory { color: #d8e2f0; background: #202b3b; border-color: #40536d; }
+body.dark #nutritionAdvancedModal .e68-food-form-advisory[data-state="warning"] { color: #ffd28d; background: #3c2e1d; border-color: #86602d; }
+body.dark #nutritionAdvancedModal .e68-food-form-advisory[data-state="ok"] { color: #9de1b9; background: #173d2b; border-color: #2f6e4c; }
+
+#nutritionOverlay .e68-food-quality:focus-visible,
+#nutritionAdvancedModal .e68-food-form-advisory:focus-visible,
+#nutritionAdvancedModal .nutrition-user-food-actions button:focus-visible { outline: 3px solid #4c8bf5; outline-offset: 2px; }
+
+@media (max-width: 600px) {
+  #nutritionOverlay .nutrition-food-result-quality { white-space: normal; }
+  #nutritionAdvancedModal .nutrition-user-food-card { gap: 10px; }
+  #nutritionAdvancedModal .nutrition-user-food-actions { flex-wrap: wrap; }
+  #nutritionAdvancedModal .nutrition-user-food-actions button { min-height: 42px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #nutritionPanel #mealList .e15-meal-card-preview { transition: none !important; }
+}
+@media (forced-colors: active) {
+  #nutritionOverlay .e68-food-quality,
+  #nutritionAdvancedModal .e68-user-food-quality,
+  #nutritionAdvancedModal .e68-food-form-advisory { border: 1px solid CanvasText; }
+}
+
+
+/* El formulario propio debe mantener contraste suficiente y ser lineal en móvil. */
+#nutritionAdvancedModal #nutritionCustomFoodForm .field > label {
+  color: #334155;
+  font-weight: 750;
+  line-height: 1.35;
+}
+body.dark #nutritionAdvancedModal #nutritionCustomFoodForm .field > label {
+  color: #e2eaf5;
+}
+@media (max-width: 580px) {
+  #nutritionAdvancedModal #nutritionCustomFoodForm .nutrition-advanced-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 11px;
+  }
+}

@@ -1,0 +1,477 @@
+/*
+ * AgendaFICH — E77: acabado unificado de herramientas secundarias de Alimentación.
+ *
+ * Capa visual solamente: conecta las variables heredadas de E46–E52 con los
+ * tokens E73 y unifica tipografía, superficies y focos de sus paneles/diálogos.
+ * No modifica HTML dinámico, IDs, clases funcionales, eventos, cálculos,
+ * validaciones, operaciones de inventario, persistencia ni sincronización.
+ */
+
+/* 1. Puente de compatibilidad para herramientas que viven dentro de Alimentación. */
+#nutritionPanel,
+#nutritionOverlay,
+#goalOverlay,
+.nutrition-advanced-modal,
+.nutrition-routine-modal,
+.nutrition-week-modal,
+.nutrition-plan-editor-dialog,
+.nutrition-quality-dialog,
+.nutrition-pantry-modal {
+  --border-color: var(--af-color-border);
+  --surface: var(--af-color-surface);
+  --surface-muted: var(--af-color-surface-muted);
+  --surface-elevated: var(--af-color-surface-raised);
+  --surface-subtle: var(--af-color-surface-muted);
+  --card-bg: var(--af-color-surface);
+  --text-color: var(--af-color-text-primary);
+  --text-secondary: var(--af-color-text-secondary);
+  --muted-text: var(--af-color-text-muted);
+  --input-border: var(--af-color-border-strong);
+  --input-bg: var(--af-color-surface);
+  --focus-ring: var(--af-color-focus-ring);
+  --focus-color: var(--af-color-focus-ring);
+  --success-color: var(--af-color-success);
+  --success-text: var(--af-color-success-text);
+  --success-bg: var(--af-color-success-bg);
+  --success-border: var(--af-color-success-border);
+  --warning-color: var(--af-color-warning);
+  --warning-text: var(--af-color-warning-text);
+  --warning-bg: var(--af-color-warning-bg);
+  --warning-border: var(--af-color-warning-border);
+  --danger-color: var(--af-color-danger);
+  --danger-text: var(--af-color-danger-text);
+  --danger-bg: var(--af-color-danger-bg);
+  --danger-border: var(--af-color-danger-border);
+  --accent: var(--af-color-primary);
+  --accent-contrast: var(--af-color-on-primary);
+  font-family: var(--af-font-family-sans);
+}
+
+/* Los textos de módulos heredados adoptan la jerarquía tipográfica del sistema. */
+#nutritionPanel .e46-recipe-pantry-panel,
+#nutritionPanel .e47-expiry-panel,
+#nutritionPanel .e48-kitchen-planner,
+#nutritionPanel .e48-kitchen-planner *,
+#nutritionPanel .e46-recipe-pantry-panel *,
+#nutritionPanel .e47-expiry-panel *,
+#nutritionPanel .nutrition-shopping-review-e27,
+#nutritionPanel .nutrition-shopping-review-e27 *,
+#nutritionPanel .e49-kitchen-portions,
+#nutritionPanel .e49-kitchen-portions * {
+  font-family: var(--af-font-family-sans);
+}
+
+#nutritionPanel .e48-kitchen-disclosure,
+#nutritionPanel .e48-kitchen-recipe-choice,
+#nutritionPanel .e48-kitchen-result-item,
+#nutritionPanel .e46-recipe-pantry-stat,
+#nutritionPanel .e46-recipe-pantry-note,
+#nutritionPanel .e47-expiry-panel,
+#nutritionPanel .nutrition-shopping-review-e27 {
+  border-color: var(--af-color-border);
+}
+
+#nutritionPanel .e48-kitchen-disclosure,
+#nutritionPanel .e48-kitchen-result-item,
+#nutritionPanel .e46-recipe-pantry-panel,
+#nutritionPanel .e47-expiry-panel,
+#nutritionPanel .nutrition-shopping-review-e27 {
+  background-color: var(--af-color-surface);
+  color: var(--af-color-text-primary);
+}
+
+#nutritionPanel .e48-kitchen-recipe-choice,
+#nutritionPanel .e48-kitchen-status,
+#nutritionPanel .e48-kitchen-result-summary,
+#nutritionPanel .e46-recipe-pantry-stat,
+#nutritionPanel .e46-recipe-pantry-note {
+  background-color: var(--af-color-surface-muted);
+}
+
+#nutritionPanel .e48-kitchen-summary-subtitle,
+#nutritionPanel .e48-kitchen-intro,
+#nutritionPanel .e48-kitchen-disclaimer,
+#nutritionPanel .e48-kitchen-empty,
+#nutritionPanel .e48-kitchen-result-item > span,
+#nutritionPanel .e46-recipe-pantry-heading p,
+#nutritionPanel .e46-recipe-pantry-note,
+#nutritionPanel .e46-recipe-pantry-status,
+#nutritionPanel .e46-recipe-pantry-filter-status {
+  color: var(--af-color-text-muted);
+}
+
+#nutritionPanel .e48-kitchen-recipe-choice.is-selected {
+  border-color: var(--af-color-success-border);
+  background: color-mix(in srgb, var(--af-color-success-bg) 72%, var(--af-color-surface));
+}
+
+#nutritionPanel .e48-kitchen-status[data-kind="success"],
+#nutritionPanel .e46-recipe-pantry-status[data-state="success"] {
+  color: var(--af-color-success-text);
+}
+
+#nutritionPanel .e48-kitchen-status[data-kind="warning"],
+#nutritionPanel .e46-recipe-pantry-stat.is-partial strong {
+  color: var(--af-color-warning-text);
+}
+
+#nutritionPanel .e48-kitchen-status[data-kind="error"],
+#nutritionPanel .e46-recipe-pantry-status[data-state="error"] {
+  color: var(--af-color-danger-text);
+}
+
+#nutritionPanel .e46-recipe-pantry-stat.is-available strong {
+  color: var(--af-color-success);
+}
+
+#nutritionPanel .e46-recipe-pantry-stat.is-review strong {
+  color: var(--af-color-text-secondary);
+}
+
+/* 2. Accesos de comidas habituales: el modal se monta directamente en body. */
+.e45-shortcut-layer {
+  --border: var(--af-color-border);
+  --card: var(--af-color-surface);
+  --panel: var(--af-color-surface);
+  --input-bg: var(--af-color-surface);
+  --text: var(--af-color-text-primary);
+  --muted: var(--af-color-text-muted);
+  --danger: var(--af-color-danger);
+  --n11-blue: var(--af-color-primary);
+  color: var(--af-color-text-primary);
+  font-family: var(--af-font-family-sans);
+}
+
+.e45-shortcut-dialog {
+  border-color: var(--af-color-border);
+  background: var(--af-color-surface);
+  color: var(--af-color-text-primary);
+  box-shadow: var(--af-shadow-modal);
+  font-family: var(--af-font-family-sans);
+}
+
+.e45-shortcut-dialog-head,
+.e45-shortcut-dialog-footer {
+  border-color: var(--af-color-border);
+  background: color-mix(in srgb, var(--af-color-surface) 94%, var(--af-color-primary-subtle));
+}
+
+.e45-shortcut-dialog-title-wrap p,
+.e45-shortcut-save-heading p,
+.e45-shortcut-list-heading p,
+.e45-shortcut-save-hint,
+.e45-shortcut-food-preview,
+.e45-shortcut-date,
+.e45-shortcut-dialog-footer > span {
+  color: var(--af-color-text-muted);
+}
+
+.e45-shortcut-save-panel,
+.e45-shortcut-card,
+.e45-shortcut-close {
+  border-color: var(--af-color-border);
+  background: var(--af-color-surface-raised);
+  color: var(--af-color-text-primary);
+}
+
+.e45-shortcut-save-panel {
+  background: color-mix(in srgb, var(--af-color-primary-subtle) 60%, var(--af-color-surface));
+}
+
+.e45-shortcut-save-form > label,
+.e45-shortcut-scale-label,
+.e45-shortcut-delete-confirm span {
+  color: var(--af-color-text-secondary);
+}
+
+.e45-shortcut-save-row input,
+.e45-shortcut-scale-label input {
+  border-color: var(--af-color-border-strong);
+  background: var(--af-color-surface);
+  color: var(--af-color-text-primary);
+  font-family: var(--af-font-family-sans);
+}
+
+.e45-shortcut-save-row input::placeholder,
+.e45-shortcut-scale-label input::placeholder {
+  color: var(--af-color-text-muted);
+  opacity: 1;
+}
+
+.e45-shortcut-save-row input:focus-visible,
+.e45-shortcut-scale-label input:focus-visible,
+.e45-shortcut-dialog button:focus-visible {
+  outline: 3px solid var(--af-color-focus-ring);
+  outline-offset: 2px;
+}
+
+.e45-shortcut-delete,
+.e45-shortcut-delete-confirm button,
+.e45-shortcut-dialog-footer button {
+  min-height: 44px;
+  border-color: var(--af-color-border);
+  color: var(--af-color-text-secondary);
+}
+
+.e45-shortcut-delete:hover,
+.e45-shortcut-delete-confirm .is-danger {
+  color: var(--af-color-danger-text);
+  border-color: var(--af-color-danger-border);
+  background: var(--af-color-danger-bg);
+}
+
+.e45-shortcut-empty,
+.e45-shortcut-loading {
+  border-color: var(--af-color-border-strong);
+  color: var(--af-color-text-muted);
+}
+
+.e45-shortcut-empty strong {
+  color: var(--af-color-text-primary);
+}
+
+.e45-meal-shortcut-status.is-success {
+  border-color: var(--af-color-success-border);
+  background: var(--af-color-success-bg);
+  color: var(--af-color-success-text);
+}
+
+.e45-meal-shortcut-status.is-warning {
+  border-color: var(--af-color-warning-border);
+  background: var(--af-color-warning-bg);
+  color: var(--af-color-warning-text);
+}
+
+.e45-meal-shortcut-status.is-error {
+  border-color: var(--af-color-danger-border);
+  background: var(--af-color-danger-bg);
+  color: var(--af-color-danger-text);
+}
+
+.e45-shortcut-dialog button:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+/* El azul principal se oscurece un nivel en botones con texto blanco para
+   mantener contraste de lectura AA sin cambiar el color de acento del sistema. */
+.e45-shortcut-primary,
+.e45-shortcut-use {
+  border-color: var(--af-color-primary-hover);
+  background: var(--af-color-primary-hover);
+  color: var(--af-color-on-primary);
+}
+
+.e45-shortcut-close {
+  width: 44px;
+  height: 44px;
+}
+
+/* 3. Preparación de recetas: diálogo y notificación creados fuera del panel. */
+.e52-recipe-prep-overlay,
+.e52-recipe-prep-toast {
+  --border-color: var(--af-color-border);
+  --card-bg: var(--af-color-surface);
+  --surface: var(--af-color-surface);
+  --subtle-bg: var(--af-color-surface-muted);
+  --input-border: var(--af-color-border-strong);
+  --input-bg: var(--af-color-surface);
+  --focus-ring: var(--af-color-focus-ring);
+  --success-text: var(--af-color-success-text);
+  --success-bg: var(--af-color-success-bg);
+  --success-border: var(--af-color-success-border);
+  --warning-text: var(--af-color-warning-text);
+  --warning-bg: var(--af-color-warning-bg);
+  --warning-border: var(--af-color-warning-border);
+  --danger-text: var(--af-color-danger-text);
+  --danger-bg: var(--af-color-danger-bg);
+  --danger-border: var(--af-color-danger-border);
+  --accent: var(--af-color-primary);
+  --accent-contrast: var(--af-color-on-primary);
+  color: var(--af-color-text-primary);
+  font-family: var(--af-font-family-sans);
+}
+
+.e52-recipe-prep-dialog {
+  border-color: var(--af-color-border);
+  border-radius: var(--af-radius-xl);
+  background: var(--af-color-surface);
+  color: var(--af-color-text-primary);
+  box-shadow: var(--af-shadow-modal);
+  font-family: var(--af-font-family-sans);
+  line-height: var(--af-line-height-normal);
+}
+
+.e52-recipe-prep-head {
+  border-bottom-color: var(--af-color-border);
+  background: var(--af-color-surface);
+}
+
+.e52-recipe-prep-head h2,
+.e52-recipe-prep-recipe-card strong,
+.e52-recipe-prep-summary strong,
+.e52-recipe-prep-ingredient strong {
+  color: var(--af-color-text-primary);
+}
+
+.e52-recipe-prep-head p,
+.e52-recipe-prep-recipe-card span,
+.e52-recipe-prep-recipe-card small,
+.e52-recipe-prep-preview-note,
+.e52-recipe-prep-preview-foot,
+.e52-recipe-prep-ingredient small,
+.e52-recipe-prep-summary span {
+  color: var(--af-color-text-secondary);
+  opacity: 1;
+}
+
+.e52-recipe-prep-close {
+  width: 44px;
+  height: 44px;
+  border-color: var(--af-color-border);
+  background: var(--af-color-surface-muted);
+  color: var(--af-color-text-primary);
+}
+
+.e52-recipe-prep-recipe-card,
+.e52-recipe-prep-summary > div,
+.e52-recipe-prep-ingredient {
+  border-color: var(--af-color-border);
+  background: var(--af-color-surface-muted);
+}
+
+.e52-recipe-prep-fields label,
+.e52-recipe-prep-notes {
+  color: var(--af-color-text-secondary);
+}
+
+.e52-recipe-prep-fields input,
+.e52-recipe-prep-notes textarea {
+  min-height: 44px;
+  border-color: var(--af-color-border-strong);
+  background: var(--af-color-surface);
+  color: var(--af-color-text-primary);
+  font-family: var(--af-font-family-sans);
+  font-size: 1rem;
+}
+
+body:not(.light) .e52-recipe-prep-fields input,
+body:not(.light) .e52-recipe-prep-notes textarea { color-scheme: dark; }
+body.light .e52-recipe-prep-fields input,
+body.light .e52-recipe-prep-notes textarea { color-scheme: light; }
+
+.e52-recipe-prep-fields input::placeholder,
+.e52-recipe-prep-notes textarea::placeholder {
+  color: var(--af-color-text-muted);
+  opacity: 1;
+}
+
+.e52-recipe-prep-fields input:focus-visible,
+.e52-recipe-prep-notes textarea:focus-visible,
+.e52-recipe-prep-dialog button:focus-visible {
+  outline: 3px solid var(--af-color-focus-ring);
+  outline-offset: 2px;
+}
+
+.e52-recipe-prep-refresh-row span,
+.e52-recipe-prep-status {
+  color: var(--af-color-text-secondary);
+}
+
+.e52-recipe-prep-warning {
+  border-color: var(--af-color-warning-border);
+  background: var(--af-color-warning-bg);
+  color: var(--af-color-warning-text);
+}
+
+.e52-recipe-prep-danger-note,
+.e52-recipe-prep-error {
+  border-color: var(--af-color-danger-border);
+  background: var(--af-color-danger-bg);
+  color: var(--af-color-danger-text);
+}
+
+.e52-recipe-prep-primary,
+.e52-recipe-prep-secondary {
+  min-height: 44px;
+  font-family: var(--af-font-family-sans);
+}
+
+.e52-recipe-prep-primary {
+  border-color: var(--af-color-primary-hover);
+  background: var(--af-color-primary-hover);
+  color: var(--af-color-on-primary);
+}
+
+.e52-recipe-prep-secondary {
+  border-color: var(--af-color-border);
+  background: var(--af-color-surface);
+  color: var(--af-color-text-secondary);
+}
+
+.e52-recipe-prep-dialog button:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+.e52-recipe-prep-toast {
+  border-color: var(--af-color-border);
+  background: var(--af-color-surface-raised);
+  color: var(--af-color-text-primary);
+  box-shadow: var(--af-shadow-lg);
+  font-family: var(--af-font-family-sans);
+}
+
+.e52-recipe-prep-toast.is-success { border-color: var(--af-color-success-border); }
+.e52-recipe-prep-toast.is-warning { border-color: var(--af-color-warning-border); }
+.e52-recipe-prep-toast.is-error { border-color: var(--af-color-danger-border); }
+
+@media (max-width: 620px) {
+  .e52-recipe-prep-dialog {
+    width: 100%;
+    max-height: 94dvh;
+    border-radius: var(--af-radius-xl) var(--af-radius-xl) 0 0;
+  }
+  .e52-recipe-prep-actions { gap: 8px; }
+  .e52-recipe-prep-primary,
+  .e52-recipe-prep-secondary { min-height: 48px; }
+  .e45-shortcut-dialog-footer button,
+  .e45-shortcut-delete,
+  .e45-shortcut-delete-confirm button { min-height: 44px; }
+  .e45-shortcut-scale-label input { min-height: 44px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .e45-shortcut-layer *,
+  .e52-recipe-prep-overlay *,
+  .e52-recipe-prep-toast,
+  #nutritionPanel .e46-recipe-pantry-panel *,
+  #nutritionPanel .e48-kitchen-planner * {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 1ms !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .e45-shortcut-dialog,
+  .e45-shortcut-card,
+  .e45-shortcut-save-panel,
+  .e52-recipe-prep-dialog,
+  .e52-recipe-prep-recipe-card,
+  .e52-recipe-prep-summary > div,
+  .e52-recipe-prep-ingredient,
+  #nutritionPanel .e48-kitchen-disclosure,
+  #nutritionPanel .e48-kitchen-recipe-choice,
+  #nutritionPanel .e48-kitchen-result-item {
+    border: 1px solid CanvasText;
+  }
+  .e45-shortcut-dialog button:focus-visible,
+  .e45-shortcut-dialog input:focus-visible,
+  .e52-recipe-prep-dialog button:focus-visible,
+  .e52-recipe-prep-dialog input:focus-visible,
+  .e52-recipe-prep-dialog textarea:focus-visible {
+    outline: 2px solid Highlight;
+  }
+}

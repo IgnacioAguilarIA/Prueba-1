@@ -1,0 +1,218 @@
+/*
+ * AgendaFICH — E73: sistema de diseño centralizado.
+ *
+ * Esta hoja define tokens reutilizables, pero intencionalmente NO aplica reglas
+ * visuales a componentes existentes. E74/E75 consumirán estos tokens de forma
+ * progresiva y acotada, conservando los selectores y contratos funcionales.
+ *
+ * El tema actual de la aplicación se controla mediante body.light. Se respeta
+ * ese mecanismo y se utilizan los colores base ya presentes en E72.
+ */
+
+:root {
+  /* Tipografía: se conserva Arial para no provocar cambios de métricas en E73. */
+  --af-font-family-sans: Arial, Helvetica, sans-serif;
+  --af-font-family-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+
+  --af-font-size-2xs: 0.6875rem; /* 11px */
+  --af-font-size-xs: 0.75rem;    /* 12px */
+  --af-font-size-sm: 0.875rem;   /* 14px */
+  --af-font-size-md: 1rem;       /* 16px */
+  --af-font-size-lg: 1.125rem;   /* 18px */
+  --af-font-size-xl: 1.25rem;    /* 20px */
+  --af-font-size-2xl: 1.5rem;    /* 24px */
+  --af-font-size-3xl: 1.875rem;  /* 30px */
+  --af-font-size-4xl: 2.25rem;   /* 36px */
+
+  --af-line-height-tight: 1.2;
+  --af-line-height-normal: 1.5;
+  --af-line-height-relaxed: 1.65;
+
+  --af-font-weight-regular: 400;
+  --af-font-weight-medium: 500;
+  --af-font-weight-semibold: 600;
+  --af-font-weight-bold: 700;
+  --af-font-weight-extrabold: 800;
+
+  /* Escala de espaciado: múltiplos de 4px. */
+  --af-space-0: 0;
+  --af-space-1: 0.25rem;
+  --af-space-2: 0.5rem;
+  --af-space-3: 0.75rem;
+  --af-space-4: 1rem;
+  --af-space-5: 1.25rem;
+  --af-space-6: 1.5rem;
+  --af-space-8: 2rem;
+  --af-space-10: 2.5rem;
+  --af-space-12: 3rem;
+  --af-space-16: 4rem;
+
+  /* Radios, bordes y controles. */
+  --af-radius-xs: 0.375rem;
+  --af-radius-sm: 0.5rem;
+  --af-radius-md: 0.75rem;
+  --af-radius-lg: 1rem;
+  --af-radius-xl: 1.25rem;
+  --af-radius-2xl: 1.5rem;
+  --af-radius-pill: 999px;
+  --af-border-width: 1px;
+  --af-border-width-strong: 2px;
+
+  --af-control-height-sm: 2.25rem;
+  --af-control-height-md: 2.75rem;
+  --af-control-height-lg: 3rem;
+  --af-control-target-min: 2.75rem;
+
+  /* Marca: escala compatible con el azul ya utilizado en E72. */
+  --af-palette-brand-50: #eff6ff;
+  --af-palette-brand-100: #dbeafe;
+  --af-palette-brand-200: #bfdbfe;
+  --af-palette-brand-300: #93c5fd;
+  --af-palette-brand-400: #60a5fa;
+  --af-palette-brand-500: #3b82f6;
+  --af-palette-brand-600: #2563eb;
+  --af-palette-brand-700: #1d4ed8;
+  --af-palette-brand-800: #1e40af;
+  --af-palette-brand-900: #1e3a8a;
+  --af-palette-brand-950: #172554;
+
+  /* Transiciones y capas: quedan disponibles para componentes nuevos. */
+  --af-motion-duration-fast: 120ms;
+  --af-motion-duration-normal: 180ms;
+  --af-motion-duration-slow: 260ms;
+  --af-motion-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --af-motion-ease-emphasized: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  --af-z-base: 0;
+  --af-z-sticky: 20;
+  --af-z-header: 40;
+  --af-z-dropdown: 60;
+  --af-z-overlay: 100;
+  --af-z-modal: 120;
+  --af-z-toast: 180;
+  --af-z-tooltip: 200;
+
+  --af-layout-content-max: 75rem;
+  --af-layout-reading-max: 48rem;
+}
+
+/* Tema oscuro predeterminado: toma la paleta ya definida por E72. */
+body {
+  --af-theme-mode: dark;
+
+  --af-color-canvas: var(--bg, #0f172a);
+  --af-color-surface: var(--card, #111827);
+  --af-color-surface-muted: var(--card2, #1e293b);
+  --af-color-surface-raised: #1b2638;
+  --af-color-border: var(--line, #334155);
+  --af-color-border-subtle: rgba(148, 163, 184, 0.16);
+  --af-color-border-strong: rgba(148, 163, 184, 0.34);
+
+  --af-color-text-primary: var(--text, #ffffff);
+  --af-color-text-secondary: #cbd5e1;
+  --af-color-text-muted: var(--muted, #94a3b8);
+  --af-color-text-inverse: #0f172a;
+
+  --af-color-primary: var(--blue, #3b82f6);
+  --af-color-primary-hover: var(--blue2, #2563eb);
+  --af-color-primary-active: #1d4ed8;
+  --af-color-primary-subtle: rgba(59, 130, 246, 0.12);
+  --af-color-primary-border: rgba(96, 165, 250, 0.34);
+  --af-color-on-primary: #ffffff;
+  --af-color-focus-ring: rgba(96, 165, 250, 0.42);
+
+  --af-color-success: #22c55e;
+  --af-color-success-text: #bbf7d0;
+  --af-color-success-bg: rgba(34, 197, 94, 0.12);
+  --af-color-success-border: rgba(34, 197, 94, 0.28);
+
+  --af-color-warning: #f59e0b;
+  --af-color-warning-text: #fde68a;
+  --af-color-warning-bg: rgba(245, 158, 11, 0.13);
+  --af-color-warning-border: rgba(245, 158, 11, 0.30);
+
+  --af-color-danger: var(--danger, #ef4444);
+  --af-color-danger-text: #fecaca;
+  --af-color-danger-bg: rgba(239, 68, 68, 0.13);
+  --af-color-danger-border: rgba(239, 68, 68, 0.30);
+
+  --af-color-info: #60a5fa;
+  --af-color-info-text: #bfdbfe;
+  --af-color-info-bg: rgba(59, 130, 246, 0.13);
+  --af-color-info-border: rgba(96, 165, 250, 0.30);
+
+  --af-color-disabled-bg: rgba(148, 163, 184, 0.10);
+  --af-color-disabled-text: #64748b;
+  --af-color-overlay: rgba(2, 6, 23, 0.72);
+
+  --af-shadow-none: none;
+  --af-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.14);
+  --af-shadow-md: 0 10px 28px rgba(0, 0, 0, 0.20);
+  --af-shadow-lg: 0 18px 48px rgba(0, 0, 0, 0.28);
+  --af-shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.42);
+}
+
+/* Tema claro: acompaña la clase body.light que ya administra E72. */
+body.light {
+  --af-theme-mode: light;
+
+  --af-color-canvas: var(--bg, #eef2f7);
+  --af-color-surface: var(--card, #ffffff);
+  --af-color-surface-muted: var(--card2, #e9eef5);
+  --af-color-surface-raised: #ffffff;
+  --af-color-border: var(--line, #d1d9e5);
+  --af-color-border-subtle: #e8edf4;
+  --af-color-border-strong: #b8c5d6;
+
+  --af-color-text-primary: var(--text, #0f172a);
+  --af-color-text-secondary: #334155;
+  --af-color-text-muted: var(--muted, #64748b);
+  --af-color-text-inverse: #ffffff;
+
+  --af-color-primary: var(--blue, #3b82f6);
+  --af-color-primary-hover: var(--blue2, #2563eb);
+  --af-color-primary-active: #1d4ed8;
+  --af-color-primary-subtle: #eff6ff;
+  --af-color-primary-border: #bfdbfe;
+  --af-color-on-primary: #ffffff;
+  --af-color-focus-ring: rgba(37, 99, 235, 0.28);
+
+  --af-color-success: #15803d;
+  --af-color-success-text: #166534;
+  --af-color-success-bg: #ecfdf5;
+  --af-color-success-border: #bbf7d0;
+
+  --af-color-warning: #b45309;
+  --af-color-warning-text: #92400e;
+  --af-color-warning-bg: #fffbeb;
+  --af-color-warning-border: #fde68a;
+
+  --af-color-danger: #b91c1c;
+  --af-color-danger-text: #991b1b;
+  --af-color-danger-bg: #fff1f2;
+  --af-color-danger-border: #fecdd3;
+
+  --af-color-info: #1d4ed8;
+  --af-color-info-text: #1e40af;
+  --af-color-info-bg: #eff6ff;
+  --af-color-info-border: #bfdbfe;
+
+  --af-color-disabled-bg: #f1f5f9;
+  --af-color-disabled-text: #94a3b8;
+  --af-color-overlay: rgba(15, 23, 42, 0.48);
+
+  --af-shadow-none: none;
+  --af-shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+  --af-shadow-md: 0 10px 28px rgba(15, 23, 42, 0.08);
+  --af-shadow-lg: 0 18px 48px rgba(15, 23, 42, 0.12);
+  --af-shadow-modal: 0 24px 64px rgba(15, 23, 42, 0.18);
+}
+
+/* Los nuevos componentes pueden respetar movimiento reducido usando estos tokens. */
+@media (prefers-reduced-motion: reduce) {
+  body {
+    --af-motion-duration-fast: 1ms;
+    --af-motion-duration-normal: 1ms;
+    --af-motion-duration-slow: 1ms;
+  }
+}

@@ -1,0 +1,65 @@
+/* E65 — controles rápidos de cantidad. Alcance exclusivo del editor de Alimentación. */
+#nutritionOverlay .e65-quantity-stepper {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+  min-width: 0;
+  margin-top: 5px;
+}
+#nutritionOverlay .e65-quantity-step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 38px;
+  padding: 5px 8px;
+  border: 1px solid rgba(96, 165, 250, .24);
+  border-radius: 9px;
+  background: rgba(59, 130, 246, .09);
+  color: inherit;
+  font: inherit;
+  font-size: .82rem;
+  font-weight: 850;
+  line-height: 1;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color .15s ease, border-color .15s ease, transform .15s ease;
+}
+#nutritionOverlay .e65-quantity-step:hover:not(:disabled) {
+  border-color: rgba(96, 165, 250, .55);
+  background: rgba(59, 130, 246, .17);
+}
+#nutritionOverlay .e65-quantity-step:active:not(:disabled) { transform: scale(.97); }
+#nutritionOverlay .e65-quantity-step:focus-visible {
+  outline: 3px solid #60a5fa;
+  outline-offset: 2px;
+}
+#nutritionOverlay .e65-quantity-step:disabled {
+  opacity: .35;
+  cursor: not-allowed;
+  transform: none;
+}
+#nutritionOverlay .nutrition-food-quantity-wrap .e65-quantity-stepper { grid-column: 1 / -1; }
+#nutritionOverlay .nutrition-meal-builder-qty-wrap.e65-has-quantity-stepper { display: grid; gap: 5px; }
+#nutritionOverlay .nutrition-meal-builder-qty-wrap .e65-quantity-stepper { grid-column: 1 / -1; }
+#nutritionOverlay .nutrition-meal-builder-item-qty { min-width: 0; }
+body.light #nutritionOverlay .e65-quantity-step {
+  border-color: #cbdcf4;
+  background: #eff6ff;
+  color: #1e3a5f;
+}
+body.light #nutritionOverlay .e65-quantity-step:hover:not(:disabled) {
+  border-color: #93c5fd;
+  background: #dbeafe;
+}
+@media (max-width: 620px) {
+  #nutritionOverlay .e65-quantity-step { min-height: 40px; border-radius: 10px; }
+  #nutritionOverlay .nutrition-meal-builder-qty-wrap .e65-quantity-stepper { gap: 4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #nutritionOverlay .e65-quantity-step { transition: none; }
+}
+@media (forced-colors: active) {
+  #nutritionOverlay .e65-quantity-step { border: 1px solid ButtonText; color: ButtonText; background: ButtonFace; }
+  #nutritionOverlay .e65-quantity-step:focus-visible { outline: 2px solid Highlight; }
+}

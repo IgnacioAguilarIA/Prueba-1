@@ -1,0 +1,10 @@
+/* Agenda FICH — E64: corrección del plegado de detalles en tarjetas de comidas.
+   El estilo display:grid de E15 debe aplicarse solamente mientras <details> está abierto.
+   Mantiene el control nativo de apertura/cierre y queda limitado a Alimentación. */
+#nutritionPanel #mealList .e15-meal-details:not([open]) > .e15-meal-details-body {
+  display: none;
+}
+
+#nutritionPanel #mealList .e15-meal-details[open] > .e15-meal-details-body {
+  display: grid;
+}

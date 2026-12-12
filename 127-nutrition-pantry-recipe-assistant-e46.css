@@ -1,0 +1,59 @@
+/* E46 — disponibilidad de recetas frente a la despensa. Solo afecta el modal Mis recetas. */
+.e46-recipe-pantry-toggle { white-space: normal; }
+.e46-recipe-pantry-panel {
+  margin: 12px 0 16px;
+  padding: 16px;
+  border: 1px solid var(--border-color, #d8e1dc);
+  border-radius: 16px;
+  background: var(--surface-elevated, var(--card-bg, #fff));
+  color: var(--text-color, inherit);
+  display: grid;
+  gap: 12px;
+}
+.e46-recipe-pantry-panel[hidden] { display: none !important; }
+.e46-recipe-pantry-heading { display: flex; gap: 14px; align-items: flex-start; justify-content: space-between; }
+.e46-recipe-pantry-heading h4 { margin: 0 0 4px; font-size: 1rem; line-height: 1.35; }
+.e46-recipe-pantry-heading p, .e46-recipe-pantry-note, .e46-recipe-pantry-status, .e46-recipe-pantry-filter-status { margin: 0; color: var(--muted-text, #59665e); font-size: .9rem; line-height: 1.5; }
+.e46-recipe-pantry-heading p { max-width: 66ch; }
+.e46-recipe-pantry-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.e46-recipe-pantry-stat { min-width: 0; display: flex; flex-direction: column; gap: 4px; padding: 12px; border: 1px solid var(--border-color, #d8e1dc); border-radius: 12px; background: var(--surface-subtle, rgba(100, 120, 108, .055)); }
+.e46-recipe-pantry-stat span { font-size: .82rem; line-height: 1.35; }
+.e46-recipe-pantry-stat strong { font-size: 1.35rem; font-variant-numeric: tabular-nums; line-height: 1.2; }
+.e46-recipe-pantry-stat.is-available strong { color: var(--success-color, #26754c); }
+.e46-recipe-pantry-stat.is-partial strong { color: var(--warning-color, #946200); }
+.e46-recipe-pantry-stat.is-review strong { color: var(--muted-text, #59665e); }
+.e46-recipe-pantry-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; }
+.e46-recipe-pantry-controls label { flex: 1 1 230px; min-width: 0; display: grid; gap: 5px; font-size: .86rem; font-weight: 600; }
+.e46-recipe-pantry-controls select { width: 100%; min-width: 0; }
+.e46-recipe-pantry-note { padding: 10px 12px; border-radius: 10px; background: var(--surface-subtle, rgba(100, 120, 108, .055)); }
+.e46-recipe-pantry-status[data-state="error"] { color: var(--danger-color, #a52b2b); }
+.e46-recipe-pantry-status[data-state="success"] { color: var(--success-color, #26754c); }
+.e46-recipe-availability-badge { display: inline-flex; width: fit-content; max-width: 100%; align-items: center; margin-top: 8px; padding: 5px 9px; border: 1px solid currentColor; border-radius: 999px; font-size: .78rem; font-weight: 700; line-height: 1.35; overflow-wrap: anywhere; }
+.e46-recipe-availability-badge.is-available { color: var(--success-color, #26754c); background: color-mix(in srgb, currentColor 7%, transparent); }
+.e46-recipe-availability-badge.is-partial { color: var(--warning-color, #946200); background: color-mix(in srgb, currentColor 7%, transparent); }
+.e46-recipe-availability-badge.is-review { color: var(--muted-text, #59665e); background: var(--surface-subtle, rgba(100, 120, 108, .055)); }
+.e46-recipe-availability-detail { display: block; margin-top: 5px; line-height: 1.5; overflow-wrap: anywhere; }
+.nutrition-recipe-card[hidden] { display: none !important; }
+@media (max-width: 620px) {
+  .e46-recipe-pantry-panel { padding: 12px; border-radius: 13px; }
+  .e46-recipe-pantry-heading { align-items: stretch; }
+  .e46-recipe-pantry-heading button { flex: 0 0 auto; align-self: flex-start; }
+  .e46-recipe-pantry-stats { gap: 6px; }
+  .e46-recipe-pantry-stat { padding: 9px 7px; }
+  .e46-recipe-pantry-stat span { font-size: .74rem; }
+  .e46-recipe-pantry-stat strong { font-size: 1.15rem; }
+  .e46-recipe-pantry-controls { align-items: stretch; }
+  .e46-recipe-pantry-controls > button { width: 100%; }
+}
+@media (max-width: 360px) {
+  .e46-recipe-pantry-heading { flex-direction: column; }
+  .e46-recipe-pantry-heading button { align-self: flex-start; }
+  .e46-recipe-pantry-stats { grid-template-columns: 1fr; }
+  .e46-recipe-pantry-stat { flex-direction: row; align-items: center; justify-content: space-between; gap: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .e46-recipe-pantry-panel *, .e46-recipe-availability-badge { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
+@media (forced-colors: active) {
+  .e46-recipe-pantry-panel, .e46-recipe-pantry-stat, .e46-recipe-availability-badge { border: 1px solid CanvasText; }
+}

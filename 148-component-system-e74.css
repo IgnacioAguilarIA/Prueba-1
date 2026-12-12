@@ -1,0 +1,218 @@
+/*
+ * AgendaFICH — E74: sistema visual para componentes generales.
+ *
+ * Alcance deliberadamente visual: no modifica geometría funcional, selectores
+ * de estado, identificadores, eventos ni comportamiento de los componentes.
+ * Se carga después de E73 y consume exclusivamente tokens --af-*.
+ */
+
+/* Foco de teclado consistente, sin afectar el aspecto en interacción con mouse. */
+:where(button, input, select, textarea, a, [role="button"], [tabindex]:not([tabindex="-1"])):focus-visible {
+  outline: 3px solid var(--af-color-focus-ring, rgba(96, 165, 250, .42));
+  outline-offset: 2px;
+}
+
+/* Transiciones discretas para los controles de uso general. */
+:where(.primary, .save, .small-btn, .ghost, .secondary, .danger, .close, .auth-tab) {
+  transition:
+    background-color var(--af-motion-duration-fast, 120ms) var(--af-motion-ease-standard, ease),
+    border-color var(--af-motion-duration-fast, 120ms) var(--af-motion-ease-standard, ease),
+    color var(--af-motion-duration-fast, 120ms) var(--af-motion-ease-standard, ease),
+    box-shadow var(--af-motion-duration-fast, 120ms) var(--af-motion-ease-standard, ease),
+    filter var(--af-motion-duration-fast, 120ms) var(--af-motion-ease-standard, ease),
+    transform var(--af-motion-duration-fast, 120ms) var(--af-motion-ease-standard, ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :where(.primary, .save, .small-btn, .ghost, .secondary, .danger, .close, .auth-tab):not(:disabled):hover {
+    filter: brightness(1.045);
+  }
+}
+
+:where(.primary, .save, .small-btn, .ghost, .secondary, .danger, .close, .auth-tab):not(:disabled):active {
+  transform: translateY(1px);
+}
+
+:where(.primary, .save, .small-btn, .ghost, .secondary, .danger, .close, .auth-tab):disabled {
+  cursor: not-allowed;
+  filter: none;
+  opacity: .58;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Superficies y texto del acceso: el tema claro ya no hereda colores oscuros. */
+.auth-card {
+  background: var(--af-color-surface, #111827);
+  border-color: var(--af-color-border, #334155);
+  color: var(--af-color-text-primary, #fff);
+  box-shadow: var(--af-shadow-lg, 0 18px 48px rgba(0, 0, 0, .28));
+}
+
+.auth-card h1 {
+  color: var(--af-color-text-primary, #fff);
+}
+
+.auth-card p {
+  color: var(--af-color-text-secondary, #cbd5e1);
+}
+
+/* Gradientes principales más oscuros para mantener texto blanco legible. */
+.primary,
+.save {
+  background: linear-gradient(135deg, var(--af-color-primary-hover, #2563eb), var(--af-color-primary-active, #1d4ed8));
+  color: var(--af-color-on-primary, #fff);
+}
+
+.auth-card .field > label,
+.field > label {
+  color: var(--af-color-text-secondary, #cbd5e1);
+}
+
+.auth-tabs .auth-tab {
+  background: var(--af-color-surface-muted, #1e293b);
+  border-color: var(--af-color-border, #334155);
+  color: var(--af-color-text-secondary, #cbd5e1);
+}
+
+.auth-tabs .auth-tab.active {
+  background: linear-gradient(135deg, var(--af-color-primary-hover, #2563eb), var(--af-color-primary-active, #1d4ed8));
+  border-color: var(--af-color-primary-border, rgba(96, 165, 250, .34));
+  color: var(--af-color-on-primary, #fff);
+}
+
+/* Campos comunes: se preservan padding, ancho, altura natural y tipos de input. */
+.input {
+  color: var(--af-color-text-primary, #fff);
+  border-color: var(--af-color-border, #334155);
+  border-radius: var(--af-radius-md, 12px);
+  transition:
+    border-color var(--af-motion-duration-fast, 120ms) var(--af-motion-ease-standard, ease),
+    box-shadow var(--af-motion-duration-fast, 120ms) var(--af-motion-ease-standard, ease),
+    background-color var(--af-motion-duration-fast, 120ms) var(--af-motion-ease-standard, ease);
+}
+
+body:not(.light) .input {
+  background-color: var(--af-color-canvas, #0f172a);
+}
+
+body.light .input {
+  background-color: var(--af-color-surface-raised, #fff);
+  color: var(--af-color-text-primary, #0f172a);
+  border-color: var(--af-color-border, #d1d9e5);
+}
+
+.input::placeholder {
+  color: var(--af-color-text-muted, #94a3b8);
+  opacity: 1;
+}
+
+.input:focus-visible {
+  border-color: var(--af-color-primary, #3b82f6);
+  outline: 3px solid var(--af-color-focus-ring, rgba(96, 165, 250, .42));
+  outline-offset: 1px;
+  box-shadow: 0 0 0 3px var(--af-color-primary-subtle, rgba(59, 130, 246, .12));
+}
+
+.input:disabled,
+.input[aria-disabled="true"] {
+  color: var(--af-color-disabled-text, #64748b);
+  background-color: var(--af-color-disabled-bg, rgba(148, 163, 184, .1));
+  cursor: not-allowed;
+}
+
+/* Acciones secundarias y destructivas: mismos estados semánticos en ambos temas. */
+.secondary {
+  background: var(--af-color-surface-muted, #1e293b);
+  border-color: var(--af-color-border, #334155);
+  color: var(--af-color-text-primary, #fff);
+}
+
+body.light .secondary {
+  background: var(--af-color-surface-muted, #e9eef5);
+  border-color: var(--af-color-border, #d1d9e5);
+  color: var(--af-color-text-secondary, #334155);
+}
+
+.danger {
+  background: var(--af-color-danger-bg, rgba(239, 68, 68, .13));
+  border-color: var(--af-color-danger-border, rgba(239, 68, 68, .3));
+  color: var(--af-color-danger-text, #fecaca);
+}
+
+/* Ventanas modales estándar. Los diálogos especializados pueden mantener sus reglas. */
+.overlay {
+  background: var(--af-color-overlay, rgba(2, 6, 23, .72));
+}
+
+.overlay > .modal {
+  background: var(--af-color-surface, #111827);
+  border-color: var(--af-color-border, #334155);
+  color: var(--af-color-text-primary, #fff);
+  box-shadow: var(--af-shadow-modal, 0 24px 64px rgba(0, 0, 0, .42));
+}
+
+.modal-head h3 {
+  color: var(--af-color-text-primary, #fff);
+}
+
+.modal-head span {
+  color: var(--af-color-text-secondary, #cbd5e1);
+}
+
+.close {
+  border: 1px solid var(--af-color-border-subtle, rgba(148, 163, 184, .16));
+}
+
+body.light .close {
+  background: var(--af-color-surface-muted, #e9eef5);
+  border-color: var(--af-color-border, #d1d9e5);
+  color: var(--af-color-text-secondary, #334155);
+}
+
+/* Tarjetas generales del Inicio y del Calendario. */
+.stat,
+.calendar {
+  background: var(--af-color-surface, #111827);
+  border-color: var(--af-color-border, #334155);
+}
+
+/* Mensajes estándar y avisos. No se modifican los textos ni los estados que los activan. */
+.msg.error {
+  background: var(--af-color-danger-bg, rgba(239, 68, 68, .13));
+  border-color: var(--af-color-danger-border, rgba(239, 68, 68, .3));
+  color: var(--af-color-danger-text, #fecaca);
+}
+
+.msg.ok {
+  background: var(--af-color-success-bg, rgba(34, 197, 94, .12));
+  border-color: var(--af-color-success-border, rgba(34, 197, 94, .28));
+  color: var(--af-color-success-text, #bbf7d0);
+}
+
+.notice {
+  background: var(--af-color-warning-bg, rgba(245, 158, 11, .13));
+  border-color: var(--af-color-warning-border, rgba(245, 158, 11, .3));
+  color: var(--af-color-warning-text, #fde68a);
+}
+
+.notice strong {
+  color: var(--af-color-warning-text, #fde68a);
+}
+
+/* Los componentes anteriores respetan la preferencia del sistema operativo. */
+@media (prefers-reduced-motion: reduce) {
+  :where(.primary, .save, .small-btn, .ghost, .secondary, .danger, .close, .auth-tab, .input) {
+    transition: none !important;
+  }
+
+  :where(.primary, .save, .small-btn, .ghost, .secondary, .danger, .close, .auth-tab):not(:disabled):active {
+    transform: none;
+  }
+}
+
+@media (forced-colors: active) {
+  :where(button, input, select, textarea, a, [role="button"], [tabindex]:not([tabindex="-1"])):focus-visible {
+    outline: 2px solid Highlight;
+  }
+}

@@ -1,0 +1,132 @@
+/* AgendaFICH E86 — detalle de calidad por ingrediente y recuperación segura. */
+#nutritionAdvancedModal .e86-recipe-ingredient-review { margin: 10px 0 12px; }
+#nutritionAdvancedModal .e86-ingredient-review-details {
+  border: 1px solid var(--af-color-border, #334155);
+  border-radius: 12px;
+  background: var(--af-color-surface-muted, #1e293b);
+  color: var(--af-color-text-primary, #f8fafc);
+  overflow: clip;
+}
+#nutritionAdvancedModal .e86-ingredient-review-details > summary {
+  min-height: 52px;
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+  list-style: none;
+}
+#nutritionAdvancedModal .e86-ingredient-review-details > summary::-webkit-details-marker { display: none; }
+#nutritionAdvancedModal .e86-ingredient-review-details > summary strong,
+#nutritionAdvancedModal .e86-ingredient-review-details > summary small { display: block; }
+#nutritionAdvancedModal .e86-ingredient-review-details > summary strong { font-size: .88rem; }
+#nutritionAdvancedModal .e86-ingredient-review-details > summary small { margin-top: 3px; color: var(--af-color-text-muted, #94a3b8); font-size: .76rem; line-height: 1.35; }
+#nutritionAdvancedModal .e86-review-chevron { color: var(--af-color-text-muted, #94a3b8); font-size: 1.15rem; transition: transform .16s ease; }
+#nutritionAdvancedModal .e86-ingredient-review-details[open] .e86-review-chevron { transform: rotate(180deg); }
+#nutritionAdvancedModal .e86-ingredient-review-body { padding: 0 12px 12px; }
+#nutritionAdvancedModal .e86-review-counts { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+#nutritionAdvancedModal .e86-review-counts span,
+#nutritionAdvancedModal .e86-tag {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  padding: 4px 7px;
+  border: 1px solid var(--af-color-border, #334155);
+  border-radius: 999px;
+  background: var(--af-color-surface, #111827);
+  color: var(--af-color-text-secondary, #cbd5e1);
+  font-size: .7rem;
+  font-weight: 650;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+#nutritionAdvancedModal .e86-ingredient-review-list { display: grid; gap: 7px; margin: 0; padding: 0; list-style: none; }
+#nutritionAdvancedModal .e86-ingredient-row { min-width: 0; padding: 9px 10px; border: 1px solid var(--af-color-border, #334155); border-radius: 10px; background: var(--af-color-surface, #111827); }
+#nutritionAdvancedModal .e86-ingredient-main > strong { display: block; font-size: .84rem; overflow-wrap: anywhere; }
+#nutritionAdvancedModal .e86-ingredient-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+#nutritionAdvancedModal .e86-tag.is-personal { color: var(--af-color-info-text, #bfdbfe); border-color: var(--af-color-info-border, rgba(96,165,250,.3)); background: var(--af-color-info-bg, rgba(59,130,246,.13)); }
+#nutritionAdvancedModal .e86-tag.is-verified { color: var(--af-color-success-text, #bbf7d0); border-color: var(--af-color-success-border, rgba(34,197,94,.28)); background: var(--af-color-success-bg, rgba(34,197,94,.12)); }
+#nutritionAdvancedModal .e86-tag.is-review { color: var(--af-color-warning-text, #fde68a); border-color: var(--af-color-warning-border, rgba(245,158,11,.3)); background: var(--af-color-warning-bg, rgba(245,158,11,.13)); }
+#nutritionAdvancedModal .e86-ingredient-main > small { display: block; margin-top: 6px; color: var(--af-color-text-muted, #94a3b8); font-size: .74rem; line-height: 1.4; overflow-wrap: anywhere; }
+#nutritionAdvancedModal .e86-review-note,
+#nutritionAdvancedModal .e86-review-empty { margin: 9px 0 0; color: var(--af-color-text-muted, #94a3b8); font-size: .75rem; line-height: 1.45; }
+#nutritionAdvancedModal .e86-save-recovery {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  margin: 9px 0 12px;
+  padding: 12px;
+  border: 1px solid var(--af-color-warning-border, rgba(245,158,11,.3));
+  border-radius: 12px;
+  background: var(--af-color-warning-bg, rgba(245,158,11,.13));
+  color: var(--af-color-warning-text, #fde68a);
+  border-color: var(--af-color-warning-border, rgba(245,158,11,.3));
+}
+#nutritionAdvancedModal .e86-save-recovery strong { display: block; font-size: .86rem; }
+#nutritionAdvancedModal .e86-save-recovery p { margin: 4px 0 0; font-size: .78rem; line-height: 1.45; }
+#nutritionAdvancedModal .e86-download-draft,
+#nutritionAdvancedModal .e86-search-retry {
+  min-height: 42px;
+  padding: 9px 12px;
+  border: 1px solid currentColor;
+  border-radius: 9px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: .78rem;
+  font-weight: 750;
+  cursor: pointer;
+}
+#nutritionAdvancedModal .e86-download-draft:disabled,
+#nutritionAdvancedModal .e86-search-retry:disabled { opacity: .6; cursor: wait; }
+#nutritionAdvancedModal .e86-search-retry { display: block; margin: 8px 0 4px; color: var(--af-color-primary, #60a5fa); }
+#nutritionAdvancedModal .e86-download-draft:focus-visible,
+#nutritionAdvancedModal .e86-search-retry:focus-visible,
+#nutritionAdvancedModal .e86-ingredient-review-details > summary:focus-visible { outline: 3px solid var(--af-focus, #397fc5); outline-offset: 3px; }
+@media (max-width: 620px) {
+  #nutritionAdvancedModal .e86-save-recovery { grid-template-columns: 1fr; }
+  #nutritionAdvancedModal .e86-download-draft,
+  #nutritionAdvancedModal .e86-search-retry { width: 100%; min-height: 46px; }
+  #nutritionAdvancedModal .e86-review-counts { display: grid; grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #nutritionAdvancedModal .e86-review-chevron { transition: none; }
+}
+@media (forced-colors: active) {
+  #nutritionAdvancedModal .e86-ingredient-review-details,
+  #nutritionAdvancedModal .e86-ingredient-row,
+  #nutritionAdvancedModal .e86-save-recovery { border: 1px solid CanvasText; }
+  #nutritionAdvancedModal .e86-tag { border: 1px solid CanvasText; }
+}
+
+/* Compatibilidad de tema: la aplicación usa body.light para claro y oscuro por defecto. */
+body:not(.light) #nutritionAdvancedModal .e53-recipe-quality {
+  background: var(--af-color-surface-muted, #1e293b);
+  color: var(--af-color-text-primary, #f8fafc);
+  border-color: var(--af-color-border, #334155);
+}
+body:not(.light) #nutritionAdvancedModal .e53-recipe-quality-head p,
+body:not(.light) #nutritionAdvancedModal .e53-recipe-quality-summary span,
+body:not(.light) #nutritionAdvancedModal .e53-recipe-quality-serving span {
+  color: var(--af-color-text-muted, #94a3b8);
+}
+body:not(.light) #nutritionAdvancedModal .e53-recipe-quality-summary > div,
+body:not(.light) #nutritionAdvancedModal .e53-recipe-quality-serving,
+body:not(.light) #nutritionAdvancedModal .e53-recipe-quality-ok,
+body:not(.light) #nutritionAdvancedModal .e53-recipe-quality-notes li {
+  background: var(--af-color-surface, #111827);
+  border-color: var(--af-color-border, #334155);
+  color: var(--af-color-text-primary, #f8fafc);
+}
+body:not(.light) #nutritionAdvancedModal .e53-recipe-quality-issue {
+  color: var(--af-color-warning-text, #fde68a);
+  background: var(--af-color-warning-bg, rgba(245,158,11,.13));
+  border-color: var(--af-color-warning-border, rgba(245,158,11,.3));
+}
+body:not(.light) #nutritionAdvancedModal .e53-recipe-quality-issue.blocker {
+  color: var(--af-color-danger-text, #fecaca);
+  background: var(--af-color-danger-bg, rgba(239,68,68,.13));
+  border-color: var(--af-color-danger-border, rgba(239,68,68,.3));
+}
