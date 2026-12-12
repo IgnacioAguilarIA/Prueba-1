@@ -1,0 +1,3 @@
+Resultado de tests/test_e87_3_sql_static.py
+15/15 PASS.
+Estas son comprobaciones estáticas del contenido de los scripts, no equivalen a ejecutar SQL en PostgreSQL.

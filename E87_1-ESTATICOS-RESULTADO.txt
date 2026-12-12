@@ -1,0 +1,18 @@
+PASS	SQL44 targets tasks
+PASS	SQL44 targets personal_dates
+PASS	SQL44 targets workout_exercises
+PASS	SQL44 targets workout_logs
+PASS	SQL44 revokes all anon table privileges
+PASS	SQL44 revokes only special authenticated privileges
+PASS	SQL44 does not revoke authenticated CRUD
+PASS	SQL44 preflights RLS, user_id and owner policy
+PASS	SQL44 asserts anon has no remaining table privileges
+PASS	SQL44 asserts authenticated CRUD remains
+PASS	SQL44 asserts authenticated special privileges are removed
+PASS	SQL44 wraps changes in a transaction
+PASS	SQL45 contains only read-only query statements
+PASS	SQL45 checks E61 quantity_known prerequisite
+PASS	SQL45 checks weekly plan prerequisite
+PASS	SQL45 checks default privileges
+
+16/16 checks passed
