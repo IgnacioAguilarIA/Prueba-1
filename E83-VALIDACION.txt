@@ -1,0 +1,45 @@
+AgendaFICH E83 — Informe de validación
+======================================
+
+Base: E82
+Alcance: simplificar el alta de comidas desde cero y la incorporación consecutiva de varios alimentos, preservando el constructor, las equivalencias y el guardado existente.
+
+Cambios incluidos
+-----------------
+- Nuevo módulo: js/96-nutrition-meal-entry-assistant-e83.js.
+- Nueva hoja visual: css/157-nutrition-meal-entry-assistant-e83.css, acotada a #nutritionOverlay.
+- index.html carga los dos recursos E83 después de los componentes existentes.
+- Al abrir una comida nueva, el catálogo se expande y el buscador recibe el foco.
+- Después de agregar un alimento, se limpia la consulta, se oculta la ficha anterior, se deshabilitan sus acciones, se conserva el borrador y el buscador vuelve a quedar visible.
+- El contador del constructor refleja el número de ingredientes pendientes.
+- El botón Agregar alimento del constructor no cierra el catálogo si ya está abierto y lo abre si estaba cerrado.
+- Editar una comida existente y recuperar un borrador no fuerzan la apertura del catálogo.
+- Se mantiene la disponibilidad de unidades según equivalencias conocidas.
+- La siguiente selección vuelve a mostrar el editor y sus acciones originales.
+
+Pruebas
+-------
+- Suite Node completa: 403/403 aprobadas.
+- Auditoría de navegador E83: 74/74 aprobadas (tema claro/oscuro; 320, 390, 768 y 1366 px; alta consecutiva, borrador, selección, enfoque y visibilidad del buscador).
+- Auditoría E67 de entrada de alimentos: 96/96 aprobadas.
+- Auditoría E82 de objetivos y revisión de duplicados: 23/23 aprobadas.
+- Auditoría visual E71: 80/80 aprobadas.
+- Auditoría móvil E6: 7 viewports y diálogos de altura reducida aprobados.
+- Sintaxis JavaScript: 96/96 módulos pasan node --check.
+- HTML estático: 531 IDs únicos, sin duplicados.
+- Referencias locales: 252 recursos CSS/JS, ninguna rota.
+- E82-PROTEGIDOS.sha256: los 278 archivos protegidos verifican correctamente.
+
+Integridad y alcance
+-------------------
+- La comparación contra E82 no muestra archivos previos faltantes.
+- El único archivo preexistente modificado es index.html, para cargar E83.
+- Se agregan un módulo JS y una hoja CSS nuevos, además de tests, capturas y documentación E83.
+- js/47-nutrition-food-catalog.js y js/52-nutrition-meal-builder.js permanecen exactamente iguales a E82.
+- No se modifican archivos SQL, tablas, políticas RLS, consultas, mecanismos de persistencia ni sincronización.
+- Entrenamiento permanece fuera del alcance.
+- No se requieren migraciones SQL.
+
+Límites
+------
+Las pruebas Node y Chromium usan fixtures y proveedores locales. No certifican el proyecto Supabase real, RLS de producción ni sincronización entre dispositivos. Es necesario completar el checklist manual en la instalación conectada antes de reemplazar la versión estable.

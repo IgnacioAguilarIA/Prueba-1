@@ -1,0 +1,11 @@
+AgendaFICH E87.2 — Revisión de exportaciones
+
+Archivos adjuntos examinados: 5 CSV extraídos de Exportaciones.rar.
+SQL44: 4/4 PASS.
+SQL45: permisos compartidos 4/4 PASS; E61 prerequisite PASS_READY_FOR_SQL40; E61_INSTALLATION NOT_INSTALLED_SQL40_REQUIRED en el precheck, esperado antes de SQL40; DEFAULT_TABLE_PRIVILEGES requiere revisión.
+SQL40/41: postcheck E61 9/9 PASS.
+SQL42: 20 tablas con RLS habilitado; 20 sin privilegios directos efectivos de anon; metadatos/políticas requieren runtime test. Ledger E61 sin acceso directo de clientes, servido por RPC protegida.
+SQL43: 19/19 PASS, anomaly_groups=0.
+Hallazgo abierto: ACL predeterminadas de tablas nuevas en public para anon/authenticated por postgres y supabase_admin.
+No se ejecutó SQL en Supabase durante este análisis. SQL46 agregado es SOLO LECTURA.
+No se modificó código de AgendaFICH ni se cerró la prueba manual de dos cuentas.

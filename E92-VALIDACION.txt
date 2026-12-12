@@ -1,0 +1,84 @@
+AgendaFICH E92.1 — Parte 1: corrección de tema del diálogo de consumo real
+Base de trabajo: AgendaFICH E87.11 Compacta.
+
+OBJETIVO
+Al presionar «Consumir» o «Registrar comida» sobre una comida planificada, abrir un diálogo para ingresar los gramos realmente consumidos de cada alimento, previsualizar macros y guardar el resultado sin modificar la dieta semanal.
+
+CAMBIOS DE APLICACIÓN
+- index.html: carga una hoja CSS y un módulo JavaScript nuevos; E92.1 renueva la versión de caché de la hoja visual.
+- css/168-nutrition-actual-consumption-e92.css: presentación responsive y accesible del diálogo; E92.1 corrige los tokens de color para usar los valores reales del tema global (`--card`, `--card2`, `--line`, `--text`, `--muted`, `--bg`, `--blue`, `--blue2`, `--danger`). Los selectores continúan limitados al modal E92. Al alternar `body.light`, el diálogo actualiza colores sin recargarse.
+- js/105-nutrition-actual-consumption-e92.js: captura las acciones de consumo planificado y presenta la edición de cantidades reales por alimento, con previsualización de macros, validación, foco accesible y compatibilidad con registros antiguos sin desglose.
+- js/49-nutrition-persistence.js: almacena la cantidad real en gramos en nutrition_consumption_history y conserva la cantidad/unidad planificadas en la instantánea. La operación de backfill no pisa registros reales existentes.
+- js/54-nutrition-consumption.js: enlaza la interfaz con persistencia, caché y cola de reintentos offline; permite actualizar o quitar el consumo por alimento.
+- js/55-nutrition-live-summary.js: calcula el consumo diario a partir de la cantidad real/historial, mantiene separado el total planificado y contempla cambios pendientes offline.
+- tests/nutrition-actual-consumption-e92.test.cjs: incluye pruebas específicas de la funcionalidad y de correspondencia de los tokens del tema.
+
+REGLAS DE FUNCIONAMIENTO
+- La cantidad y unidad de nutrition_meal_items continúan siendo la planificación original; no se escriben al confirmar los gramos reales.
+- El historial existente nutrition_consumption_history guarda quantity en gramos y unit='g' cuando hay una cantidad real explícita.
+- Se admite un valor de 0 g; ese alimento queda sin consumir y, si tenía un registro de consumo del día, se quita.
+- Se valida el rango de 0 a 50.000 g por alimento.
+- No se inventan conversiones. Si una unidad planificada no puede convertirse de forma fiable a gramos, el campo comienza vacío y requiere que se ingrese una cantidad medida.
+- Las comidas históricas sin ingredientes desglosados conservan el flujo de registro completo y no se les inventan cantidades individuales.
+- Los datos nutricionales incompletos se indican como incompletos en la previsualización; no se presentan como valores confirmados.
+- La cola offline conserva los gramos reales para el reintento.
+
+PRUEBAS Y COMPROBACIONES
+- Suite Node completa: 489/489 aprobadas, 0 fallos.
+- Pruebas específicas E92: 9/9 aprobadas (incluidas en la suite completa; la nueva prueba verifica que todos los tokens utilizados existen en el tema global y que el tema claro tiene reglas propias).
+- Sintaxis JavaScript: 105/105 módulos comprobados con node --check.
+- Prueba de navegador con Chromium: apertura, edición, vista previa de macros y guardado del diálogo previamente verificados. Para E92.1 se comprobó adicionalmente el cambio de tema mientras el diálogo permanecía abierto, en 320, 390, 768 y 1366 px (8 combinaciones de ancho/tema).
+- En esa prueba visual no se observó desbordamiento horizontal del documento. E92.1 añade una comprobación con Chromium de los colores calculados del diálogo en ambos temas y del cambio de tema mientras permanece abierto.
+- Integridad de los archivos protegidos en E92: 278/278. Incluye 275 archivos de la línea base E87.11 que conservan sus hashes originales y los tres archivos nuevos de la funcionalidad E92 (CSS, JS y prueba) que quedan protegidos para las siguientes etapas. Los tres módulos preexistentes de Alimentación modificados intencionalmente (49, 54 y 55) quedan fuera de ese manifiesto para permitir mejoras posteriores controladas.
+- Archivos de Entrenamiento presentes en el manifiesto anterior: sin cambios.
+- Controlador compartido js/03-inline-script-03.js: sin cambios.
+- No se agregan dependencias externas ni se ejecutan scripts de compilación.
+
+ARCHIVOS NUEVOS / MODIFICADOS QUE DEBÉS CONSERVAR AL PUBLICAR
+Nuevos:
+1. css/168-nutrition-actual-consumption-e92.css
+2. js/105-nutrition-actual-consumption-e92.js
+3. tests/nutrition-actual-consumption-e92.test.cjs
+
+Modificados:
+1. index.html
+2. js/49-nutrition-persistence.js
+3. js/54-nutrition-consumption.js
+4. js/55-nutrition-live-summary.js
+5. README.md
+
+BASE DE DATOS
+- No se modificó SQL.
+- No se requiere ejecutar una migración para E92 Parte 1: se reutilizan quantity, unit y item_snapshot de nutrition_consumption_history, ya existentes en la base definida por el proyecto.
+- La prueba local no se conectó a tu proyecto productivo de Supabase. Se debe comprobar en tu propia aplicación con una comida de prueba y confirmar el resultado guardado en el día correcto.
+
+CHECKLIST MANUAL PARA TU PRUEBA
+1. Abrí Alimentación y elegí una comida planificada que tenga varios alimentos.
+2. Presioná «Consumir» o «Registrar comida»; comprobá que aparezcan los alimentos y las cantidades planificadas como referencia.
+3. Cambiá los gramos de uno o más alimentos y dejá otro en 0 g.
+4. Comprobá que la previsualización actualice calorías, proteínas, carbohidratos y grasas.
+5. Guardá y verificá que el resumen diario refleje los gramos realmente ingresados.
+6. Volvé a abrir la misma comida: los gramos reales deben aparecer precargados.
+7. Actualizá la página y verificá que se mantenga el consumo registrado.
+8. Revisá el plan semanal: las cantidades originales deben permanecer exactamente iguales.
+9. Si podés, probá también una cantidad distinta en una comida con unidad sin conversión a gramos; no debe inventar una equivalencia.
+10. Probá desde otra cuenta para confirmar que sus datos no se mezclen con los tuyos.
+
+LIMITACIONES CONOCIDAS
+- Las pruebas automatizadas y la prueba Chromium usan entornos locales/de prueba; no equivalen a una prueba integral con tus credenciales y tablas productivas de Supabase.
+- El registro de comidas adicionales no planificadas corresponde a Parte 2 y no forma parte de esta entrega.
+- El comportamiento de registros antiguos sin desglose se conserva, pero no puede ofrecer edición individual de gramos porque esos alimentos no están almacenados por separado.
+- La incidencia documentada previamente sobre respuestas tardías al cambiar de cuenta en el controlador compartido continúa fuera del alcance de esta modificación.
+
+PROTECCIÓN DE REGRESIONES
+- No se modificó Entrenamiento, el controlador compartido, Agenda, Calendario, autenticación ni sus estilos generales.
+- E92-PROTEGIDOS.sha256 contiene 278 archivos: 275 archivos originales protegidos de E87.11 más los tres archivos nuevos de E92 Parte 1. Solo se excluyen los tres módulos nutricionales existentes modificados intencionalmente.
+- E92-INTEGRIDAD.sha256 contiene la huella de todos los archivos del paquete excepto el propio manifiesto integral.
+
+
+CORRECCIÓN VISUAL E92.1
+- Causa: el diálogo utilizaba nombres de variables CSS que no existen en el tema global (`--panel`, `--border`, `--input-bg`, `--text-primary`, `--text-secondary`, `--surface`).
+- Solución: se reemplazaron por los tokens globales reales. El diálogo hereda los cambios de `body.light` automáticamente, incluso si el selector de tema se utiliza con el diálogo abierto.
+- Se actualizó la URL de la hoja CSS a `?v=e92-theme1` para evitar que el navegador reutilice la versión defectuosa desde caché.
+- Alcance visual: únicamente `#e92ActualConsumptionModal`; no se modificaron estilos globales ni componentes de otras secciones.
+- El botón independiente para registrar comidas adicionales no estaba incluido en Parte 1 y sigue reservado para Parte 2.

@@ -1,0 +1,12 @@
+{
+  "name": "Agenda FICH",
+  "short_name": "Agenda FICH",
+  "lang": "es-AR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#0f172a",
+  "background_color": "#0f172a",
+  "description": "Agenda personal, calendario, entrenamiento y alimentación."
+}

@@ -1,0 +1,36 @@
+AgendaFICH — E76 VALIDACIÓN
+==========================
+
+Base: E75.
+Alcance: integración visual de la sección Alimentación con los tokens globales E73–E75.
+
+Cambios de ejecución:
+- Nuevo css/150-nutrition-design-integration-e76.css.
+- Una referencia nueva a esa hoja en index.html.
+- No se modificaron módulos JavaScript, eventos, cálculos, validaciones, persistencia, consultas ni sincronización.
+- No se modificó ningún archivo SQL ni se requieren migraciones.
+- Las 149 hojas CSS existentes son idénticas a E75.
+- Se corrigió el fixture de la auditoría móvil E6 para incluir CSS con query strings de versión.
+- Se agregó una auditoría visual específica E76 con datos ficticios y JavaScript desactivado.
+
+Resultados ejecutados:
+- Suite Node: 370/370 pruebas aprobadas.
+- Auditoría Chromium E76: 50/50 controles aprobados.
+- Auditoría Chromium E75: 74/74 controles aprobados.
+- Auditoría Chromium E74: 65/65 controles aprobados.
+- Auditoría Chromium E71: 80/80 controles aprobados.
+- Auditoría visual E10 de Alimentación: 14/14 combinaciones aprobadas.
+- Auditoría móvil E6: 7 viewports y diálogos de comida/objetivos a 320x400; sin desbordamiento horizontal y con controles/acciones dentro de los límites revisados.
+- Sintaxis JavaScript: 91/91 módulos correctos.
+- Módulos JavaScript idénticos a E75: 91/91.
+- Archivos SQL idénticos a E75: 41/41.
+- Hojas CSS anteriores a E76 idénticas a E75: 149/149.
+- Hojas CSS totales: 150.
+- Referencias locales CSS/JS del HTML: 239/239 existentes.
+- Identificadores HTML: 530; todos únicos.
+- Archivos protegidos E72: 278/278 hashes coincidentes.
+
+Alcance de las auditorías:
+Las pruebas de Chromium utilizan el HTML real y CSS inyectado con JavaScript desactivado. Se agregan datos ficticios para revisar el aspecto de tarjetas y controles. No autentican contra Supabase ni certifican persistencia remota, RLS o sincronización en producción. Esas operaciones requieren una prueba manual en el entorno conectado.
+
+No se requiere ejecutar SQL ni realizar cambios en Supabase para E76.

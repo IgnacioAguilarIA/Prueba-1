@@ -1,0 +1,48 @@
+AgendaFICH E87.8 — Etapa 5: idempotencia al crear recetas
+Base: AgendaFICH E87.7, probada manualmente por el usuario.
+
+ALCANCE
+- Corrige el riesgo de duplicar recetas cuando Supabase confirma un INSERT pero la respuesta se pierde.
+- Cada formulario de creación reutiliza la misma clave UUID en reintentos no confirmados.
+- Se almacena una huella SHA-256 del payload; una clave no puede reutilizarse con contenido distinto.
+- El cliente recupera la fila por user_id + creation_request_id ante un error devuelto o una excepción de red.
+- Después de una confirmación correcta, el formulario descarta la clave para que el siguiente alta use otra.
+- Actualizar una receta existente conserva el recorrido anterior.
+
+ARCHIVOS DE APLICACIÓN
+- index.html: renueva la caché del módulo 49 y carga el helper 101.
+- js/49-nutrition-persistence.js: única excepción intencional dentro de la lista histórica de archivos protegidos; solo se modifica saveRecipe y se añade el cálculo de fingerprint.
+- js/101-nutrition-recipe-save-idempotency-e88.js: helper de clave estable por formulario.
+
+BASE DE DATOS (REQUERIDA ANTES DE PUBLICAR)
+1. Ejecutar sql/49-nutrition-recipe-creation-idempotency-e88.sql en Supabase SQL Editor.
+2. Ejecutar sql/50-nutrition-recipe-creation-idempotency-postcheck-e88.sql.
+3. Publicar el JavaScript solo cuando los ocho resultados sean true: recipe_table_exists, rls_enabled, user_id_not_null, key_column_ok, fingerprint_column_ok, unique_partial_index_ok, pair_constraint_ok y no_duplicate_keys.
+No se ejecutó ningún SQL en la instancia del usuario. La funcionalidad nueva no debe considerarse activa en producción hasta completar ambos pasos.
+
+PRUEBAS
+- Suite Node: 467/467 aprobadas.
+- Sintaxis JavaScript: 101/101 aprobada.
+- E25 editor de recetas en navegador: 5/5.
+- E86 calidad/recuperación de recetas en navegador: 11/11.
+- E24 editor seguro en navegador: 8/8.
+- E80 editor de alimentos y densidad: 36/36.
+- E83 flujo de alta de comidas: 74/74.
+- E84 cantidades y equivalencias: 109/109.
+- Idempotencia: error devuelto tras commit, excepción de red tras commit, clave repetida con contenido distinto, nuevo UUID tras éxito, actualización de receta y cambio de cuenta con operación pendiente.
+- Auditoría SQL estática E87.3: 15/15.
+
+ARCHIVOS PROTEGIDOS
+- E87.8-PROTEGIDOS.sha256 registra 278 archivos y todos sus hashes actuales coinciden.
+- Comparado con E87.7, 277 archivos conservan exactamente su hash. La única excepción intencional es js/49-nutrition-persistence.js, un módulo exclusivo de persistencia de Alimentación.
+- Todos los archivos de Entrenamiento y js/03-inline-script-03.js mantienen exactamente los hashes de E87.7.
+
+NO SE MODIFICÓ
+- No se cambió el HTML funcional del editor de recetas ni su lógica de ingredientes.
+- No se cambiaron cálculos nutricionales, cantidades, unidades, snapshots históricos, comidas, planificación, despensa ni historial.
+- No se modificaron archivos de Entrenamiento, el controlador global de sesión, estilos de otras secciones ni políticas RLS.
+- No se ejecutaron migraciones en Supabase ni se modificaron datos existentes.
+
+LIMITACIONES
+- Las pruebas locales simulan Supabase y la pérdida de respuesta; no sustituyen el postcheck real.
+- E87-F01 (concurrencia al cambiar de cuenta en el controlador compartido) permanece documentado y fuera de esta etapa.

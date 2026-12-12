@@ -1,0 +1,43 @@
+AgendaFICH — E75 VALIDACIÓN
+==========================
+
+Base: E74. E74 incorpora E73 sobre la distribución E72.
+Alcance: refinamiento visual del panel principal y navegación mediante una hoja CSS nueva.
+
+Cambios de ejecución:
+- Nuevo css/149-layout-refinement-e75.css.
+- Una referencia a esa hoja agregada después de css/148-component-system-e74.css en index.html.
+- No se modificaron ni agregaron módulos JavaScript.
+- No se modificaron archivos SQL ni se requieren migraciones.
+- No se alteraron IDs, atributos data-*, eventos, lógica de navegación ni controladores.
+- No se modificaron selectores ni reglas específicos de Entrenamiento o Alimentación.
+- Las 148 hojas CSS anteriores a E75 son idénticas a E74.
+
+Resultados verificados:
+- Suite completa Node: 370/370 pruebas aprobadas.
+- Auditoría Chromium E75: 74/74 controles aprobados.
+- Regresión Chromium E74: 65/65 controles aprobados.
+- Regresión Chromium E71: 80/80 controles aprobados.
+- Auditoría visual E10 de Alimentación: 14/14 combinaciones aprobadas.
+- Auditoría móvil E6 de Alimentación: 7/7 viewports, formularios y diálogos dentro de límites; sin desbordamiento horizontal.
+- Sintaxis JavaScript: 91/91 módulos correctos.
+- Referencias locales CSS/JS del HTML: 238/238 existentes.
+- Identificadores HTML: 530, todos únicos.
+- Archivos protegidos E72: 278/278 hashes coincidentes.
+- Módulos JavaScript idénticos a E74: 91/91.
+- Archivos SQL idénticos a E74: 41/41.
+- Hojas CSS previas idénticas a E74: 148/148.
+- Hojas CSS totales: 149.
+
+Cobertura E75 Chromium:
+- Tema oscuro y claro.
+- Anchos 320, 390, 768 y 1366 píxeles.
+- Menú flotante de cinco destinos y estado activo.
+- La navegación superior antigua permanece oculta, igual que en E72.
+- Resumen principal, tarjetas, indicadores semanales, próximas actividades y Centro de control.
+- Grilla responsive, desbordamiento horizontal, foco de teclado y movimiento reducido.
+
+Limitaciones:
+Las pruebas locales utilizan fixtures estáticas y no autentican en Supabase. No certifican políticas RLS, sincronización remota ni comportamiento en un dispositivo físico. Se incluye un checklist manual para el despliegue y la regresión de Entrenamiento/Alimentación.
+
+No se requiere ejecutar SQL ni realizar cambios en Supabase para E75.

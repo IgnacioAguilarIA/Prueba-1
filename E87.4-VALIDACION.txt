@@ -1,0 +1,31 @@
+AgendaFICH E87.4 — Etapa 1: pulido visual aislado de Accesos rápidos
+
+CAMBIO REALIZADO
+- Se agrega css/161-nutrition-quick-access-polish-e87.css y se carga después de la última capa CSS previa (160).
+- El título y la descripción de Accesos rápidos quedan en bloques separados y con jerarquía legible.
+- Las pestañas Recientes/Favoritos tienen 8 px de separación, estados visibles y áreas táctiles adecuadas.
+- En pantallas de hasta 600 px, las pestañas usan dos columnas de igual ancho.
+- Se agregan estados de foco visibles y tratamiento para forced-colors.
+- No se modifica la lógica JavaScript, estructura de datos, cálculos, persistencia, sincronización ni SQL.
+
+VALIDACIÓN EJECUTADA
+- Suite Node completa: 442/442 aprobadas (437 anteriores + 5 pruebas nuevas E87.4).
+- Auditoría visual de navegador: 60/60 controles aprobados en 320, 360, 390, 600, 768 y 1366 px; temas claro y oscuro.
+- Sintaxis JavaScript: 99/99 archivos válidos.
+- Referencias locales de index.html: 259 verificadas, 0 ausentes.
+- Archivos protegidos E72: 278/278 hashes coincidentes.
+- Los nuevos selectores visuales están limitados a #nutritionOverlay.
+- En archivos funcionales, el único existente editado es index.html para cargar el CSS nuevo. README.md solo incorpora documentación de esta entrega. No se editaron archivos JavaScript.
+
+ALCANCE Y LIMITACIONES
+- La auditoría visual usa el marcado real del acceso rápido y las capas CSS reales del proyecto en orden de carga, dentro de una fixture de navegador. No es una prueba end-to-end de sesión real ni de Supabase.
+- No se ejecutaron SQL47 ni SQL48 en Supabase. El estado productivo de ACL y las pruebas de cambio de cuenta continúan pendientes de su proceso independiente.
+- Entrenamiento permanece fuera del alcance; sus archivos protegidos mantienen exactamente los hashes registrados.
+
+ARCHIVOS NUEVOS PRINCIPALES
+- css/161-nutrition-quick-access-polish-e87.css
+- tests/nutrition-quick-access-stage1-e87.test.cjs
+- tests/e87_4_quick_access_browser_audit.py
+- tests/artifacts/e87.4/ (capturas y auditoría JSON)
+- E87.4-PROTEGIDOS.sha256
+- E87.4-INTEGRIDAD.sha256

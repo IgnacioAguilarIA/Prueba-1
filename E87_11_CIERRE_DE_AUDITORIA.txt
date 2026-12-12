@@ -1,0 +1,51 @@
+AGENDAFICH — CIERRE DE AUDITORÍA DE E87.11
+Fecha: 12-12-2026
+Base auditada: AgendaFICH_E87_11_Etapa8.zip
+
+RESULTADO GENERAL
+La revisión local del paquete E87.11 se completó sin detectar regresiones en las pruebas automatizadas ejecutadas. No se realizaron cambios de código en esta auditoría de cierre; por lo tanto, la versión de aplicación sigue siendo E87.11.
+
+PRUEBAS EJECUTADAS EN ESTA REVISIÓN
+- Suite Node: 480/480 aprobadas.
+- Sintaxis JavaScript: 104/104 módulos aprobados con node --check.
+- Manifiesto integral E87.11: 848/848 hashes coincidentes.
+- Manifiesto protegido E87.11: 278/278 hashes coincidentes.
+- SQL47/48: 15/15 controles estáticos aprobados (esto verifica los scripts, no su ejecución en Supabase).
+- Navegador E91 (Planificar → Compras → Despensa): 88/88.
+- Navegador E90 (buscador de herramientas): 128/128.
+- Navegador E89 (editor de recetas): 8/8.
+- Navegador E84 (cantidades y equivalencias): 109/109.
+- Navegador E77 (herramientas secundarias): 66/66.
+- Navegador E87.7 (alta móvil de alimentos): 80/80.
+- Navegador E87.6 (panel diario): 152/152.
+
+ESTADO DE FUNCIONALIDADES PLANIFICADAS
+Completadas en la aplicación:
+- Simplificación móvil del alta de alimentos.
+- Resumen diario y tarjetas del panel de Alimentación.
+- Cantidades, unidades y equivalencias con comprobaciones de validez.
+- Diferenciación de preparación cruda/cocida.
+- Catálogo y alimentos personalizados, calidad/procedencia.
+- Recetas, editor organizado, recuperación y guardado idempotente en código.
+- Planificador semanal, plantillas y traspaso a compras.
+- Compras, despensa, faltantes y navegación contextual E91.
+- Biblioteca, historial y herramientas de consulta.
+
+EVIDENCIA PROPORCIONADA POR EL USUARIO
+La exportación CSV de SQL50 adjunta contiene estos ocho controles como true: recipe_table_exists, rls_enabled, user_id_not_null, key_column_ok, fingerprint_column_ok, unique_partial_index_ok, pair_constraint_ok y no_duplicate_keys. Esto confirma el postcheck de idempotencia de creación de recetas.
+El usuario también informó que probó dos cuentas distintas y no observó secciones duplicadas o compartidas. Esa prueba es positiva, pero no sustituye la auditoría SQL ni la prueba de cambio rápido de sesión en una misma pestaña.
+
+PENDIENTES EXTERNOS / NO CERRADOS
+1. SQL47/SQL48 (ACL predeterminadas): los scripts pasaron revisión estática, pero no hay evidencia en los archivos de que SQL47 se haya ejecutado en staging/productivo ni de que SQL48 haya devuelto PASS. SQL47 modifica privilegios predeterminados y privilegios de algunas tablas compartidas; debe ejecutarse con respaldo, en staging primero y bajo el rol postgres indicado en la documentación. Luego exportar y revisar SQL48. No debe marcarse como completado basándose en las pruebas estáticas.
+2. E87-F01 (cambio rápido de cuenta): existe un riesgo confirmado estáticamente en el controlador compartido js/03-inline-script-03.js durante refreshAll y cargas de tareas/fechas/entrenamiento. No se modificó porque es un componente compartido y podría afectar Entrenamiento. Requiere una intervención separada con pruebas de dos cuentas, peticiones demoradas y regresión específica de Entrenamiento.
+3. Offline total: Alimentación conserva soporte offline parcial. Comidas, recetas, planificación, compras y despensa requieren conexión para confirmar determinadas operaciones; la interfaz debe mantener el estado de guardado explícito. Una cola offline integral necesitaría diseño adicional de idempotencia, conflictos y recuperación. No se implementó para evitar duplicaciones o falsas confirmaciones.
+4. Validación real E91: la auditoría automatizada usó modales/APIs simulados. Falta que el usuario pruebe en su instalación con una semana de test, datos reales de prueba, móvil y escritorio, siguiendo tests/MANUAL-E91-FLUJO-COCINA-CHECKLIST.md.
+5. Auditoría de producción SQL42/43: no se recibió en este contexto evidencia CSV de esas dos consultas; la prueba funcional de dos cuentas reportada por el usuario no reemplaza los controles de metadatos y relaciones.
+
+PROTECCIONES
+- No se modificó ningún archivo del paquete durante esta auditoría.
+- Los 278 archivos protegidos mantienen sus hashes.
+- No se cambió Entrenamiento, el controlador compartido, datos, SQL ni Supabase.
+
+CONCLUSIÓN
+El ciclo de mejoras locales de Alimentación planificado hasta E91 está implementado y las pruebas locales ejecutadas pasaron. No se recomienda agregar más cambios cosméticos o funcionales sin la siguiente idea del usuario. La aplicación puede seguir probándose como E87.11. No debe describirse el entorno productivo como completamente certificado hasta resolver los pendientes externos enumerados arriba.

@@ -1,0 +1,35 @@
+AgendaFICH E87.1 — análisis de exportaciones y hardening de permisos
+
+EXPORTACIONES REVISADAS
+- SQL42: 321 filas; 19/20 tablas presentes; 10/11 funciones presentes.
+- SQL43: 18 PASS con contadores 0; 1 SKIPPED_MISSING_SCHEMA (ledger E61).
+- SQL42 grants: 28 grants de anon (7 en cada una de 4 tablas compartidas), 69 grants authenticated y 133 service_role.
+- En las 4 tablas compartidas authenticated también tenía TRUNCATE, REFERENCES y TRIGGER (12 privilegios especiales en total).
+- Las 4 tablas tienen RLS habilitado, columna user_id y políticas de propietario para authenticated.
+- SQL42 no reportó grants directos a PUBLIC en esas cuatro tablas.
+- 49 políticas tenían texto de filtro de propietario; 11 fueron clasificadas para revisión heurística. La revisión del detalle identificó 10 guardas restrictivas por auth.uid()/user_id y 1 lectura autenticada del catálogo compartido active=true.
+- Falta nutrition_shopping_sync_operations_e61 y falta nutrition_apply_weekly_shopping_sync_e61(...). El módulo frontend E61 invoca esa RPC al confirmar la sincronización semanal de compras.
+
+CORRECCIÓN PREPARADA
+- SQL44: revoca todos los privilegios de anon en tasks, personal_dates, workout_exercises y workout_logs; revoca solo TRUNCATE, REFERENCES y TRIGGER de authenticated; conserva CRUD authenticated. No toca filas, RLS, funciones, triggers, columnas ni código.
+- SQL44 valida precondiciones y comprueba el resultado dentro de la transacción; falla con rollback si hay privilegios heredados/directos que sigan activos o si faltan permisos CRUD autenticados.
+- SQL45: solo lectura; verifica el postcheck de permisos, RLS/propiedad, defaults de tablas y precondiciones para SQL40.
+- Validación estática SQL44/45: 16/16 controles aprobados.
+- Suite Node histórica del E87: no se modificó; se había validado previamente en 437/437.
+- Archivos protegidos E72: 278/278 hashes verificados.
+- Sin cambios en JavaScript, CSS, index.html, funciones, datos o sincronización.
+
+SIGUIENTE ORDEN
+1. Respaldo y staging.
+2. Ejecutar SQL44.
+3. Ejecutar SQL45 y revisar DEFAULT_TABLE_PRIVILEGES.
+4. Si E61_PREREQUISITE = PASS_READY_FOR_SQL40, ejecutar SQL40.
+5. Ejecutar SQL41; los nueve componentes deben ser PASS.
+6. Repetir SQL42 y SQL43; confirmar que E61 esté presente y la idempotencia no quede omitida.
+7. Pruebas manuales de dos cuentas antes de producción.
+
+NO VERIFICADO
+- SQL44/45 no se ejecutaron en Supabase desde este entorno.
+- No se afirma que los permisos ya estén corregidos.
+- No se verificó acceso HTTP con dos sesiones ni sincronización real entre dispositivos.
+- El contenido de DEFAULT_TABLE_PRIVILEGES aún debe revisarse luego de SQL45.

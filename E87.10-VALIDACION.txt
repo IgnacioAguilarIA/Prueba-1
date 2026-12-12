@@ -1,0 +1,61 @@
+AgendaFICH E87.10 — Etapa 7: buscador del centro de herramientas de Alimentación
+Base: AgendaFICH E87.9, probada por el usuario.
+
+OBJETIVO
+Facilitar la localización de herramientas existentes dentro del desplegable «Más herramientas», evitando añadir otra navegación redundante o llenar la pantalla principal.
+
+CAMBIOS DE APLICACIÓN
+- Se incorpora un buscador accesible dentro del contenido de #nutritionMoreTools.
+- Permite filtrar las herramientas agrupadas existentes por el texto del botón, título, aria-label, ID y encabezado de grupo.
+- La búsqueda no usa la descripción secundaria del grupo para evitar coincidencias demasiado amplias (por ejemplo, «despensa» no devuelve también «Lista de compras»).
+- Se muestran resultados coincidentes y un mensaje accesible cuando no hay coincidencias.
+- Escape limpia la búsqueda sin cerrar «Más herramientas»; borrar el texto restaura las opciones.
+- Un MutationObserver contempla botones insertados dinámicamente por otros módulos; los nodos originales y sus manejadores se conservan.
+- La capa se limita a #nutritionPanel #nutritionMoreTools y mantiene el estado plegado inicial de la etapa E87.5.
+
+ARCHIVOS NUEVOS DE APLICACIÓN
+- css/166-nutrition-tool-search-e90.css
+- js/103-nutrition-tool-search-e90.js
+
+ARCHIVO DE APLICACIÓN ACTUALIZADO
+- index.html: incorpora una referencia CSS y una referencia JS, ambas únicas y después de los módulos existentes correspondientes.
+
+PRUEBAS Y DOCUMENTACIÓN NUEVAS
+- tests/nutrition-tool-search-e90.test.cjs
+- tests/e90_nutrition_tool_search_browser_audit.py
+- tests/artifacts/e90/e90-tool-search-audit.json
+- tests/artifacts/e90/e90-tool-search-mobile-light.png
+- tests/artifacts/e90/e90-tool-search-desktop-light.png
+- tests/MANUAL-E90-HERRAMIENTAS-CHECKLIST.md
+- docs/E90-BUSCADOR-HERRAMIENTAS.md
+
+VALIDACIONES EJECUTADAS
+- Suite Node: 473/473, sin fallos.
+- Sintaxis JavaScript: 103/103 módulos válidos.
+- Auditoría E90 en navegador: 128/128, sin fallos; tamaños 320, 390, 768 y 1366 px, temas claro y oscuro.
+- Regresión E15 centro de herramientas: 4 tamaños de pantalla, agrupación de las nueve herramientas y herramienta dinámica (10.º botón de prueba) preservados; sin fallos.
+- Regresión E77 herramientas secundarias: 66/66.
+- Regresión E79 biblioteca y alimentos personales: 22/22.
+- Regresión E89 editor de recetas: 8/8.
+- Archivos protegidos heredados de E87.9: 278/278 hashes coincidentes.
+- Recursos locales referenciados en index.html: 268/268 presentes.
+- Manifiesto de integridad de paquete E87.10: 832/832 archivos verificados.
+
+ALCANCE Y PROTECCIONES
+- Solo se cambia la experiencia de búsqueda del centro de herramientas.
+- No se reemplazan ni clonan los botones existentes, ni se cambian sus IDs o manejadores.
+- No se modifica ningún módulo JavaScript existente; se agrega el módulo independiente E90.
+- No se modifican archivos de Entrenamiento, el controlador compartido, los cálculos nutricionales, las recetas, las cantidades, la persistencia ni las preferencias.
+- No se altera SQL, Supabase, las tablas, las políticas ni los datos. La búsqueda es local sobre los nombres y títulos de herramientas ya renderizados.
+- El manifiesto E87.10-PROTEGIDOS.sha256 conserva la lista de los 278 archivos protegidos de E87.9; todos verifican sin cambios.
+
+LIMITACIONES
+- Las auditorías de navegador utilizan DOM y datos de prueba locales; no ejecutan llamadas a Supabase ni constituyen una prueba de extremo a extremo en la cuenta productiva.
+- La incidencia preexistente E87-F01 de concurrencia al cambiar de cuenta en el controlador compartido permanece fuera del alcance.
+
+PUBLICACIÓN
+Para actualizar mediante archivos individuales, incorporar/reemplazar:
+1. index.html
+2. css/166-nutrition-tool-search-e90.css
+3. js/103-nutrition-tool-search-e90.js
+No hay SQL que ejecutar para E87.10.

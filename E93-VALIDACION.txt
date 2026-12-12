@@ -1,0 +1,69 @@
+AGENDAFICH E93 — VALIDACIÓN DE PARTE 2: COMIDAS ADICIONALES
+Base: E92.1 (Parte 1 de consumo ajustable), que el usuario probó y validó antes de esta etapa.
+
+OBJETIVO
+Agregar al final de Alimentación un botón independiente «＋ Registrar comida» para registrar alimentos/comidas realmente consumidos que no forman parte de la planificación semanal. Los macros adicionales se suman al consumo real del día, sin crear ni modificar comidas planificadas.
+
+FUNCIONES IMPLEMENTADAS
+- Sección «Comidas adicionales consumidas» al final de #nutritionPanel, luego de las herramientas de orden de comidas.
+- Botón «＋ Registrar comida» que abre un diálogo con nombre opcional de la comida, búsqueda, resultados y lista de alimentos agregados.
+- La búsqueda reutiliza AgendaNutritionData.searchWithLocalFirst: prioriza «Mis alimentos» y el catálogo propio, y consulta el adaptador de Open Food Facts cuando está disponible.
+- Al agregar un alimento se muestra su información nutricional por 100 g y se puede indicar la cantidad realmente consumida en gramos.
+- El diálogo calcula calorías, proteínas, carbohidratos y grasas por alimento y para el total antes de guardar. Los nutrientes desconocidos se muestran como incompletos y no se suponen iguales a cero.
+- Permite quitar alimentos del borrador, editar registros guardados y eliminar una comida adicional completa.
+- Al editar, conserva los IDs de los alimentos ya guardados; los elementos quitados se eliminan del historial tras confirmar el upsert del grupo.
+- El resumen diario suma los macros adicionales al bloque de consumo real, pero no al total planificado ni al contador de alimentos de la dieta. El indicador aclara cuántos alimentos adicionales se registraron.
+- Los adicionales se registran con la fecha local de Argentina (America/Argentina/Cordoba). Solo se incorporan al resumen cuando el usuario está viendo el día actual de la semana, evitando mezclarlos al navegar por otro día del plan.
+- La interfaz y los estilos son específicos de E93; se usan tokens de tema globales para claro/oscuro y se limitan a #e93AdditionalConsumption y #e93AdditionalConsumptionModal.
+
+PERSISTENCIA Y BASE DE DATOS
+- Se reutiliza la tabla existente public.nutrition_consumption_history definida en sql/07-nutrition-advanced.sql. Sus campos incluyen user_id, consumed_date, meal_id, meal_item_id, meal_title, food_name, quantity, unit, macros e item_snapshot; existe unicidad por (user_id, meal_item_id, consumed_date).
+- Cada alimento adicional usa meal_id='' y un meal_item_id namespaced «additional:<group_uuid>:<item_uuid>». item_snapshot.entry_type=additional_consumption identifica este tipo de registro.
+- Cada fila conserva user_id, fecha, gramos, macros y una instantánea de los valores nutricionales por 100 g y su procedencia.
+- Los upserts usan la clave de conflicto existente; volver a guardar/editar la misma comida no duplica el registro. Al guardar una edición se retiran las filas que ya no están en el grupo.
+- La lectura, el upsert y la eliminación se filtran por el usuario autenticado; se comprueba que la cuenta siga siendo la misma después de las operaciones. Las políticas RLS existentes siguen siendo la barrera de aislamiento de Supabase.
+- No se ejecutó SQL, no se agregó ningún archivo SQL y no se requiere migración para esta etapa.
+- El guardado/eliminación requiere conexión y confirmación de Supabase; esta función no agrega una cola offline.
+
+ARCHIVOS NUEVOS
+1. css/169-nutrition-additional-consumption-e93.css
+2. js/106-nutrition-additional-consumption-e93.js
+3. tests/nutrition-additional-consumption-e93.test.cjs
+
+ARCHIVOS EXISTENTES MODIFICADOS
+1. index.html — agrega sección, carga de CSS/JS y texto del resumen de consumo real.
+2. js/49-nutrition-persistence.js — agrega operaciones de guardado/eliminación en el historial existente.
+3. js/55-nutrition-live-summary.js — integra macros adicionales al consumo, los separa del plan y los muestra únicamente al consultar el día actual.
+4. README.md — documenta E93 y el alcance acumulado.
+
+PRUEBAS AUTOMATIZADAS
+- Suite Node completa: 497/497 aprobadas, 0 fallos.
+- Pruebas específicas E93: 8/8 aprobadas.
+- Sintaxis JavaScript: 106/106 módulos comprobados con node --check.
+- Las pruebas específicas cubren: ubicación y carga aislada; guardado, IDs y cálculo de macros; edición idempotente y eliminación de alimentos quitados; aislamiento de cuenta y límites de gramos; eliminación de grupo sin afectar consumos planificados; incorporación de macros adicionales al consumo real sin mezclarlos con el planificado; inexistencia de escrituras a tablas de planificación o migraciones; y tokens de tema/aislamiento CSS. También se comprobó que los adicionales solo cuentan al consultar el día actual.
+- Verificación de archivos protegidos E92: 278/278 hashes coincidentes. Los archivos de Entrenamiento, el controlador compartido y demás archivos protegidos no fueron modificados.
+- El paquete E93 incorpora un manifiesto ampliado de protegidos (`E93-PROTEGIDOS.sha256`) y uno global de integridad (`E93-INTEGRIDAD.sha256`).
+
+CHECKLIST MANUAL PARA EL USUARIO
+1. Reemplazá la versión publicada por el ZIP completo E93.
+2. Abrí Alimentación y desplazate hasta el final de la sección: debe aparecer «Comidas adicionales consumidas» y el botón «＋ Registrar comida».
+3. Abrí el diálogo y buscá un alimento que exista en «Mis alimentos»; elegilo y comprobá que aparezca en la lista.
+4. Buscá también un alimento disponible en el catálogo externo, si hay conexión.
+5. Agregá dos alimentos, ajustá sus gramos y verificá que los cuatro macros se recalculen automáticamente.
+6. Guardá y comprobá que los macros consumidos del día aumenten, mientras que los macros planificados y las cantidades de la dieta semanal no cambien.
+7. Recargá la página: el grupo adicional debe continuar visible y sus macros no deben duplicarse.
+8. Editá el grupo, cambiá gramos y quitá un alimento; al guardar, el total debe reflejar solamente los alimentos restantes y no duplicarse.
+9. Eliminá el grupo y verificá que se resten sus macros, sin alterar comidas planificadas ni otros registros.
+10. Cambiá entre tema claro y oscuro y comprobá el aspecto de la sección y el diálogo.
+11. Cambiá a otro día de la semana: los adicionales de hoy no deben aparecer sumados en el resumen de ese otro día. Volvé al día actual y verificá que regresen.
+12. Probá con otra cuenta para confirmar que no aparezcan registros cruzados.
+
+LÍMITES Y ALCANCE DE LAS PRUEBAS
+- La batería automática utiliza un cliente Supabase simulado; no se conectó a la base productiva del usuario ni se ejecutaron operaciones sobre sus datos reales. La prueba de guardado, recarga y aislamiento con dos cuentas debe completarse manualmente en el sitio publicado.
+- No se realizó en este turno una validación visual completa en navegador real de producción. Las pruebas verifican estructura, estilos, lógica, persistencia simulada, sintaxis y regresiones automatizadas.
+- Si la búsqueda externa no responde, se muestran los resultados locales disponibles y se puede volver a intentar; no se garantiza la disponibilidad de Open Food Facts.
+- Este módulo registra consumos en la fecha actual de Argentina; no permite asignar retrospectivamente un registro a otra fecha.
+- No se modificaron Entrenamiento, Agenda, Calendario, autenticación, el controlador compartido js/03-inline-script-03.js ni estilos generales.
+
+RECOMENDACIÓN DE PUBLICACIÓN
+Subir el ZIP completo y publicar todos sus archivos conservando la estructura de carpetas. No ejecutar SQL para E93. Después de publicar, hacer el checklist manual con una comida adicional de prueba y revisar el resultado en el resumen diario.

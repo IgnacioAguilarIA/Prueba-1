@@ -1,0 +1,1466 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="#0f172a" name="theme-color"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="black-translucent" name="apple-mobile-web-app-status-bar-style"/>
+<meta content="Agenda FICH" name="apple-mobile-web-app-title"/>
+<link href="./manifest.webmanifest" rel="manifest"/>
+<title>Agenda FICH</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<!-- split-css:00-inline-style-00.css -->
+<link href="./css/00-inline-style-00.css" rel="stylesheet"/>
+<!-- split-css:01-v22-top-search-style.css -->
+<link href="./css/01-v22-top-search-style.css" rel="stylesheet"/>
+<!-- split-css:02-v16-settings-style.css -->
+<link href="./css/02-v16-settings-style.css" rel="stylesheet"/>
+<!-- split-css:03-v15-final-fixes.css -->
+<link href="./css/03-v15-final-fixes.css" rel="stylesheet"/>
+<!-- split-css:04-v22-search-fix.css -->
+<link href="./css/04-v22-search-fix.css" rel="stylesheet"/>
+<!-- split-css:05-v21-clean-import-style.css -->
+<link href="./css/05-v21-clean-import-style.css" rel="stylesheet"/>
+<!-- split-css:06-v22-focus-remove.css -->
+<link href="./css/06-v22-focus-remove.css" rel="stylesheet"/>
+<!-- split-css:07-v23-search-professional.css -->
+<link href="./css/07-v23-search-professional.css" rel="stylesheet"/>
+<!-- split-css:08-v24-upgrades.css -->
+<link href="./css/08-v24-upgrades.css" rel="stylesheet"/>
+<!-- split-css:09-v25-upgrades-style.css -->
+<link href="./css/09-v25-upgrades-style.css" rel="stylesheet"/>
+<!-- split-css:10-v26-final-mobile-fix.css -->
+<link href="./css/10-v26-final-mobile-fix.css" rel="stylesheet"/>
+<!-- split-css:11-v27-polish.css -->
+<link href="./css/11-v27-polish.css" rel="stylesheet"/>
+<!-- split-css:12-v28-workout-mode-style.css -->
+<link href="./css/12-v28-workout-mode-style.css" rel="stylesheet"/>
+<!-- split-css:13-v31-persistent-training-css.css -->
+<link href="./css/13-v31-persistent-training-css.css" rel="stylesheet"/>
+<!-- split-css:14-v32-final-layout.css -->
+<link href="./css/14-v32-final-layout.css" rel="stylesheet"/>
+<!-- split-css:15-final-single-floating-nav.css -->
+<link href="./css/15-final-single-floating-nav.css" rel="stylesheet"/>
+<!-- split-css:16-v33-section-isolation.css -->
+<link href="./css/16-v33-section-isolation.css" rel="stylesheet"/>
+<!-- split-css:17-v44-home-only-fix.css -->
+<link href="./css/17-v44-home-only-fix.css" rel="stylesheet"/>
+<!-- split-css:18-v48-training-actuals-style.css -->
+<link href="./css/18-v48-training-actuals-style.css" rel="stylesheet"/>
+<!-- split-css:19-v49-training-cancel-comparison.css -->
+<link href="./css/19-v49-training-cancel-comparison.css" rel="stylesheet"/>
+<!-- split-css:20-v54-template-style.css -->
+<link href="./css/20-v54-template-style.css" rel="stylesheet"/>
+<!-- split-css:21-v57-focus-task-style.css -->
+<link href="./css/21-v57-focus-task-style.css" rel="stylesheet"/>
+<!-- split-css:22-v58-training-input-fix.css -->
+<link href="./css/22-v58-training-input-fix.css" rel="stylesheet"/>
+<!-- split-css:23-v58-persistence-fix-style.css -->
+<link href="./css/23-v58-persistence-fix-style.css" rel="stylesheet"/>
+<!-- split-js:00-v58-persistence-fix-note.js -->
+<script src="./js/00-v58-persistence-fix-note.js"></script>
+<!-- split-css:24-v59-training-editor-style.css -->
+<link href="./css/24-v59-training-editor-style.css" rel="stylesheet"/>
+<!-- split-js:01-v59-training-editor-fix.js -->
+<script src="./js/01-v59-training-editor-fix.js"></script>
+<!-- split-css:25-v60-training-fixes.css -->
+<link href="./css/25-v60-training-fixes.css" rel="stylesheet"/>
+<!-- split-css:26-v61-training-series-fix.css -->
+<link href="./css/26-v61-training-series-fix.css" rel="stylesheet"/>
+<!-- split-js:02-v61-training-series-fix-script.js -->
+<script src="./js/02-v61-training-series-fix-script.js"></script>
+<!-- split-css:27-v62-productivity-style.css -->
+<link href="./css/27-v62-productivity-style.css" rel="stylesheet"/>
+<!-- split-css:28-v63-progress-metric-style.css -->
+<link href="./css/28-v63-progress-metric-style.css" rel="stylesheet"/>
+<!-- split-css:29-v78-training-finish-style.css -->
+<link href="./css/29-v78-training-finish-style.css" rel="stylesheet"/>
+<!-- split-css:30-agenda-structure-guard.css -->
+<link href="./css/30-agenda-structure-guard.css" rel="stylesheet"/>
+<link href="./css/55-v87-personal-suite.css" rel="stylesheet"/>
+<link href="./css/57-v93-training-insights.css" rel="stylesheet"/>
+<link href="./css/58-v94-rest-tracking.css" rel="stylesheet"/>
+<link href="./css/59-v96-training-final.css" rel="stylesheet"/>
+<!-- split-css:62-training-collapsed.css -->
+<link href="./css/62-training-collapsed.css" rel="stylesheet"/>
+
+<style id="v96-mobile-floating-only-fix">
+/* V96: en celulares queda solamente la navegación flotante inferior.
+   No se modifica la navegación ni el contenido de escritorio. */
+@media (max-width: 700px){
+  .v32-section-nav,
+  .section-switcher{
+    display: none !important;
+  }
+}
+</style>
+<style id="v98-section-top-compact">
+/* En las secciones internas se oculta el resumen global superior (Tareas/Entrenamiento/Alimentación/Racha)
+   y el estado de sincronización. En Inicio se mantiene sin cambios. */
+#v25Goals{transition:none}
+#app:has(.v32-agenda-pane.v32-section-active) #v25Goals,
+#app:has(.v32-calendar-pane.v32-section-active) #v25Goals,
+#app:has(.v32-workout-pane.v32-section-active) #v25Goals,
+#app:has(.v32-nutrition-pane.v32-section-active) #v25Goals,
+body.v32-training-active #v25Goals{display:none !important;}
+#app:has(.v32-agenda-pane.v32-section-active) #refreshStatus,
+#app:has(.v32-calendar-pane.v32-section-active) #refreshStatus,
+#app:has(.v32-workout-pane.v32-section-active) #refreshStatus,
+#app:has(.v32-nutrition-pane.v32-section-active) #refreshStatus,
+body.v32-training-active #refreshStatus{display:none !important;}
+</style>
+<link href="./css/60-agenda-final-enhancements.css" rel="stylesheet"/>
+<style id="v90-weather-fallback-style">
+/* V90 — Pronóstico robusto: presentación autocontenida para evitar fallos por CSS/JS externo. */
+.v87-weather-card{margin:14px 0 0;padding:16px;border:1px solid rgba(148,163,184,.16);border-radius:18px;background:linear-gradient(145deg,rgba(17,24,39,.94),rgba(15,23,42,.86));box-shadow:0 14px 34px rgba(0,0,0,.16);overflow:hidden}
+.v87-weather-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+.v87-weather-kicker{font-size:10px;text-transform:uppercase;letter-spacing:.08em;font-weight:900;color:#93c5fd;margin-bottom:4px}.v87-weather-head strong{display:block;font-size:16px;line-height:1.15}.v87-weather-head span{display:block;margin-top:5px;color:var(--muted);font-size:10px;line-height:1.4}.v87-weather-actions{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}.v87-weather-actions .small-btn{min-height:34px}.v87-weather-actions button:disabled{opacity:.48;cursor:not-allowed}
+.v87-weather-location{margin-top:9px;color:var(--muted);font-size:9px;line-height:1.3}.v87-weather-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:13px;overflow-x:auto;padding:2px 1px 4px;scrollbar-width:thin}.v87-weather-day{min-width:92px;padding:10px 8px;border-radius:14px;background:rgba(255,255,255,.035);border:1px solid rgba(148,163,184,.11);text-align:center}.v87-weather-day.today{border-color:rgba(96,165,250,.55);background:rgba(59,130,246,.10);box-shadow:inset 0 0 0 1px rgba(96,165,250,.08)}.v87-weather-dayname{font-size:9px;font-weight:900;color:#bfdbfe}.v87-weather-icon{font-size:25px;line-height:1;margin:9px 0 7px}.v87-weather-label{min-height:24px;font-size:8px;color:var(--muted);line-height:1.25}.v87-weather-temp{display:flex;justify-content:center;align-items:baseline;gap:6px;margin-top:8px}.v87-weather-temp strong{font-size:16px}.v87-weather-temp span{font-size:9px;color:var(--muted)}.v87-weather-rain{margin-top:7px;font-size:8px;color:#93c5fd}.v87-weather-empty{padding:18px;text-align:center;color:var(--muted);font-size:10px}.v87-weather-note{margin-top:10px;font-size:8px;color:var(--muted);line-height:1.45}
+body.light .v87-weather-card{background:#fff;border-color:#dbe3ee;box-shadow:0 12px 28px rgba(15,23,42,.06)}body.light .v87-weather-day{background:#f8fafc;border-color:#e5e7eb}body.light .v87-weather-day.today{background:#eff6ff;border-color:#93c5fd}.body.light .v87-weather-day.today{background:#eff6ff;border-color:#93c5fd}
+@media(max-width:900px){.v87-weather-grid{grid-template-columns:repeat(7,92px)}}
+@media(max-width:700px){.v87-weather-card{padding:13px}.v87-weather-head{flex-direction:column}.v87-weather-actions{width:100%;justify-content:stretch}.v87-weather-actions .small-btn{flex:1}.v87-weather-grid{grid-template-columns:repeat(7,88px);gap:7px}.v87-weather-day{min-width:88px;padding:9px 7px}}
+</style>
+<link href="./css/68-nutrition-food-catalog.css" rel="stylesheet"/>
+<link href="./css/69-nutrition-professional.css" rel="stylesheet"/>
+<link href="./css/70-nutrition-autocomplete.css" rel="stylesheet"/>
+<link href="./css/71-nutrition-consumption.css" rel="stylesheet"/>
+</head>
+<body>
+<section id="authScreen">
+<div class="auth-card">
+<h1>📅 Agenda FICH</h1>
+<p>Iniciá sesión para guardar tus tareas y fechas personales en la nube.</p>
+<div class="auth-tabs">
+<button class="auth-tab active" id="loginTab">Iniciar sesión</button>
+<button class="auth-tab" id="registerTab">Crear cuenta</button>
+</div>
+<form id="authForm">
+<div class="field"><label>Email</label><input class="input" id="authEmail" required="" type="email"/></div>
+<div class="field"><label>Contraseña</label><input class="input" id="authPassword" minlength="6" required="" type="password"/></div>
+<button class="primary" id="authSubmit">Entrar</button>
+</form>
+<div class="msg" id="authMsg"></div>
+</div>
+</section>
+<section class="hidden" id="app">
+<div class="topbar">
+<div class="brand">Agenda FICH<small>Tu agenda personal + calendario compartido</small></div>
+<div class="userbar"><button aria-label="Buscar" class="top-search-btn" id="topSearchBtn" type="button">🔎 <span>Buscar</span></button><button class="install-app ghost topbar-hidden" id="installAppBtn">📲 Instalar</button><button class="reminder-btn topbar-hidden" id="reminderBtn">🔔 Recordatorios</button><span class="refresh-status topbar-hidden" id="refreshStatus">Listo</span><span class="user-email topbar-hidden" id="userEmail"></span><button aria-label="Abrir ajustes" class="ghost" id="settingsTopBtn" type="button">⚙</button><button class="ghost topbar-hidden" id="logoutBtn">Salir</button></div>
+</div>
+<div class="days" data-v33-pane="agenda" id="days"></div>
+<div class="v32-section-nav" id="v32SectionNav">
+<button class="v32-section-btn active" data-v32-section="home" type="button">🏠 Inicio</button>
+<button class="v32-section-btn" data-v32-section="agenda" type="button">🕒 Agenda</button>
+<button class="v32-section-btn" data-v32-section="calendar" type="button">📅 Calendario</button>
+<button class="v32-section-btn" data-v32-section="workout" type="button">🏋️ Entrenamiento</button>
+<button class="v32-section-btn" data-v32-section="nutrition" type="button">🍽️ Alimentación</button>
+</div>
+<div class="v25-goals" id="v25Goals">
+<div class="v25-goal-card">
+<h4>📚 Tareas</h4>
+<div class="v25-goal-value" id="v25TaskPct">0%</div>
+<div class="v25-goal-sub" id="v25TaskSub">0 / 0 completadas</div>
+<div class="v25-bar"><span id="v25TaskBar" style="width:0%"></span></div>
+</div>
+<div class="v25-goal-card">
+<h4>🏋️ Entrenamiento</h4>
+<div class="v25-goal-value" id="v25WorkoutValue">0</div>
+<div class="v25-goal-sub" id="v25WorkoutSub">sesiones hoy</div>
+<div class="v25-bar"><span id="v25WorkoutBar" style="width:0%"></span></div>
+</div>
+<div class="v25-goal-card">
+<h4>🍽️ Alimentación</h4>
+<div class="v25-goal-value" id="v25MealValue">0 / 6</div>
+<div class="v25-goal-sub" id="v25MealSub">comidas cargadas</div>
+<div class="v25-bar"><span id="v25MealBar" style="width:0%"></span></div>
+</div>
+<div class="v25-goal-card">
+<h4>🔥 Racha</h4>
+<div class="v25-goal-value" id="v25StreakValue">0 días</div>
+<div class="v25-goal-sub">actividad consecutiva</div>
+<div class="v25-goal-actions">
+<button class="v25-btn primary" id="v25QuickAddBtn" type="button">＋ Rápido</button>
+</div>
+</div>
+</div>
+<div class="reminder-panel" id="reminderPanel">
+<div class="reminder-head">
+<div><h3>🔔 Recordatorios</h3><p>Recibí avisos de tus próximas tareas y comidas. Necesitás dejar esta página abierta para recibirlos.</p></div>
+<button class="reminder-close" id="reminderClose">×</button>
+</div>
+<div class="reminder-card">
+<div class="reminder-row">
+<div><div class="reminder-label">Avisar con anticipación</div><div class="reminder-sub">Antes del horario de la tarea o comida.</div></div>
+<select class="reminder-select" id="reminderLead"><option value="0">A la hora</option><option value="5">5 min</option><option selected="" value="10">10 min</option><option value="15">15 min</option><option value="30">30 min</option></select>
+</div>
+</div>
+<button class="reminder-enable" id="reminderEnable">Activar recordatorios</button>
+<div class="next-reminder" id="nextReminder">No hay próximos recordatorios.</div>
+<div class="reminder-note">En algunos navegadores las notificaciones requieren permiso. El navegador también puede bloquearlas si la página no está abierta.</div>
+</div>
+<main class="container">
+<div class="notice" data-v33-pane="home" id="notice"><strong id="noticeTitle">Aviso</strong><div id="noticeText"></div></div>
+<div class="stats" data-v33-pane="home">
+<div class="stat"><div class="stat-number" id="totalTasks">0</div><div class="stat-label">Pendientes</div></div>
+<div class="stat"><div class="stat-number" id="todayTasks">0</div><div class="stat-label">Completadas</div></div>
+<div class="stat"><div class="stat-number" id="freeHours">16</div><div class="stat-label">Bloques libres</div></div>
+</div>
+<section class="dashboard" data-v33-pane="home" id="dashboard">
+<div class="dashboard-head">
+<div>
+<h2>Resumen de hoy</h2>
+<p>Una vista rápida de tus tareas, entrenamiento y alimentación.</p>
+</div>
+<div class="dashboard-date" id="dashboardDate">Hoy</div>
+</div>
+<div class="home-quick-summary" aria-label="Resumen práctico de hoy">
+<div class="home-quick-item"><span class="home-quick-label">Ahora</span><strong class="home-quick-value" id="homeNowValue">Libre</strong><span class="home-quick-meta" id="homeNowMeta">No hay una tarea en curso.</span></div>
+<div class="home-quick-item"><span class="home-quick-label">Siguiente</span><strong class="home-quick-value" id="homeNextValue">—</strong><span class="home-quick-meta" id="homeNextMeta">Sin próxima actividad.</span></div>
+<div class="home-quick-item"><span class="home-quick-label">Pendientes</span><strong class="home-quick-value" id="homePendingValue">0</strong><span class="home-quick-meta" id="homePendingMeta">tareas hoy</span></div>
+<div class="home-quick-item"><span class="home-quick-label">Completadas</span><strong class="home-quick-value" id="homeCompletedValue">0</strong><span class="home-quick-meta" id="homeCompletedMeta">tareas hoy</span></div>
+<div class="home-quick-item"><span class="home-quick-label">Tiempo libre</span><strong class="home-quick-value" id="homeFreeValue">0 h</strong><span class="home-quick-meta" id="homeFreeMeta">estimado por bloques</span></div>
+</div>
+<div class="dashboard-grid">
+<div class="dashboard-card">
+<h3>📌 Próxima actividad</h3>
+<div class="dashboard-main" id="dashNextTask">Sin tareas</div>
+<div class="dashboard-sub" id="dashNextTaskMeta">Tu agenda está libre por ahora.</div>
+</div>
+<div class="dashboard-card">
+<h3>🏋️ Entrenamiento</h3>
+<div class="dashboard-main" id="dashWorkout">Sin rutina cargada</div>
+<div class="dashboard-sub" id="dashWorkoutMeta">Podés cargar tu rutina desde Entrenamientos.</div>
+<div class="dashboard-chip" id="dashWorkoutChip">0 ejercicios</div>
+</div>
+<div class="dashboard-card">
+<h3>🍽️ Alimentación</h3>
+<div class="dashboard-main" id="dashMeals">0 comidas</div>
+<div class="dashboard-sub" id="dashMealMeta">Todavía no cargaste comidas para hoy.</div>
+<div class="dashboard-progress"><span id="dashMealProgress"></span></div>
+</div>
+<div class="dashboard-card">
+<h3>📈 Estado del día</h3>
+<div class="dashboard-main" id="dashTaskCount">0 tareas</div>
+<div class="dashboard-sub" id="dashTaskMeta">0 de 16 bloques horarios ocupados</div>
+<div class="dashboard-progress"><span id="dashTaskProgress"></span></div>
+<div class="dashboard-sub" id="dashTaskProgressText">0% completado</div>
+<div class="dashboard-actions">
+<button class="dashboard-btn" id="goCalendarBtn">📅 Calendario</button>
+<button class="dashboard-btn" id="goWorkoutBtn">🏋️ Entrenamiento</button>
+<button class="dashboard-btn" id="goNutritionBtn">🍽️ Alimentación</button>
+</div>
+</div>
+</div>
+<div class="insights-panel" id="insightsPanel">
+<div class="insights-head">
+<div>
+<h3>📊 Resumen semanal</h3>
+<p>Una vista rápida de cómo viene tu semana.</p>
+</div>
+<div class="streak-badge" id="streakBadge">🔥 0 días</div>
+</div>
+<div class="insights-week" id="insightsWeek"></div>
+<div class="insight-summary">
+<div class="insight-stat"><strong id="weekTasksPct">0%</strong><span>Tareas completadas</span></div>
+<div class="insight-stat"><strong id="weekWorkoutCount">0</strong><span>Sesiones de entrenamiento</span></div>
+<div class="insight-stat"><strong id="weekMealCount">0</strong><span>Comidas cargadas</span></div>
+<div class="insight-stat"><strong id="weekActiveDays">0/7</strong><span>Días activos</span></div>
+</div>
+<div class="weekly-detail" id="weeklyDetail"></div>
+</div>
+<div class="today-timeline" data-v33-pane="home" id="todayTimeline">
+<div class="today-timeline-head">
+<div>
+<h3>🕒 Próximas actividades</h3>
+<p>Una vista rápida de lo que viene en tu día.</p>
+</div>
+<div class="today-now-badge" id="todayNowBadge">Ahora</div>
+</div>
+<div class="today-timeline-list" id="todayTimelineList"></div>
+</div>
+</section>
+<section class="smart-panel" data-v33-pane="home" id="smartPanel">
+<div class="smart-head">
+<div><h3>🧠 Centro de control</h3><p>La app resume automáticamente lo más importante de tu día.</p></div>
+<div class="smart-badge" id="smartBadge">Todo tranquilo</div>
+</div>
+<div class="smart-grid">
+<div class="smart-primary">
+<div class="label">Ahora / próxima actividad</div>
+<div class="big" id="smartNowTitle">Sin actividad próxima</div>
+<div class="sub" id="smartNowMeta">Tu agenda está libre por ahora.</div>
+<div class="smart-bar"><span id="smartNowBar"></span></div>
+</div>
+<div class="smart-side"><div class="icon">✅</div><strong id="smartTasksDone">0%</strong><span>tareas del día completadas</span></div>
+<div class="smart-side"><div class="icon">🏋️</div><strong id="smartWorkoutState">—</strong><span>estado del entrenamiento</span></div>
+<div class="smart-side"><div class="icon">🍽️</div><strong id="smartNutritionState">—</strong><span>progreso de alimentación</span></div>
+</div>
+<div class="quick-summary">
+<div class="quick-summary-card"><strong id="smartNextCount">0</strong><span>actividades pendientes</span></div>
+<div class="quick-summary-card"><strong id="smartCompletedCount">0</strong><span>tareas terminadas</span></div>
+<div class="quick-summary-card"><strong id="smartConflictCount">0</strong><span>conflictos activos</span></div>
+<div class="quick-summary-card"><strong id="smartStreak">0 días</strong><span>racha actual</span></div>
+</div>
+<div class="smart-actions">
+<button class="smart-action" id="smartCompleteNext">✅ Completar próxima</button>
+<button class="smart-action" id="smartOpenSchedule">🕒 Ver horario</button>
+<button class="smart-action" id="smartOpenWorkout">🏋️ Ver entrenamiento</button>
+<button class="smart-action" id="smartOpenNutrition">🍽️ Ver alimentación</button>
+</div>
+</section>
+<div class="utility-row" id="utilityRow">
+<div class="utility-left">
+<span class="v15-date" id="v15DateLabel">Hoy</span>
+</div>
+<div class="utility-right">
+</div>
+</div>
+<div aria-hidden="true" class="v15-search-overlay" id="v15SearchOverlay">
+<div aria-label="Buscar" aria-modal="true" class="v15-search-box" role="dialog">
+<div class="v15-search-top">
+<span class="v15-search-glass">🔎</span>
+<input autocomplete="off" id="v15SearchInput" placeholder="Buscar tareas, ejercicios, comidas o fechas..." type="search"/>
+<button aria-label="Cerrar búsqueda" id="v15SearchClose" type="button">×</button>
+</div>
+<div class="v15-search-hint">Escribí para buscar. En PC también podés usar <kbd>Ctrl</kbd> + <kbd>K</kbd>.</div><div class="v15-search-toolbar"><small>Busca en todas tus tareas, fechas, rutinas, historial, comidas y eventos cargados.</small><span class="v15-search-scope">● Búsqueda global</span></div>
+<div class="v15-search-results" id="v15SearchResults">
+<div class="v15-search-empty">Escribí algo para buscar en tu agenda.</div>
+</div>
+</div>
+</div>
+<div class="settings-overlay" id="settingsOverlay"></div>
+<aside aria-hidden="true" class="settings-drawer" id="settingsDrawer">
+<div class="settings-head">
+<div>
+<div class="settings-title">⚙ Ajustes</div>
+<div class="settings-sub">Personalizá la app sin llenar la pantalla principal.</div>
+</div>
+<button aria-label="Cerrar ajustes" class="settings-close" id="settingsClose" type="button">×</button>
+</div>
+<div class="settings-section">
+<div class="settings-section-title">Apariencia</div>
+<button class="settings-option" id="v15ThemeBtn" type="button">
+<span class="settings-option-icon">🌙</span>
+<span><strong>Tema</strong><small>Claro u oscuro</small></span>
+<span class="settings-value" id="themeValue">Oscuro</span>
+</button>
+</div>
+<div class="settings-section">
+<div class="settings-section-title">Concentración</div>
+<button class="settings-option" id="v15FocusBtn" type="button">
+<span class="settings-option-icon">🎯</span>
+<span><strong>Modo enfoque</strong><small>Oculta paneles secundarios</small></span>
+<span class="settings-value" id="focusValue">Apagado</span>
+</button>
+</div>
+<div class="settings-section">
+<div class="settings-section-title">Datos</div>
+<button class="settings-option" id="v15ExportBtn" type="button">
+<span class="settings-option-icon">📤</span>
+<span><strong>Exportar datos</strong><small>Descargar una copia JSON</small></span>
+<span class="settings-arrow">›</span>
+</button>
+<button class="settings-option" id="settingsImportBtn" type="button">
+<span class="settings-option-icon">📥</span>
+<span><strong>Importar datos</strong><small>Importar una copia exportada desde otra cuenta</small></span>
+<span class="settings-arrow">›</span>
+</button>
+<input accept="application/json,.json" hidden="" id="importDataInput" type="file"/>
+<div class="import-progress" id="importProgress"></div>
+</div>
+<div class="settings-section">
+<div class="settings-section-title">Recordatorios</div>
+<button class="settings-option" id="settingsReminderBtn" type="button">
+<span class="settings-option-icon">🔔</span>
+<span><strong>Recordatorios</strong><small>Configurar avisos de tareas y comidas</small></span>
+<span class="settings-value" id="settingsReminderValue">Apagados</span>
+</button>
+</div>
+<div class="settings-section">
+<div class="settings-section-title">Aplicación</div>
+<button class="settings-option" id="settingsInstallBtn" type="button">
+<span class="settings-option-icon">📲</span>
+<span><strong>Instalar aplicación</strong><small>Agregar Agenda FICH a la pantalla de inicio</small></span>
+<span class="settings-arrow">›</span>
+</button>
+</div>
+<div class="settings-section">
+<div class="settings-section-title">Cuenta</div>
+<div class="settings-account-row">
+<div class="settings-account-email"><strong id="settingsUserEmail">Tu cuenta</strong><small>Sesión actual</small></div>
+<button class="settings-inline-btn danger" id="settingsLogoutBtn" type="button">Salir</button>
+</div>
+</div>
+<div class="settings-section">
+<div class="settings-section-title">Sincronización</div>
+<div class="settings-status" id="settingsRefreshStatus">Listo</div>
+</div>
+<div class="settings-note">Los cambios visuales se guardan en este dispositivo. Tus tareas, fechas, entrenamientos y comidas continúan guardándose en tu cuenta.</div>
+</aside>
+<div class="section-switcher">
+<button class="toggle section-tab" id="calendarToggle">
+<span>📅 Calendario / feriados / paros<small>Información compartida</small></span>
+<span class="toggle-icon" id="calendarIcon">+</span>
+</button>
+<button class="toggle section-tab" id="workoutToggle">
+<span>🏋️ Entrenamientos<small>Tu rutina semanal personal</small></span>
+<span class="toggle-icon" id="workoutIcon">+</span>
+</button>
+<button class="toggle section-tab" id="nutritionToggle">
+<span>🍽️ Alimentación<small>Tu plan semanal personal</small></span>
+<span class="toggle-icon" id="nutritionIcon">+</span>
+</button>
+</div>
+<div class="section-stage">
+<div class="v32-section-title v32-calendar-pane" data-v33-pane="calendar"><strong>📅 Calendario</strong><span>Feriados, paros, fechas importantes y eventos compartidos.</span></div><section class="calendar section-view v32-calendar-pane" data-v33-pane="calendar" id="calendarPanel">
+<div class="cal-head">
+<div>
+<h2>Calendario</h2>
+<p>Feriados y eventos compartidos desde <code>data/events.json</code>. Tus fechas personales también aparecen aquí.</p>
+</div>
+<div class="cal-actions">
+<button class="small-btn" id="addDateBtn">＋ Agregar fecha</button>
+</div>
+</div>
+<div class="calendar-tools">
+<select class="input" id="calendarMonth"></select>
+<input class="input" id="calendarYear" max="2100" min="2000" type="number"/>
+</div>
+<div class="v87-weather-card" id="v87WeatherCard">
+<div class="v87-weather-head">
+<div>
+<div class="v87-weather-kicker">🌦️ Pronóstico</div>
+<strong id="v87WeatherTitle">Pronóstico del tiempo</strong>
+<span id="v87WeatherStatus">Elegí tu ubicación para cargar el pronóstico.</span>
+</div>
+<div class="v87-weather-actions">
+<button class="small-btn" id="v87WeatherLocationBtn" type="button">📍 Usar mi ubicación</button>
+<button class="small-btn" disabled="" id="v87WeatherRefreshBtn" type="button">↻ Actualizar</button>
+</div>
+</div>
+<div class="v87-weather-location" id="v87WeatherLocationLabel"></div>
+<div class="v87-weather-grid" id="v87WeatherGrid"></div>
+<div class="v87-weather-note">El pronóstico se actualiza desde Open-Meteo. Sin internet se mantiene el último pronóstico guardado, si existe.</div>
+</div>
+<div class="month-grid" id="monthGrid"></div>
+<div class="cal-status" id="calendarStatus">Cargando eventos...</div>
+</section>
+<div class="v32-section-title v32-workout-pane" data-v33-pane="workout"><strong>🏋️ Entrenamiento</strong><span>Rutinas, orden y vista de entrenamiento.</span></div><section class="workout-panel section-view v32-workout-pane" data-v33-pane="workout" id="workoutPanel">
+<div class="workout-head">
+<div>
+<h2>Rutina de entrenamiento</h2>
+<p>Cargá cada ejercicio con series, repeticiones, RIR y las demás especificaciones. Queda guardado en tu cuenta.</p>
+</div>
+<button class="small-btn" id="addExerciseBtn">＋ Agregar ejercicio</button>
+</div>
+<div class="workout-days" id="workoutDays"></div>
+<div class="workout-stats">
+<div class="workout-stat"><strong id="workoutStatSessions">0</strong><span>Sesiones en 30 días</span></div>
+<div class="workout-stat"><strong id="workoutStatSets">0</strong><span>Series registradas</span></div>
+<div class="workout-stat"><strong id="workoutStatExercises">0</strong><span>Ejercicios en rutina</span></div>
+<div class="workout-stat"><strong id="workoutStatLast">—</strong><span>Última sesión</span></div>
+</div>
+<div class="workout-list" id="workoutList"></div>
+<div class="workout-analytics">
+<div class="analytics-card">
+<div class="analytics-head"><div><h3>📈 Actividad semanal</h3><p>Sesiones registradas durante las últimas 4 semanas.</p></div><span class="analytics-badge" id="analyticsSummary">0 sesiones</span></div>
+<div class="weekly-bars" id="weeklyBars"></div>
+</div>
+<div class="analytics-card">
+<div class="analytics-head"><div><h3>🏋️ Ejercicio destacado</h3><p>El ejercicio con más registros recientes.</p></div></div>
+<div class="highlight-exercise" id="highlightExercise">Todavía no hay registros suficientes.</div>
+</div>
+</div>
+<div class="analytics-card exercise-progress">
+<div class="analytics-head">
+<div>
+<h3>📊 Progreso por ejercicio</h3>
+<p>Elegí un ejercicio para ver cómo evolucionaron peso, repeticiones y RIR.</p>
+</div>
+</div>
+<div class="progress-controls">
+<select class="progress-select" id="progressExerciseSelect"></select>
+<span class="progress-metric" id="progressMetricLabel">Mostrando carga registrada</span>
+</div>
+<div class="progress-summary" id="progressSummary"></div>
+<div class="progress-chart-wrap" id="progressChartWrap"></div>
+<div class="progress-legend" id="progressLegend"></div>
+</div>
+
+<div class="workout-history">
+<div class="workout-history-head"><div><h3>Historial reciente</h3><p>Últimos registros de entrenamiento guardados.</p></div></div>
+<div class="history-list" id="workoutHistoryList"></div>
+</div>
+</section>
+<section class="nutrition-panel section-view v32-nutrition-pane" data-v33-pane="nutrition" id="nutritionPanel">
+<div class="nutrition-head">
+<div>
+<h2>Plan de alimentación</h2>
+<p>Planificá tus comidas y registrá lo que consumís.</p>
+</div>
+<div class="nutrition-actions">
+<button class="nutrition-goal-btn" id="nutritionGoalBtn">⚙ Configurar objetivos</button>
+<button class="small-btn nutrition-history-btn" id="nutritionHistoryBtn" type="button">📅 Historial</button>
+<button class="small-btn" id="addMealBtn">＋ Agregar comida</button>
+</div>
+</div>
+<div class="nutrition-sync-status" id="nutritionSyncStatus" role="status" aria-live="polite"><span class="nutrition-sync-dot"></span><span id="nutritionSyncStatusText">Estado de sincronización nutricional pendiente de comprobar</span></div>
+<div class="nutrition-day-summary" id="nutritionDaySummary">
+<div class="nutrition-day-summary-head">
+<div>
+<span class="nutrition-summary-kicker">Resumen nutricional del día</span>
+<strong id="nutritionSummaryDay">—</strong>
+<span id="nutritionSummaryMeals">0/6 comidas planificadas · 0/0 alimentos consumidos</span>
+</div>
+<div class="nutrition-summary-progresses" aria-label="Progreso de planificación y consumo">
+<div class="nutrition-summary-progress-row"><small>Planificado</small><div class="nutrition-summary-progress"><span id="nutritionSummaryMealsBar"></span></div></div>
+<div class="nutrition-summary-progress-row"><small>Consumido</small><div class="nutrition-summary-progress consumed"><span id="nutritionSummaryConsumedBar"></span></div></div>
+</div>
+</div>
+<div class="e23-nutrition-data-quality-note" id="e23NutritionDataQualityNote" role="status" aria-live="polite" hidden></div>
+<details class="e13-progressive-disclosure e13-nutrition-details" id="nutritionDetailsDisclosure" data-e13-collapsible aria-label="Desglose de nutrientes del día">
+  <summary><span class="e13-disclosure-title">Ver detalle nutricional</span><span class="e13-disclosure-subtitle">Calorías, proteínas, carbohidratos y grasas</span><span class="e13-disclosure-chevron" aria-hidden="true">⌄</span></summary>
+  <div class="e13-disclosure-body">
+<section class="nutrition-summary-block nutrition-summary-planned" aria-labelledby="nutritionSummaryPlannedTitle">
+<div class="nutrition-summary-block-title" id="nutritionSummaryPlannedTitle">📋 Total planificado · todos los alimentos del día</div>
+<div class="nutrition-summary-metrics">
+<div class="nutrition-summary-metric"><span>🔥 Calorías planificadas</span><strong id="nutritionSummaryCaloriesPlanned">0 kcal</strong></div>
+<div class="nutrition-summary-metric"><span>🥩 Proteínas planificadas</span><strong id="nutritionSummaryProteinPlanned">0 g</strong></div>
+<div class="nutrition-summary-metric"><span>🍚 Carbohidratos planificados</span><strong id="nutritionSummaryCarbsPlanned">0 g</strong></div>
+<div class="nutrition-summary-metric"><span>🥑 Grasas planificadas</span><strong id="nutritionSummaryFatPlanned">0 g</strong></div>
+</div>
+</section>
+<section class="nutrition-summary-block nutrition-summary-consumed" aria-labelledby="nutritionSummaryConsumedTitle">
+<div class="nutrition-summary-block-title" id="nutritionSummaryConsumedTitle">✅ Consumo real · alimentos planificados y adicionales</div>
+<div class="nutrition-summary-metrics">
+<div class="nutrition-summary-metric"><span>🔥 Calorías consumidas</span><strong id="nutritionSummaryCalories">0 kcal</strong></div>
+<div class="nutrition-summary-metric"><span>🥩 Proteínas consumidas</span><strong id="nutritionSummaryProtein">0 g</strong></div>
+<div class="nutrition-summary-metric"><span>🍚 Carbohidratos consumidos</span><strong id="nutritionSummaryCarbs">0 g</strong></div>
+<div class="nutrition-summary-metric"><span>🥑 Grasas consumidas</span><strong id="nutritionSummaryFat">0 g</strong></div>
+</div>
+</section>
+  </div>
+</details>
+</div>
+<div class="workout-days" id="nutritionDays" role="group" aria-label="Elegir día de la semana"></div>
+<details class="e13-progressive-disclosure e13-goals-details" id="nutritionGoalsDisclosure" data-e13-collapsible aria-label="Objetivos diarios">
+  <summary><span class="e13-disclosure-title">Objetivos del día</span><span class="e13-disclosure-subtitle">Progreso de calorías y nutrientes · opcional</span><span class="e13-disclosure-chevron" aria-hidden="true">⌄</span></summary>
+  <div class="e13-disclosure-body">
+    <div class="goal-grid" id="nutritionGoals"></div>
+    <div class="goal-settings" id="nutritionGoalSummary">Definí tus objetivos diarios para ver el progreso.</div>
+  </div>
+</details>
+<div class="e13-meal-tabs-hint" id="e13MealTabsHint"><strong>TIPO DE COMIDA</strong><span>Deslizá para ver más <span aria-hidden="true">→</span></span></div>
+<div class="meal-tabs" id="mealTabs" role="group" aria-label="Elegir tipo de comida"></div>
+<aside class="e13-first-use" id="e13FirstUse" hidden aria-labelledby="e13FirstUseTitle">
+  <div class="e13-first-use-icon" aria-hidden="true">🥗</div>
+  <div class="e13-first-use-content">
+    <span class="e13-first-use-eyebrow">EMPEZÁ POR LO ESENCIAL</span>
+    <h3 id="e13FirstUseTitle">Este día todavía está vacío</h3>
+    <p>No necesitás configurar objetivos ni herramientas avanzadas para comenzar. Primero podés planificar una comida.</p>
+    <ol><li>Elegí el tipo de comida.</li><li>Tocá <strong>Agregar comida</strong>.</li><li>Añadí alimentos para calcular sus nutrientes automáticamente.</li></ol>
+    <button type="button" id="e13StartFirstMeal">＋ Agregar comida a este día</button>
+  </div>
+</aside>
+<div class="meal-list" id="mealList"></div>
+<div class="nutrition-meal-order" id="nutritionMealOrder" hidden>
+  <div class="nutrition-meal-order-head">
+    <div>
+      <div class="nutrition-meal-order-title">Orden de tus comidas</div>
+      <div class="nutrition-meal-order-help">Elegí cómo querés que aparezcan las comidas en tu plan. Arrastrá cada opción o usá las flechas. El orden queda guardado en tu cuenta.</div>
+    </div>
+    <div class="nutrition-meal-order-tools">
+      <button class="nutrition-order-btn" id="nutritionMealOrderReset" type="button">↺ Orden predeterminado</button>
+      <button class="nutrition-order-btn primary" id="nutritionMealOrderSave" type="button">Guardar orden</button>
+    </div>
+  </div>
+  <div class="nutrition-meal-order-list" id="nutritionMealOrderList"></div>
+  <div class="nutrition-meal-order-status" id="nutritionMealOrderStatus" aria-live="polite">Orden guardado</div>
+</div>
+<button class="nutrition-meal-order-toggle" id="nutritionMealOrderToggle" type="button" aria-expanded="false" aria-controls="nutritionMealOrder">↕ Ordenar comidas</button>
+<section class="e93-additional-section" id="e93AdditionalConsumption" aria-labelledby="e93AdditionalHeading">
+  <div class="e93-section-head">
+    <div class="e93-section-copy">
+      <span class="e93-section-eyebrow">REGISTRO FUERA DEL PLAN · HOY</span>
+      <h3 id="e93AdditionalHeading">Comidas adicionales consumidas</h3>
+      <p>Registrá acá lo que comiste y no estaba en tu dieta. Se suma a los macros consumidos, sin cambiar tu planificación semanal.</p>
+    </div>
+    <button class="e93-open-btn" id="e93OpenAdditionalMeal" type="button">＋ Registrar comida</button>
+  </div>
+  <div class="e93-groups" id="e93AdditionalGroups" aria-live="polite">
+    <div class="e93-empty"><span aria-hidden="true">🍽️</span><div><strong>Cargando tus consumos adicionales…</strong><p>Este registro es independiente de las comidas planificadas.</p></div></div>
+  </div>
+</section>
+</section>
+</div>
+<section class="conflict-panel" data-v33-pane="agenda" id="conflictPanel">
+<div class="conflict-head">
+<div>
+<h3>⚠️ Posibles conflictos</h3>
+<p>Detectamos actividades a la misma hora o muy próximas. Como todavía no definimos duraciones, se muestran como posibles conflictos.</p>
+</div>
+<div class="conflict-count" id="conflictCount">0</div>
+</div>
+<div class="conflict-list" id="conflictList"></div>
+</section>
+<section class="v54-panel v32-agenda-pane" data-v54-pane="agenda" id="v54Templates">
+<div class="v54-head"><div><h3>⚡ Plantillas rápidas</h3><p>Creá tareas frecuentes sin volver a completar todo desde cero.</p></div></div>
+<div class="v54-template-list" id="v54TemplateList"></div>
+<div class="v54-template-actions"><button class="v54-btn" id="v54NewTemplate" type="button">＋ Nueva plantilla</button><button class="v54-btn" id="v54ResetTemplates" type="button">↺ Restaurar ejemplos</button></div>
+</section>
+<div class="v32-section-title v32-agenda-pane" data-v33-pane="agenda"><strong>🕒 Agenda del día</strong><span>Solo horarios y tareas.</span></div><div class="schedule-block v32-agenda-pane" data-v33-pane="agenda">
+<div class="schedule-heading">
+<div>
+<h2>Horario del día</h2>
+<p>Organizá tus tareas de 07:00 a 22:00.</p>
+</div>
+<div class="schedule-badge">16 bloques · revisión de conflictos</div>
+</div>
+<div class="schedule" id="schedule"></div>
+</div>
+<section class="v62-load v32-home-pane" data-v62-pane="home" id="v62DailyLoad">
+<div class="v62-load-head"><div><h3>⚖️ Carga de tu día</h3><p>Compara lo que tenés reservado con el tiempo libre y tu concentración registrada.</p></div><button class="v62-compact-toggle" id="v62CompactToggle" type="button">▤ Modo compacto de Agenda</button></div>
+<div class="v62-load-grid">
+<div class="v62-load-card"><strong id="v62Reserved">0 min</strong><span>tiempo reservado</span></div>
+<div class="v62-load-card"><strong id="v62Free">0 min</strong><span>tiempo libre estimado</span></div>
+<div class="v62-load-card"><strong id="v62Focus">0 min</strong><span>enfoque de hoy</span></div>
+<div class="v62-load-card"><strong id="v62LoadPct">0%</strong><span>ocupación estimada</span></div>
+</div>
+<div class="v62-load-bar"><i id="v62LoadBar"></i></div>
+<div class="v62-load-note" id="v62LoadNote">Calculando la carga de hoy…</div>
+</section>
+</main>
+<button aria-label="Agregar tarea" class="quick-add-fab" id="quickAddFab">＋</button>
+</section>
+<nav aria-label="Navegación principal" class="mobile-nav" id="mobileNav">
+<button class="mobile-nav-btn active" data-v32-section="home" id="mobileNavHome" type="button">
+<span>⌂</span><span class="nav-title">Inicio</span><span class="nav-sub">Resumen de hoy</span>
+</button>
+<button class="mobile-nav-btn" data-v32-section="agenda" id="mobileNavSchedule" type="button">
+<span>🗓</span><span class="nav-title">Agenda</span><span class="nav-sub">Horario y tareas</span>
+</button>
+<button class="mobile-nav-btn" data-v32-section="calendar" id="mobileNavCalendar" type="button">
+<span>📅</span><span class="nav-title">Calendario</span><span class="nav-sub">Feriados y eventos</span>
+</button>
+<button class="mobile-nav-btn" data-v32-section="workout" id="mobileNavWorkout" type="button">
+<span>🏋️</span><span class="nav-title">Entrenamiento</span><span class="nav-sub">Rutina semanal</span>
+</button>
+<button class="mobile-nav-btn" data-v32-section="nutrition" id="mobileNavFood" type="button">
+<span>🍽️</span><span class="nav-title">Alimentación</span><span class="nav-sub">Plan y objetivos</span>
+</button>
+</nav>
+<div aria-hidden="true" class="quick-actions" id="quickActions"><div class="quick-actions-card"><div class="quick-actions-head"><strong>Agregar rápidamente</strong><button id="quickActionsClose" type="button">×</button></div><div class="quick-actions-grid"><button id="quickTaskBtn" type="button">📚<span>Tarea</span></button><button id="quickMealBtn" type="button">🍽️<span>Comida</span></button><button id="quickExerciseBtn" type="button">🏋️<span>Ejercicio</span></button><button id="quickDateBtn" type="button">📅<span>Fecha</span></button></div></div></div>
+<div aria-hidden="true" class="import-select-modal" id="importSelectModal"><div class="import-select-card"><div class="import-select-head"><div><strong>📥 Importar datos</strong><small>Elegí qué partes querés importar</small></div><button id="importSelectClose" type="button">×</button></div><label><input checked="" id="impTasks" type="checkbox"/> 📚 Tareas</label><label><input checked="" id="impDates" type="checkbox"/> 📅 Fechas</label><label><input checked="" id="impExercises" type="checkbox"/> 🏋️ Rutinas y ejercicios</label><label><input checked="" id="impLogs" type="checkbox"/> 📈 Historial</label><label><input checked="" id="impMeals" type="checkbox"/> 🍽️ Alimentación</label><div class="import-select-actions"><button id="importSelectCancel" type="button">Cancelar</button><button id="importSelectConfirm" type="button">Continuar</button></div></div></div>
+<div class="overlay" id="taskOverlay"><div class="modal" onclick="event.stopPropagation()"><div class="modal-head"><div><h3 id="taskModalTitle">➕ Agregar tarea</h3><span id="taskModalInfo"></span></div><button class="close" onclick="closeTaskModal()">×</button></div><div class="field"><label>Día</label><select class="input" id="taskDayInput"></select></div><div class="minute-row"><div class="field"><label>Hora</label><input class="input" id="taskHourInput" max="22" min="7" step="1" type="number"/></div><div class="field"><label>Minuto</label><select class="input" id="taskMinuteInput"></select></div></div><div class="minute-help">Podés elegir cualquier minuto: 08:00, 08:07, 08:30, 08:47, etc.</div><div class="field"><label>Título</label><input class="input" id="taskTitleInput"/></div><div class="field"><label>Descripción</label><input class="input" id="taskDescInput"/></div><button class="save" id="saveTaskBtn">Guardar tarea</button></div></div>
+<div class="overlay" id="workoutOverlay">
+<div class="modal" onclick="event.stopPropagation()">
+<div class="modal-head">
+<div><h3 id="workoutModalTitle">＋ Agregar ejercicio</h3><span id="workoutModalInfo"></span></div>
+<button class="close" id="workoutCloseBtn">×</button>
+</div>
+<div class="field"><label>Ejercicio</label><input class="input" id="exerciseName" placeholder="Ej: Press banca plano"/></div>
+<div class="workout-form-grid">
+<div class="field"><label>Series</label><input class="input" id="exerciseSets" min="1" placeholder="4" step="1" type="number"/></div>
+<div class="field"><label>Repeticiones</label><input class="input" id="exerciseReps" placeholder="8-10"/></div>
+<div class="field"><label>RIR</label><input class="input" id="exerciseRir" min="0" placeholder="2" step="1" type="number"/></div>
+<div class="field"><label>Descanso (seg)</label><input class="input" id="exerciseRest" min="0" placeholder="120" step="15" type="number"/></div>
+</div>
+<div class="workout-form-grid two">
+<div class="field"><label>Peso / carga</label><input class="input" id="exerciseWeight" placeholder="Ej: 80 kg"/></div>
+<div class="field"><label>Tempo</label><input class="input" id="exerciseTempo" placeholder="Ej: 3-1-1-0"/></div>
+</div>
+<div class="field"><label>Notas / técnica</label><input class="input" id="exerciseNotes" placeholder="Ej: Pausa 1s abajo, agarre medio..."/></div>
+<div class="workout-form-actions">
+<button class="save" id="saveExerciseBtn">Guardar ejercicio</button>
+<button class="secondary hidden" id="cancelExerciseBtn">Cancelar edición</button>
+</div>
+</div>
+</div>
+<div class="overlay" id="workoutLogOverlay">
+<div class="modal" onclick="event.stopPropagation()">
+<div class="modal-head">
+<div><h3 id="logModalTitle">＋ Registrar sesión</h3><span id="logModalInfo"></span></div>
+<button class="close" id="workoutLogCloseBtn">×</button>
+</div>
+<div class="field"><label>Fecha</label><input class="input" id="logDate" type="date"/></div>
+<div class="workout-form-grid two">
+<div class="field"><label>Series realizadas</label><input class="input" id="logSets" min="1" placeholder="4" step="1" type="number"/></div>
+<div class="field"><label>Repeticiones</label><input class="input" id="logReps" placeholder="8-10"/></div>
+<div class="field"><label>Peso / carga</label><input class="input" id="logWeight" placeholder="80 kg"/></div>
+<div class="field"><label>RIR</label><input class="input" id="logRir" min="0" placeholder="2" step="1" type="number"/></div>
+</div>
+<div class="field"><label>Notas</label><input class="input" id="logNotes" placeholder="Sensaciones, técnica, etc."/></div>
+<div class="workout-form-actions">
+<button class="save" id="saveWorkoutLogBtn">Guardar sesión</button>
+</div>
+</div>
+</div>
+<div class="overlay" id="nutritionOverlay">
+<div class="modal" role="dialog" aria-modal="true" aria-labelledby="nutritionModalTitle" onclick="event.stopPropagation()">
+<div class="modal-head">
+<div><h3 id="nutritionModalTitle">＋ Agregar comida</h3><span id="nutritionModalInfo"></span></div>
+<button class="close" id="nutritionCloseBtn" type="button" aria-label="Cerrar editor de comida">×</button>
+</div>
+<section class="nutrition-entry-section nutrition-entry-section-basics" aria-labelledby="nutritionMealBasicsTitle">
+  <div class="nutrition-entry-section-heading">
+    <span class="nutrition-entry-step">01</span>
+    <div><strong id="nutritionMealBasicsTitle">Datos de la comida</strong><small>Elegí el horario y poné un nombre fácil de reconocer.</small></div>
+  </div>
+  <div class="nutrition-entry-meta-grid">
+    <div class="field"><label for="mealType">Horario de comida</label><select class="input" id="mealType">
+    <option value="pre">Pre entrenamiento</option>
+    <option value="post">Post entrenamiento</option>
+    <option value="lunch">Almuerzo</option>
+    <option value="snack">Merienda</option>
+    <option value="dinner">Cena</option>
+    <option value="sleep">Antes de dormir</option>
+    </select></div>
+    <div class="field nutrition-meal-title-field"><label for="mealTitle">Nombre de la comida</label><div class="nutrition-meal-title-wrap"><input class="input" id="mealTitle" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="nutritionMealTitleAutocomplete" aria-expanded="false" placeholder="Ej.: Avena con banana y yogur"/><div class="nutrition-food-autocomplete nutrition-meal-title-autocomplete" id="nutritionMealTitleAutocomplete" hidden role="listbox"></div></div><div class="nutrition-meal-title-help">Podés elegir una sugerencia o escribir un nombre propio.</div></div>
+  </div>
+</section>
+<section class="nutrition-entry-section nutrition-entry-section-catalog" aria-labelledby="nutritionAddFoodTitle">
+  <div class="nutrition-entry-section-heading">
+    <span class="nutrition-entry-step">02</span>
+    <div><strong id="nutritionAddFoodTitle">Agregar alimentos</strong><small>Buscá en el catálogo, reutilizá un favorito o creá uno propio.</small></div>
+  </div>
+  <div class="nutrition-food-catalog-wrap">
+    <button class="nutrition-food-catalog-toggle" id="nutritionFoodCatalogToggle" type="button" aria-expanded="false" aria-controls="nutritionFoodCatalog"><span><strong>Buscar o elegir alimento</strong><small>Catálogo personal, recientes, favoritos y Open Food Facts</small></span><span class="nutrition-food-catalog-toggle-icon" aria-hidden="true">＋</span></button>
+    <div class="nutrition-food-catalog" id="nutritionFoodCatalog" hidden>
+      <div class="nutrition-food-catalog-intro"><span class="nutrition-food-catalog-eyebrow">CATÁLOGO DE ALIMENTOS</span><h4>¿Qué alimento querés agregar?</h4><p>Escribí un nombre para buscarlo o elegí uno de tus accesos rápidos.</p></div>
+      <div class="nutrition-food-catalog-head">
+        <div class="nutrition-food-catalog-search"><label for="nutritionFoodSearch">Buscar alimento</label><input class="input" id="nutritionFoodSearch" autocomplete="off" placeholder="Ej.: arroz, huevo, leche…"/><div class="nutrition-food-autocomplete" id="nutritionFoodAutocomplete" hidden></div></div>
+        <button class="nutrition-food-catalog-find" id="nutritionFoodCatalogFind" type="button">Buscar alimento</button>
+      </div>
+      <div class="nutrition-advanced-catalog-actions"><div class="nutrition-advanced-catalog-actions-buttons"><button class="nutrition-advanced-secondary" id="nutritionCreateCustomFoodBtn" type="button">＋ Crear alimento propio</button><button class="nutrition-advanced-secondary" id="nutritionManageCustomFoodsBtn" type="button">Mis alimentos</button></div><span>Valores de referencia por 100 g</span></div>
+      <div class="nutrition-food-quick-access" id="nutritionFoodQuickAccess">
+        <div class="nutrition-food-quick-access-head">
+          <div><strong>Accesos rápidos</strong><small>Volvé a usar alimentos que ya cargaste</small></div>
+          <div class="nutrition-food-quick-tabs" role="tablist" aria-label="Alimentos guardados">
+            <button type="button" class="nutrition-food-quick-tab is-active" id="nutritionFoodRecentTab" role="tab" aria-selected="true" aria-controls="nutritionFoodQuickList" data-quick-tab="recent">Recientes</button>
+            <button type="button" class="nutrition-food-quick-tab" id="nutritionFoodFavoritesTab" role="tab" aria-selected="false" aria-controls="nutritionFoodQuickList" data-quick-tab="favorites">★ Favoritos</button>
+          </div>
+        </div>
+        <div class="nutrition-food-quick-list" id="nutritionFoodQuickList" role="tabpanel" aria-live="polite"></div>
+        <div class="nutrition-food-quick-status" id="nutritionFoodQuickStatus" role="status" aria-live="polite"></div>
+        <p class="nutrition-food-quick-note">Los accesos se guardan en este navegador por cuenta. “Agregar rápido” usa una cantidad compatible guardada; el alimento queda en el borrador hasta que guardes la comida.</p>
+      </div>
+      <div class="nutrition-food-catalog-status" id="nutritionFoodCatalogStatus" role="status" aria-live="polite">Escribí el nombre del alimento para ver sugerencias.</div>
+      <div class="nutrition-food-catalog-results" id="nutritionFoodCatalogResults"></div>
+      <div class="nutrition-food-selection-panel">
+        <div class="nutrition-food-selection-heading"><span class="nutrition-entry-step small">03</span><div><strong>Revisá el alimento y la cantidad</strong><small>Confirmá los valores antes de sumarlo a la comida.</small></div></div>
+        <div class="nutrition-food-selected" id="nutritionFoodSelected" hidden></div>
+        <div class="nutrition-food-catalog-qty"><label for="nutritionFoodQuantity">Cantidad que vas a agregar</label><div class="nutrition-food-quantity-wrap"><input class="input" id="nutritionFoodQuantity" min="0.1" step="0.1" inputmode="decimal" type="number" value="100"/><select class="input" id="nutritionFoodQuantityUnit" aria-label="Unidad de cantidad"><option value="g">Gramos (g)</option></select></div><div class="nutrition-food-preparation-field"><label for="nutritionFoodPreparationState">Estado del alimento</label><select class="input" id="nutritionFoodPreparationState"><option value="unspecified">No especificado</option><option value="raw">Crudo</option><option value="cooked">Cocido</option><option value="prepared">Preparado</option></select></div><small>Los nutrientes se guardan por 100 g. Los ml requieren densidad (g/ml) y las unidades o porciones un peso conocido. Cambiar el estado no transforma los nutrientes: seleccioná valores que correspondan al alimento crudo, cocido o preparado.</small></div>
+        <div class="nutrition-food-catalog-actions" id="nutritionFoodCatalogActions" hidden>
+          <button class="nutrition-food-save" id="nutritionFoodSave" type="button">☆ Guardar en mis alimentos</button>
+          <button class="nutrition-food-favorite-toggle" id="nutritionFoodFavoriteToggle" type="button" aria-pressed="false">☆ Agregar a favoritos</button>
+          <button class="nutrition-food-apply" id="nutritionFoodApply" type="button">＋ Agregar a esta comida</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="nutrition-meal-builder" id="nutritionMealBuilder">
+  <div class="nutrition-meal-builder-head">
+    <div class="nutrition-meal-builder-heading">
+      <span class="nutrition-entry-step">04</span>
+      <div><div class="nutrition-meal-builder-title">Alimentos de esta comida</div>
+      <div class="nutrition-meal-builder-subtitle">Ajustá las cantidades, marcá lo consumido y revisá los nutrientes calculados.</div></div>
+    </div>
+    <div class="nutrition-meal-builder-tools">
+      <button class="nutrition-meal-builder-tool primary" id="nutritionMealBuilderAdd" type="button">＋ Agregar alimento</button>
+      <button class="nutrition-meal-builder-tool" id="nutritionMealBuilderSaveRecipe" type="button">📖 Guardar como receta</button>
+      <button class="nutrition-meal-builder-tool" id="nutritionOpenRecipesBtn" type="button">Mis recetas</button>
+      <button class="nutrition-meal-builder-tool" id="nutritionOpenLibraryE79Btn" type="button">▦ Centro de gestión</button>
+      <button class="nutrition-meal-builder-tool danger" id="nutritionMealBuilderClear" type="button">Limpiar</button>
+    </div>
+  </div>
+  <div class="nutrition-meal-builder-status" id="nutritionMealBuilderStatus">Agregá alimentos para calcular la comida automáticamente.</div>
+  <div class="nutrition-meal-builder-list" id="nutritionMealBuilderList"></div>
+  <div class="nutrition-meal-builder-empty" id="nutritionMealBuilderEmpty">Todavía no hay alimentos estructurados. Podés usar “Agregar alimento” para buscar uno en el catálogo.</div>
+  <div class="nutrition-meal-builder-totals" id="nutritionMealBuilderTotals">
+    <div><span>🔥 Calorías</span><strong>0 kcal</strong></div>
+    <div><span>🥩 Proteínas</span><strong>0 g</strong></div>
+    <div><span>🍚 Carbohidratos</span><strong>0 g</strong></div>
+    <div><span>🥑 Grasas</span><strong>0 g</strong></div>
+  </div>
+  <div class="nutrition-meal-builder-note">Las cantidades y macros se guardan dentro de la comida. Las comidas antiguas sin alimentos estructurados siguen siendo editables de forma manual.</div>
+</div>
+<section class="nutrition-entry-section nutrition-entry-section-details" aria-labelledby="nutritionEntryDetailsTitle">
+  <div class="nutrition-entry-section-heading">
+    <span class="nutrition-entry-step">05</span>
+    <div><strong id="nutritionEntryDetailsTitle">Resumen y detalles</strong><small>Los macros se completan solos al cargar alimentos; también podés editar comidas antiguas manualmente.</small></div>
+  </div>
+  <div class="field"><label for="mealFoods">Resumen de alimentos</label><input class="input" id="mealFoods" placeholder="Se completa automáticamente al agregar alimentos"/><div class="meal-help">Con alimentos estructurados, este campo se genera automáticamente. Las comidas antiguas sin detalle estructurado siguen siendo editables.</div></div>
+  <div class="nutrition-entry-macros-grid">
+    <div class="field"><label for="mealCalories">Calorías (kcal)</label><input class="input" id="mealCalories" min="0" placeholder="500" type="number"/></div>
+    <div class="field"><label for="mealProtein">Proteínas (g)</label><input class="input" id="mealProtein" min="0" placeholder="30" step="0.1" type="number"/></div>
+    <div class="field"><label for="mealCarbs">Carbohidratos (g)</label><input class="input" id="mealCarbs" min="0" placeholder="60" step="0.1" type="number"/></div>
+    <div class="field"><label for="mealFat">Grasas (g)</label><input class="input" id="mealFat" min="0" placeholder="15" step="0.1" type="number"/></div>
+  </div>
+  <div class="nutrition-entry-extra-grid">
+    <div class="field"><label for="mealTime">Horario</label><input class="input" id="mealTime" type="time"/></div>
+    <div class="field"><label for="mealDescription">Descripción o notas</label><input class="input" id="mealDescription" placeholder="Ej.: preparación, ingredientes extra…"/></div>
+  </div>
+</section>
+<div class="meal-form-actions">
+<button class="save" id="saveMealBtn">Guardar comida</button>
+<button class="secondary hidden" id="cancelMealBtn">Cancelar edición</button>
+</div>
+<div class="meal-help">La comida queda asociada al día seleccionado y a tu cuenta.</div>
+</div>
+</div>
+<div class="overlay" id="goalOverlay">
+<div class="modal" role="dialog" aria-modal="true" aria-labelledby="nutritionGoalsModalTitle" onclick="event.stopPropagation()">
+<div class="modal-head">
+<div><h3 id="nutritionGoalsModalTitle">⚙ Objetivos de alimentación</h3><span>Se guardan en este navegador para tu usuario.</span></div>
+<button class="close" id="goalCloseBtn" type="button" aria-label="Cerrar objetivos de alimentación">×</button>
+</div>
+<div class="goal-modal-grid">
+<div class="field"><label for="goalCalories">Calorías / día</label><input class="input" id="goalCalories" min="0" placeholder="2500" step="10" type="number"/></div>
+<div class="field"><label for="goalProtein">Proteínas (g)</label><input class="input" id="goalProtein" min="0" placeholder="160" step="1" type="number"/></div>
+<div class="field"><label for="goalCarbs">Carbohidratos (g)</label><input class="input" id="goalCarbs" min="0" placeholder="300" step="1" type="number"/></div>
+<div class="field"><label for="goalFat">Grasas (g)</label><input class="input" id="goalFat" min="0" placeholder="70" step="1" type="number"/></div>
+</div>
+<div class="nutrition-goal-form-actions"><button class="save" id="saveGoalsBtn">Guardar objetivos</button></div>
+</div>
+</div>
+<div class="overlay" id="dateOverlay"><div class="modal" onclick="event.stopPropagation()"><div class="modal-head"><div><h3 id="dateModalTitle">＋ Agregar fecha</h3><span id="dateModalInfo">Fecha personal</span></div><button class="close" onclick="closeDateModal()">×</button></div><div class="field"><label>Fecha</label><input class="input" id="dateInput" type="date"/></div><div class="field"><label>Tipo</label><select class="input" id="dateType"><option value="ocupado">📌 Día ocupado</option><option value="importante">⭐ Día importante</option></select></div><div class="field"><label>Título</label><input class="input" id="dateTitle"/></div><div class="field"><label>Descripción</label><input class="input" id="dateDescription"/></div><button class="save" id="saveDateBtn">Guardar fecha</button><button class="danger hidden" id="deleteDateBtn">🗑️ Eliminar fecha</button></div></div>
+<!-- split-js:03-inline-script-03.js -->
+<script src="./js/03-inline-script-03.js?v=e23-nutrition-integrity"></script>
+<!-- split-js:04-inline-script-04.js -->
+<script src="./js/04-inline-script-04.js"></script>
+<div class="v25-sheet" id="v25QuickSheet">
+<div class="v25-sheet-card">
+<div class="v25-sheet-head">
+<div>
+<div class="v25-sheet-title">⚡ Acción rápida</div>
+<div class="v25-goal-sub">Creá algo sin navegar por toda la app.</div>
+</div>
+<button class="v25-btn" id="v25QuickClose" type="button">Cerrar</button>
+</div>
+<div class="v25-goal-actions">
+<button class="v25-btn primary" data-v25-action="task" type="button">📚 Tarea</button>
+<button class="v25-btn primary" data-v25-action="meal" type="button">🍽️ Comida</button>
+<button class="v25-btn primary" data-v25-action="workout" type="button">🏋️ Ejercicio</button>
+<button class="v25-btn primary" data-v25-action="date" type="button">📅 Fecha</button>
+</div>
+</div>
+</div>
+<!-- split-js:05-v25-upgrades-script.js -->
+<script src="./js/05-v25-upgrades-script.js"></script>
+<!-- split-js:06-v27-search-portrait-fix.js -->
+<script src="./js/06-v27-search-portrait-fix.js"></script>
+<div class="v28-workout-overlay" id="v28WorkoutOverlay"><div class="v28-workout-shell"><div class="v28-workout-top"><div><div class="v28-workout-title">🏋️ Vista de entrenamiento</div><div class="v28-workout-sub" id="v28WorkoutDayLabel">Rutina</div></div><button class="v28-workout-close" id="v28WorkoutClose" type="button">×</button></div><div class="v28-workout-progress"><span id="v28ProgressBar"></span></div><div class="v28-workout-card"><div class="v28-step" id="v28StepLabel">Ejercicio 1 de 1</div><div class="v28-current-name" id="v28CurrentName">—</div><div class="v28-chips" id="v28CurrentChips"></div><div class="v28-note" id="v28CurrentNote"></div><div class="v50-prev-perf" id="v50PrevPerf" style="display:none"></div>
+<div class="v47-reps-panel" id="v47RepsPanel"><div class="v47-reps-head"><div><strong>📊 Registrar lo que hiciste</strong><span>Las repeticiones reales se guardan en tu historial.</span></div><div class="v47-reps-counter" id="v47RepsCounter">0/0 series</div></div><div class="v47-set-list" id="v47SetList"></div><div class="v47-reps-summary" id="v47RepsSummary">Completá cada serie con las reps que hiciste.</div></div><div class="v28-actions"><button class="v28-btn" id="v28PrevBtn" type="button">← Anterior</button><button class="v28-btn primary" id="v28NextBtn" type="button">Siguiente →</button><button class="v28-btn success" id="v28FinishBtn" type="button">✓ Terminar entrenamiento</button></div></div><div class="v28-utility"><div class="v28-tool-card"><div class="v28-tool-label">Cronómetro / temporizador</div><div class="v28-timer-mode"><button class="v28-mode active" id="v28TimerModeStopwatch" type="button">⏱ Cronómetro</button><button class="v28-mode" id="v28TimerModeCountdown" type="button">⏳ Temporizador</button></div><div class="v28-timer" id="v28TimerDisplay">00:00</div><div class="v28-timer-actions"><button id="v28TimerStart" type="button">Iniciar</button><button id="v28TimerPause" type="button">Pausar</button><button id="v28TimerReset" type="button">Reiniciar</button></div></div><div class="v28-tool-card"><div class="v28-tool-label">Sesión</div><div class="v28-timer" id="v28SessionClock">00:00</div><div class="v28-mini">Tiempo total desde que comenzaste.</div><div class="v28-session-list" id="v28SessionList"></div></div></div><div class="v49-cancel-wrap"><button class="v49-cancel-btn" id="v49CancelWorkout" type="button">✕ Cancelar entrenamiento</button><small class="v49-cancel-help">Cancela esta sesión y descarta los registros realizados durante ella. También podés salir con Esc sin confirmar el cierre.</small></div></div></div>
+<!-- split-js:07-v31-training-persistence.js -->
+<script src="./js/07-v31-training-persistence.js"></script>
+<div class="v31-training-mini" id="v31TrainingMini">
+<div class="v31-mini-main">
+<div class="v31-mini-title" id="v31MiniTitle">🏋️ Entrenamiento en curso</div>
+<div class="v31-mini-sub" id="v31MiniSub">Sesión guardada automáticamente</div>
+</div>
+<div class="v31-mini-timer" id="v31MiniTimer">00:00</div>
+<div class="v31-mini-actions">
+<button class="v31-mini-btn primary" id="v31MiniOpen" type="button">Abrir</button>
+<button class="v31-mini-btn" id="v31MiniFinish" type="button">Terminar</button>
+</div>
+</div>
+<!-- split-js:08-v32-section-controller.js -->
+<script src="./js/08-v32-section-controller.js"></script>
+<!-- split-js:09-v32-training-guard.js -->
+<script src="./js/09-v32-training-guard.js"></script>
+<!-- split-css:31-v33-upgrades-style.css -->
+<link href="./css/31-v33-upgrades-style.css" rel="stylesheet"/>
+<!-- split-js:10-v33-upgrades-script.js -->
+<script src="./js/10-v33-upgrades-script.js"></script>
+<div aria-hidden="true" class="overlay v34-modal" id="v34RecurringOverlay">
+<div class="modal" onclick="event.stopPropagation()">
+<div class="modal-head"><div><h3>🔁 Tarea recurrente</h3><span>Creá varias ocurrencias semanales de una sola vez.</span></div><button class="close" id="v34RecurringClose" type="button">×</button></div>
+<div class="field"><label>Título</label><input class="input" id="v34RecurringTitle" placeholder="Ej: Estudiar cálculo"/></div>
+<div class="field"><label>Descripción</label><input class="input" id="v34RecurringDesc" placeholder="Opcional"/></div>
+<div class="field"><label>Días</label><div class="v34-days" id="v34RecurringDays"></div></div>
+<div class="minute-row"><div class="field"><label>Hora</label><input class="input" id="v34RecurringHour" max="22" min="7" type="number" value="18"/></div><div class="field"><label>Minuto</label><select class="input" id="v34RecurringMinute"></select></div></div>
+<div class="field"><label>Prioridad</label><select class="input" id="v34RecurringPriority"><option value="urgent">🔴 Urgente</option><option value="high">🟠 Alta</option><option selected="" value="normal">🔵 Normal</option><option value="low">⚪ Baja</option></select></div>
+<div class="v34-sub">La tarea quedará guardada en Supabase para cada día seleccionado. Después podés editar o eliminar cada ocurrencia normalmente.</div>
+<button class="save" id="v34RecurringSave" type="button">Crear tareas recurrentes</button>
+</div>
+</div>
+<!-- split-css:32-v34-upgrades-style.css -->
+<link href="./css/32-v34-upgrades-style.css" rel="stylesheet"/>
+<!-- split-js:11-v34-upgrades-script.js -->
+<script src="./js/11-v34-upgrades-script.js"></script>
+<!-- split-css:33-v35-upgrades-style.css -->
+<link href="./css/33-v35-upgrades-style.css" rel="stylesheet"/>
+<div aria-hidden="true" class="v35-focus-overlay" id="v35FocusOverlay">
+<div class="v35-focus-shell" onclick="event.stopPropagation()">
+<div class="v35-focus-head"><div><h3>🎯 Modo concentración</h3><p>Trabajá en una sola tarea y dejá la agenda tranquila mientras te enfocás.</p></div><button class="v35-focus-close" id="v35FocusClose" type="button">×</button></div>
+<div class="v35-focus-task"><strong id="v35FocusTaskTitle">Sin tarea seleccionada</strong><span id="v35FocusTaskMeta">Elegí una tarea pendiente para empezar.</span></div>
+<div class="v35-focus-clock" id="v35FocusClock">25:00</div>
+<div class="v35-focus-mode"><button class="active" data-v35-min="25" type="button">25 min</button><button data-v35-min="50" type="button">50 min</button><button data-v35-min="5" type="button">5 min</button></div>
+<div class="v35-focus-actions"><button class="primary" id="v35FocusStart" type="button">▶ Iniciar</button><button id="v35FocusPause" type="button">⏸ Pausar</button><button id="v35FocusReset" type="button">↺ Reiniciar</button><button id="v35FocusComplete" type="button">✅ Completar tarea</button></div>
+<div class="v35-focus-tip">El temporizador se guarda localmente por usuario y continúa mientras la pestaña siga abierta.</div>
+</div>
+</div>
+<!-- split-js:12-v35-upgrades-script.js -->
+<script src="./js/12-v35-upgrades-script.js"></script>
+<!-- split-css:34-v36-enhancements-style.css -->
+<link href="./css/34-v36-enhancements-style.css" rel="stylesheet"/>
+<!-- split-js:13-v36-enhancements-script.js -->
+<script src="./js/13-v36-enhancements-script.js"></script>
+<!-- split-css:35-v37-advanced-style.css -->
+<link href="./css/35-v37-advanced-style.css" rel="stylesheet"/>
+<div aria-hidden="true" class="v37-overlay" id="v37SubtaskOverlay">
+<div class="v37-sheet">
+<div class="v37-sheet-head"><div><h3 id="v37SubtaskTitle">Subtareas</h3><p>Dividí una tarea grande en pasos pequeños.</p></div><button class="v37-close" id="v37SubtaskClose" type="button">×</button></div>
+<div id="v37SubtaskBody"></div>
+</div>
+</div>
+<!-- split-js:14-v37-advanced-script.js -->
+<script src="./js/14-v37-advanced-script.js"></script>
+<!-- split-css:36-v38-productivity-style.css -->
+<link href="./css/36-v38-productivity-style.css" rel="stylesheet"/>
+<!-- split-js:15-v38-productivity-script.js -->
+<script src="./js/15-v38-productivity-script.js"></script>
+<!-- split-css:37-v39-sync-style.css -->
+<link href="./css/37-v39-sync-style.css" rel="stylesheet"/>
+<!-- split-js:16-v39-real-sync.js -->
+<script src="./js/16-v39-real-sync.js"></script>
+<!-- split-css:38-v40-smart-style.css -->
+<link href="./css/38-v40-smart-style.css" rel="stylesheet"/>
+<section class="v40-panel v32-home-pane" data-v40-pane="home" id="v40SmartPanel">
+<div class="v40-head">
+<div><h3>🧭 ¿Qué hago ahora?</h3><p>La app elige una acción útil sin modificar tu agenda automáticamente.</p></div>
+<span class="v40-badge" id="v40SmartBadge">Analizando…</span>
+</div>
+<div class="v40-grid">
+<div class="v40-card"><h4>Próxima mejor acción</h4><div class="v40-main" id="v40NextTitle">—</div><div class="v40-sub" id="v40NextMeta">—</div><div class="v40-actions"><button class="v40-btn" id="v40FocusNow">🎯 Concentrarme</button><button class="v40-btn" id="v40OpenNow">📚 Abrir tarea</button></div></div>
+<div class="v40-card"><h4>Estado del día</h4><div class="v40-main" id="v40DayState">—</div><div class="v40-sub" id="v40DayMeta">—</div><span class="v40-pill" id="v40FreePill">🟢 Tiempo libre: calculando…</span></div>
+<div class="v40-card"><h4>Sin conexión</h4><div class="v40-main" id="v40OfflineState">—</div><div class="v40-sub" id="v40OfflineMeta">—</div><div class="v40-actions"><button class="v40-btn" id="v40PlanBtn">🗓️ Ver bloques sugeridos</button></div></div>
+</div>
+<div class="v40-queue" id="v40Queue"><span class="v40-dot"></span><span id="v40QueueText">Revisando cambios pendientes…</span></div>
+</section>
+<div aria-hidden="true" class="v40-overlay" id="v40PlanOverlay">
+<div class="v40-modal" onclick="event.stopPropagation()">
+<div class="v40-modal-head"><div><h3>🗓️ Bloques recomendados</h3><p>Son sugerencias; no cambian tu agenda hasta que vos decidas.</p></div><button class="v40-close" id="v40PlanClose" type="button">×</button></div>
+<div class="v40-suggestions" id="v40Suggestions"></div>
+<div class="v40-steps"><strong>Cómo se calcula:</strong><div class="v40-step">1. Prioriza tareas urgentes y atrasadas.</div><div class="v40-step">2. Respeta tu próxima actividad existente.</div><div class="v40-step">3. Busca espacios de 25–60 minutos sin tareas programadas.</div></div>
+</div>
+</div>
+<!-- split-js:17-v40-smart-and-offline.js -->
+<script src="./js/17-v40-smart-and-offline.js"></script>
+<!-- split-css:39-v41-productivity-style.css -->
+<link href="./css/39-v41-productivity-style.css" rel="stylesheet"/>
+<section class="v41-panel v32-home-pane" data-v41-pane="home" id="v41ActionPanel">
+<div class="v41-head">
+<div><h3>🎯 Centro de acción</h3><p>Te muestra qué hacer ahora y permite posponer o completar la próxima tarea sin abrir el editor.</p></div>
+<div class="v41-clock" id="v41Clock">--:--</div>
+</div>
+<div class="v41-grid">
+<div class="v41-card">
+<h4>Próxima tarea</h4><div class="v41-main" id="v41TaskTitle">Sin tareas pendientes</div><div class="v41-sub" id="v41TaskMeta">—</div>
+<div class="v41-actions"><button class="v41-btn success" id="v41CompleteBtn" type="button">✓ Completar</button><button class="v41-btn" id="v41FocusBtn" type="button">🎯 Foco</button><button class="v41-btn" id="v41OpenBtn" type="button">📚 Abrir</button></div>
+</div>
+<div class="v41-card"><h4>Posponer</h4><div class="v41-main" id="v41Countdown">—</div><div class="v41-sub">Mueve la próxima tarea sin perder su prioridad.</div><div class="v41-actions"><button class="v41-btn warn" data-v41-snooze="15">+15 min</button><button class="v41-btn warn" data-v41-snooze="30">+30 min</button><button class="v41-btn warn" data-v41-snooze="60">+1 h</button></div></div>
+<div class="v41-card"><h4>Atajos</h4><div class="v41-main">Teclado</div><div class="v41-sub">Usá atajos para capturar y moverte más rápido.</div><div class="v41-kbd"><kbd>Alt N</kbd> nueva tarea · <kbd>Alt I</kbd> inbox</div><div class="v41-actions"><button class="v41-btn" id="v41ShortcutsBtn" type="button">⌨ Ver atajos</button></div></div>
+</div>
+</section>
+<div aria-hidden="true" class="v41-overlay" id="v41ShortcutsOverlay">
+<div class="v41-modal" onclick="event.stopPropagation()">
+<div class="v41-modal-head"><div><h3>⌨ Atajos de teclado</h3><p>Funcionan cuando no estás escribiendo dentro de un campo.</p></div><button class="v41-close" id="v41ShortcutsClose" type="button">×</button></div>
+<div class="v41-shortcuts">
+<div class="v41-shortcut"><span>Nueva tarea</span><kbd>Alt + N</kbd></div>
+<div class="v41-shortcut"><span>Ir a inbox</span><kbd>Alt + I</kbd></div>
+<div class="v41-shortcut"><span>Abrir búsqueda</span><kbd>Ctrl + K</kbd></div>
+<div class="v41-shortcut"><span>Acciones rápidas</span><kbd>Ctrl + Q</kbd></div>
+<div class="v41-shortcut"><span>Modo foco</span><kbd>Ctrl + Shift + F</kbd></div>
+<div class="v41-shortcut"><span>Cerrar ventanas</span><kbd>Esc</kbd></div>
+</div>
+</div>
+</div>
+<!-- split-js:18-v41-action-center.js -->
+<script src="./js/18-v41-action-center.js"></script>
+<!-- split-css:40-v42-desktop-nav-enhancement.css -->
+<link href="./css/40-v42-desktop-nav-enhancement.css" rel="stylesheet"/>
+<button aria-label="Volver arriba" class="v42-top-btn" id="v42TopBtn" type="button">↑</button>
+<!-- split-js:19-v42-desktop-nav-script.js -->
+<script src="./js/19-v42-desktop-nav-script.js"></script>
+<!-- split-css:41-v44-suite-style.css -->
+<link href="./css/41-v44-suite-style.css" rel="stylesheet"/>
+<section class="v44-panel v32-agenda-pane" data-v44-pane="agenda" id="v44WeekPanel">
+<div class="v44-head">
+<div><h3>🗓 Vista semanal</h3><p>Una visión rápida de toda tu semana, con progreso y prioridades.</p></div>
+<span class="v44-badge" id="v44WeekBadge">Esta semana</span>
+</div>
+<div class="v44-tools">
+<button class="v44-btn active" data-v44-filter="all" type="button">Todo</button>
+<button class="v44-btn" data-v44-filter="pending" type="button">Pendientes</button>
+<button class="v44-btn" data-v44-filter="urgent" type="button">🔴 Urgentes</button>
+<button class="v44-btn" data-v44-filter="done" type="button">Completadas</button>
+<input autocomplete="off" class="v44-search" id="v44WeekSearch" placeholder="Filtrar por título…"/>
+</div>
+<div class="v44-week" id="v44Week"></div>
+<div class="v44-stats">
+<div class="v44-stat"><strong id="v44Total">0</strong><span>tareas esta semana</span></div>
+<div class="v44-stat"><strong id="v44Done">0%</strong><span>completadas</span></div>
+<div class="v44-stat"><strong id="v44Urgent">0</strong><span>urgentes pendientes</span></div>
+<div class="v44-stat"><strong id="v44BusyDay">—</strong><span>día más cargado</span></div>
+</div>
+<div class="v44-meta">La vista semanal es informativa: no cambia tus tareas ni horarios automáticamente.</div>
+</section>
+<section class="v44-panel v32-home-pane" data-v44-pane="home" id="v44HomePulse">
+<div class="v44-head">
+<div><h3>📡 Pulso de la semana</h3><p>Detecta en qué día estás más cargado y dónde tenés margen.</p></div>
+<span class="v44-badge" id="v44PulseBadge">Calculando…</span>
+</div>
+<div class="v44-stats">
+<div class="v44-stat"><strong id="v44PulseBest">—</strong><span>mejor día</span></div>
+<div class="v44-stat"><strong id="v44PulseWorst">—</strong><span>más cargado</span></div>
+<div class="v44-stat"><strong id="v44PulseFree">0 min</strong><span>margen estimado hoy</span></div>
+<div class="v44-stat"><strong id="v44PulseRate">0%</strong><span>ritmo semanal</span></div>
+</div>
+</section>
+<!-- split-js:20-v44-suite-script.js -->
+<script src="./js/20-v44-suite-script.js"></script>
+<!-- split-css:42-v45-productivity-style.css -->
+<link href="./css/42-v45-productivity-style.css" rel="stylesheet"/>
+<section class="v45-panel v32-home-pane" data-v45-pane="home" id="v45FocusHub">
+<div class="v45-head"><div><h3>🎯 Próximo paso</h3><p>La app elige una acción concreta para que no tengas que decidir qué hacer primero.</p></div><span class="v45-badge" id="v45FocusBadge">Analizando…</span></div>
+<div class="v45-grid">
+<div class="v45-card"><h4>Recomendación</h4><div class="v45-main" id="v45NextTitle">Sin recomendación</div><div class="v45-sub" id="v45NextMeta">No hay tareas pendientes inmediatas.</div><div class="v45-progress"><span id="v45NextProgress"></span></div><div class="v45-actions"><button class="v45-btn" id="v45OpenNext" type="button">Abrir tarea</button><button class="v45-btn" id="v45FocusNext" type="button">🎯 Concentrarme</button><button class="v45-btn" id="v45CompleteNext" type="button">✅ Completar</button></div></div>
+<div class="v45-card"><h4>Duración estimada</h4><div class="v45-sub">Elegí cuánto querés reservar para esta tarea. Se usa también en el planificador visual.</div><div class="v45-duration" id="v45DurationChoices"><button data-min="15" type="button">15 min</button><button data-min="25" type="button">25 min</button><button data-min="30" type="button">30 min</button><button data-min="45" type="button">45 min</button><button data-min="60" type="button">60 min</button><button data-min="90" type="button">90 min</button></div><div class="v45-sub" id="v45DurationStatus">Seleccioná una tarea para editar su duración.</div></div>
+</div>
+</section>
+<section class="v45-panel v32-agenda-pane" data-v45-pane="agenda" id="v45FreeBlocks">
+<div class="v45-head"><div><h3>🧩 Sugerencias de bloques</h3><p>Espacios libres de hoy y tareas que podrían encajar ahí, sin mover nada automáticamente.</p></div><span class="v45-badge" id="v45FreeBadge">Calculando…</span></div>
+<div class="v45-suggestions" id="v45Suggestions"></div>
+</section>
+<!-- split-js:21-v45-productivity-script.js -->
+<script src="./js/21-v45-productivity-script.js"></script>
+<!-- split-css:43-v46-timeblock-style.css -->
+<link href="./css/43-v46-timeblock-style.css" rel="stylesheet"/>
+<!-- split-js:22-v46-timeblock-script.js -->
+<script src="./js/22-v46-timeblock-script.js"></script>
+<!-- split-css:44-v47-training-reps-style.css -->
+<link href="./css/44-v47-training-reps-style.css" rel="stylesheet"/>
+<!-- split-css:45-v50-upgrades-style.css -->
+<link href="./css/45-v50-upgrades-style.css" rel="stylesheet"/>
+<section class="v50-top3 v32-home-pane" data-v50-pane="home" id="v50Top3">
+<div class="v50-top3-head"><div><h3>🎯 Tus 3 prioridades</h3><p>Las tres tareas que más conviene atender primero hoy.</p></div><span class="v45-badge" id="v50Top3Badge">Calculando…</span></div>
+<div class="v50-top3-list" id="v50Top3List"></div>
+</section>
+<!-- split-js:23-v50-workflow-upgrades.js -->
+<script src="./js/23-v50-workflow-upgrades.js"></script>
+<!-- split-css:46-v51-training-insights-style.css -->
+<link href="./css/46-v51-training-insights-style.css" rel="stylesheet"/>
+<!-- split-js:24-v51-training-insights-script.js -->
+<script src="./js/24-v51-training-insights-script.js"></script>
+<!-- split-css:47-v52-training-progress-style.css -->
+<link href="./css/47-v52-training-progress-style.css" rel="stylesheet"/>
+<section class="v52-progress" id="v52TrainingProgress" style="display:none">
+<div class="v52-head"><div><strong>📊 Rendimiento y progreso</strong><span>Tu evolución reciente en este ejercicio.</span></div><div class="v52-badges"><span class="v52-badge" id="v52TrendBadge">—</span><span class="v52-badge pr" id="v52PRBadge" style="display:none">🏆 Récord</span></div></div>
+<div class="v52-grid">
+<div class="v52-card"><strong id="v52BestWeight">—</strong><span>Mejor peso</span></div>
+<div class="v52-card"><strong id="v52BestVolume">—</strong><span>Mejor volumen</span></div>
+<div class="v52-card"><strong id="v52BestReps">—</strong><span>Más reps</span></div>
+<div class="v52-card"><strong id="v52AvgRir">—</strong><span>RIR promedio</span></div>
+</div>
+<div class="v52-trend" id="v52TrendChart"></div>
+<div class="v52-chart-label">Últimos registros · volumen estimado por sesión</div>
+<div class="v52-live" id="v52LiveStatus">Cargando progreso…</div>
+</section>
+<!-- split-js:25-v52-training-progress-script.js -->
+<script src="./js/25-v52-training-progress-script.js"></script>
+<!-- split-css:48-v52-dashboard-style.css -->
+<link href="./css/48-v52-dashboard-style.css" rel="stylesheet"/>
+<section class="v52-week-panel v32-home-pane" data-v52-pane="home" id="v52WeekTraining">
+<div class="v52-week-head"><div><h3>🏋️ Resumen semanal de entrenamiento</h3><p>Tu actividad reciente, de un vistazo.</p></div><span class="v45-badge" id="v52WeekTotal">0 sesiones</span></div>
+<div class="v52-week-grid" id="v52WeekGrid"></div>
+</section>
+<!-- split-js:26-v52-dashboard-script.js -->
+<script src="./js/26-v52-dashboard-script.js"></script>
+<!-- split-css:49-v43-planner-style.css -->
+<link href="./css/49-v43-planner-style.css" rel="stylesheet"/>
+<section class="v43-planner v32-agenda-pane" data-v43-pane="agenda" id="v43PlannerPanel">
+<div class="v43-head">
+<div><h3>🧱 Planificador visual</h3><p>Distribuí mentalmente tu día y detectá sobrecarga o espacios libres antes de cambiar nada.</p></div>
+<div class="v43-badge" id="v43PlannerBadge">Plan de hoy</div>
+</div>
+<div class="v43-summary">
+<div class="v43-stat"><strong id="v43Planned">0 min</strong><span>tiempo planificado</span></div>
+<div class="v43-stat"><strong id="v43Free">0 min</strong><span>tiempo libre estimado</span></div>
+<div class="v43-stat"><strong id="v43Pending">0</strong><span>tareas pendientes</span></div>
+<div class="v43-stat"><strong id="v43Load">0%</strong><span>ocupación de agenda</span></div>
+</div>
+<div class="v43-toolbar">
+<button class="v43-btn active" data-v43-day="today" type="button">Hoy</button>
+<button class="v43-btn" data-v43-day="tomorrow" type="button">Mañana</button>
+<button class="v43-btn" id="v43ResetView" type="button">↻ Recalcular</button>
+</div>
+<div class="v43-timeline" id="v43Timeline">
+<div class="v43-hours" id="v43Hours"></div>
+<div class="v43-track" id="v43Track"></div>
+</div>
+<div class="v43-load ok" id="v43LoadHint">Agenda equilibrada.</div>
+<div class="v43-help">La duración estimada usa 30 minutos como valor predeterminado. Este planificador es visual y no modifica tus tareas automáticamente.</div>
+</section>
+<section class="v43-planner v32-home-pane" data-v43-pane="home" id="v43HomeInsights">
+<div class="v43-head"><div><h3>📊 Salud de tu rutina</h3><p>Una lectura simple para saber si hoy estás liviano, equilibrado o sobrecargado.</p></div><div class="v43-badge" id="v43HealthBadge">Calculando…</div></div>
+<div class="v43-summary">
+<div class="v43-stat"><strong id="v43WeekDone">0%</strong><span>tareas completadas esta semana</span></div>
+<div class="v43-stat"><strong id="v43ActiveDays">0/7</strong><span>días activos</span></div>
+<div class="v43-stat"><strong id="v43Overdue">0</strong><span>tareas atrasadas</span></div>
+<div class="v43-stat"><strong id="v43CurrentStreak">0</strong><span>racha actual</span></div>
+</div>
+</section>
+<!-- split-js:27-v43-planner-script.js -->
+<script src="./js/27-v43-planner-script.js"></script>
+<!-- split-css:50-v52-workout-enhanced-style.css -->
+<link href="./css/50-v52-workout-enhanced-style.css" rel="stylesheet"/>
+<div class="v52-recap" id="v52LiveRecap" style="display:none">
+<div class="v52-recap-head"><div><strong>📋 Resumen de la sesión</strong><span>Se actualiza mientras cargás tus series.</span></div></div>
+<div class="v52-recap-grid">
+<div class="v52-recap-card"><strong id="v52RecapSets">0/0</strong><small>series hechas</small></div>
+<div class="v52-recap-card"><strong id="v52RecapVolume">0 kg</strong><small>volumen registrado</small></div>
+<div class="v52-recap-card"><strong id="v52RecapMaxWeight">—</strong><small>peso máximo</small></div>
+<div class="v52-recap-card"><strong id="v52RecapRir">—</strong><small>RIR promedio</small></div>
+</div>
+<div class="v52-recap-trend" id="v52RecapTrend">Cargando comparación…</div>
+</div>
+<section class="v52-weekworkout v32-workout-pane" data-v52-pane="workout" id="v52WorkoutDashboard">
+<div class="v52-ww-head"><div><h3>📈 Rendimiento reciente</h3><p>Una vista rápida de tus últimas sesiones y tu volumen registrado.</p></div><span class="v45-badge" id="v52WorkoutTotal">0 registros</span></div>
+<div class="v52-ww-grid">
+<div class="v52-ww-card"><strong id="v52WWVolume">0 kg</strong><span>volumen reciente</span></div>
+<div class="v52-ww-card"><strong id="v52WWBestWeight">—</strong><span>mejor peso reciente</span></div>
+<div class="v52-ww-card"><strong id="v52WWSessions">0</strong><span>sesiones registradas</span></div>
+<div class="v52-ww-card"><strong id="v52WWExercises">0</strong><span>ejercicios registrados</span></div>
+</div>
+<div class="v52-ww-bars" id="v52WWBars"></div>
+<div class="v52-ww-note" id="v52WWNote">Cargando evolución…</div>
+</section>
+<!-- split-js:28-v52-workout-enhancements-script.js -->
+<script src="./js/28-v52-workout-enhancements-script.js"></script>
+<!-- split-css:51-v53-home-planning-style.css -->
+<link href="./css/51-v53-home-planning-style.css" rel="stylesheet"/>
+<section class="v53-panel v32-home-pane" data-v53-pane="home" id="v53HomePlanning">
+<div class="v53-head"><div><h3>🎯 Objetivos de la semana</h3><p>Pequeños objetivos medibles para que tu semana tenga dirección.</p></div><div class="v53-actions"><button class="v53-btn" id="v53ManageGoals" type="button">⚙ Configurar</button></div></div>
+<div class="v53-goals">
+<div class="v53-goal"><strong id="v53GoalTasks">0%</strong><span>Tareas completadas</span><div class="v53-bar"><i id="v53GoalTasksBar"></i></div></div>
+<div class="v53-goal"><strong id="v53GoalWorkouts">0 / 0</strong><span>Entrenamientos</span><div class="v53-bar"><i id="v53GoalWorkoutsBar"></i></div></div>
+<div class="v53-goal"><strong id="v53GoalHabits">0%</strong><span>Hábitos cumplidos</span><div class="v53-bar"><i id="v53GoalHabitsBar"></i></div></div>
+</div>
+</section>
+<section class="v53-panel v32-home-pane" data-v53-pane="home" id="v53Upcoming">
+<div class="v53-head"><div><h3>📆 Próximos 7 días</h3><p>Una vista rápida de lo que se viene.</p></div></div>
+<div class="v53-events" id="v53UpcomingList"></div>
+</section>
+<div aria-hidden="true" class="v53-modal" id="v53GoalsModal">
+<div class="v53-card">
+<div class="v53-head"><div><h3>🎯 Objetivos semanales</h3><p>Estos objetivos se guardan por usuario en este dispositivo.</p></div><button class="v53-mini" id="v53GoalsClose" type="button">×</button></div>
+<div class="v53-field"><label>Tareas completadas / semana</label><input id="v53TargetTasks" min="0" placeholder="20" step="1" type="number"/></div>
+<div class="v53-field"><label>Entrenamientos / semana</label><input id="v53TargetWorkouts" min="0" placeholder="4" step="1" type="number"/></div>
+<div class="v53-field"><label>Hábitos cumplidos / semana</label><input id="v53TargetHabits" min="0" placeholder="20" step="1" type="number"/></div>
+<div class="v53-actions"><button class="v53-btn" id="v53GoalsCancel" type="button">Cancelar</button><button class="v53-btn" id="v53GoalsSave" type="button">Guardar objetivos</button></div>
+</div>
+</div>
+<!-- split-js:29-v53-planning-script.js -->
+<script src="./js/29-v53-planning-script.js"></script>
+<!-- split-js:30-v54-template-script.js -->
+<script src="./js/30-v54-template-script.js"></script>
+<!-- split-css:52-v55-upgrades-style.css -->
+<link href="./css/52-v55-upgrades-style.css" rel="stylesheet"/>
+<!-- split-js:31-v55-planning-upgrades.js -->
+<script src="./js/31-v55-planning-upgrades.js"></script>
+<!-- split-css:53-v56-focus-insights-style.css -->
+<link href="./css/53-v56-focus-insights-style.css" rel="stylesheet"/>
+<section class="v56-focus-panel v32-home-pane" data-v56-pane="home" id="v56FocusPanel">
+<div class="v56-focus-head">
+<div><h3>🎯 Sesiones de enfoque</h3><p>Registrá tiempo de concentración y mirá tu constancia sin mezclarla con las tareas.</p></div>
+<span class="v56-focus-badge" id="v56FocusBadge">Listo</span>
+</div>
+<div class="v56-focus-grid">
+<div class="v56-focus-main">
+<strong id="v56FocusTask">Elegí una tarea o empezá una sesión libre</strong>
+<div class="v57-focus-taskbar">
+<div><label for="v57FocusTaskSelect">Tarea asociada</label><select class="v57-focus-task-select" id="v57FocusTaskSelect"><option value="">Sesión libre (sin tarea)</option></select></div>
+<button class="v57-focus-task-open" disabled="" id="v57FocusTaskOpen" type="button">Abrir tarea</button>
+</div>
+<div class="v57-focus-task-meta" id="v57FocusTaskMeta">Podés elegir una tarea para medir cuánto tiempo le dedicás.</div>
+<span id="v56FocusSub">El contador registra solo el tiempo que dejás correr.</span>
+<div class="v56-focus-timer" id="v56FocusTimer">25:00</div>
+<div class="v56-focus-actions">
+<button class="v56-focus-btn" id="v56Focus25" type="button">▶ 25 min</button>
+<button class="v56-focus-btn" id="v56Focus50" type="button">▶ 50 min</button>
+<button class="v56-focus-btn" id="v56FocusPause" type="button">⏸ Pausar</button>
+<button class="v56-focus-btn danger" id="v56FocusStop" type="button">■ Terminar</button>
+</div>
+</div>
+<div class="v56-focus-stat"><strong id="v56FocusToday">0</strong><span>minutos enfocados hoy</span></div>
+<div class="v56-focus-stat"><strong id="v56FocusSessions">0</strong><span>sesiones completadas hoy</span></div>
+<div class="v56-focus-stat"><strong id="v56FocusAvg">0 min</strong><span>promedio por sesión</span></div>
+</div>
+<div class="v57-focus-task-progress"><strong id="v57FocusTaskTotal">0 min</strong><span id="v57FocusTaskTotalLabel">Tiempo registrado para la tarea seleccionada</span></div>
+<div class="v57-focus-task-list" id="v57FocusTaskList"></div>
+<div class="v56-focus-week" id="v56FocusWeek"></div>
+<div class="v56-focus-note" id="v56FocusNote">Tip: usá 25 minutos para una tarea concreta y 50 para bloques largos.</div>
+</section>
+<!-- split-js:32-v56-focus-insights-script.js -->
+<script src="./js/32-v56-focus-insights-script.js"></script>
+<!-- split-js:33-v57-focus-task-script.js -->
+<script src="./js/33-v57-focus-task-script.js"></script>
+<!-- split-js:34-v62-productivity-script.js -->
+<script src="./js/34-v62-productivity-script.js"></script>
+<!-- split-css:54-v64-stability-hardening.css -->
+<link href="./css/54-v64-stability-hardening.css" rel="stylesheet"/>
+<!-- split-js:35-v64-stability-hardening-script.js -->
+<script src="./js/35-v64-stability-hardening-script.js"></script>
+<script src="./js/36-v87-personal-suite.js"></script>
+<script src="./js/38-v93-training-insights.js"></script>
+<script src="./js/39-v94-rest-tracking.js"></script>
+<script src="./js/40-v96-training-final.js"></script>
+<!-- split-js:43-training-collapsed.js -->
+<script src="./js/43-training-collapsed.js"></script>
+<link href="./css/63-training-view-compact.css" rel="stylesheet"/>
+<script src="./js/44-training-view-compact.js"></script>
+<script src="./js/41-agenda-final-enhancements.js"></script>
+<!-- V98 stability -->
+<link href="./css/61-v98-stability-improvements.css" rel="stylesheet"/>
+<script src="./js/42-v98-stability-improvements.js"></script>
+<link href="./css/64-training-hide-home-summary.css" rel="stylesheet"/>
+<script src="./js/45-training-hide-home-summary.js"></script>
+<script id="v90-weather-fallback-script">
+(function(){
+  'use strict';
+  const CARD='v87WeatherCard', GRID='v87WeatherGrid', STATUS='v87WeatherStatus', LOC='v87WeatherLocationLabel';
+  const API='https://api.open-meteo.com/v1/forecast';
+  const KEY='agendaWeatherV90';
+  const DEFAULT={lat:-31.7413,lon:-60.5115,label:'Paraná, Entre Ríos'};
+  let busy=false;
+  const $=id=>document.getElementById(id);
+  function safeJSON(s){try{return JSON.parse(s)}catch(_){return null}}
+  function getCoords(){try{const x=safeJSON(localStorage.getItem(KEY));if(Number.isFinite(x?.lat)&&Number.isFinite(x?.lon))return x}catch(_){}return DEFAULT}
+  function saveCoords(c){try{localStorage.setItem(KEY,JSON.stringify(c))}catch(_){}
+  }
+  function esc(v){const d=document.createElement('div');d.textContent=v??'';return d.innerHTML}
+  function meta(code){
+    const c=Number(code);
+    if(c===0)return ['☀️','Despejado']; if([1,2].includes(c))return ['🌤️','Parcialmente nublado']; if(c===3)return ['☁️','Nublado'];
+    if([45,48].includes(c))return ['🌫️','Niebla']; if([51,53,55].includes(c))return ['🌦️','Llovizna']; if([56,57].includes(c))return ['🌧️','Llovizna helada'];
+    if([61,63,65].includes(c))return ['🌧️','Lluvia']; if([66,67].includes(c))return ['🌧️','Lluvia helada']; if([71,73,75,77].includes(c))return ['🌨️','Nieve'];
+    if([80,81,82].includes(c))return ['🌧️','Chubascos']; if([85,86].includes(c))return ['🌨️','Chubascos de nieve']; if([95,96,99].includes(c))return ['⛈️','Tormenta'];
+    return ['🌦️','Condiciones variables'];
+  }
+  function dayLabel(iso){try{return new Intl.DateTimeFormat('es-AR',{weekday:'short',day:'2-digit',month:'2-digit'}).format(new Date(iso+'T12:00:00')).replace('.','').replace(/^./,c=>c.toUpperCase())}catch(_){return iso}}
+  function setStatus(t){const e=$(STATUS);if(e)e.textContent=t}
+  function render(data,fromCache){
+    const grid=$(GRID); if(!grid)return;
+    const d=data?.daily; if(!d?.time?.length){grid.innerHTML='<div class="v87-weather-empty">No hay pronóstico disponible.</div>';return}
+    grid.innerHTML=''; const n=Math.min(7,d.time.length);
+    for(let i=0;i<n;i++){
+      const [icon,label]=meta(d.weather_code?.[i]);
+      const rain=Math.round(Number(d.precipitation_probability_max?.[i])||0);
+      const sum=Number(d.precipitation_sum?.[i])||0;
+      const lo=Number(d.temperature_2m_min?.[i]); const hi=Number(d.temperature_2m_max?.[i]);
+      const card=document.createElement('div'); card.className='v87-weather-day'+(i===0?' today':'');
+      card.innerHTML='<div class="v87-weather-dayname">'+esc(dayLabel(d.time[i]))+'</div><div class="v87-weather-icon">'+icon+'</div><div class="v87-weather-label">'+esc(label)+'</div><div class="v87-weather-temp"><strong>'+(Number.isFinite(hi)?Math.round(hi):'—')+'°</strong><span>'+(Number.isFinite(lo)?Math.round(lo):'—')+'°</span></div><div class="v87-weather-rain">💧 '+rain+'%'+(sum>0?' · '+sum.toFixed(1)+' mm':'')+'</div>';
+      grid.appendChild(card);
+    }
+    const c=getCoords(); const loc=$(LOC); if(loc)loc.textContent='📍 '+(c.label||'Paraná, Entre Ríos')+' · '+Number(c.lat).toFixed(3)+', '+Number(c.lon).toFixed(3);
+    setStatus((fromCache?'Último pronóstico guardado · ':'')+'Datos meteorológicos para los próximos 7 días.');
+  }
+  async function load(force){
+    if(busy)return; busy=true; const refresh=$('v87WeatherRefreshBtn'); if(refresh)refresh.disabled=true; setStatus('Cargando pronóstico…');
+    const c=getCoords();
+    try{
+      const u=new URL(API); u.searchParams.set('latitude',c.lat);u.searchParams.set('longitude',c.lon);
+      u.searchParams.set('daily','weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum');
+      u.searchParams.set('forecast_days','7'); u.searchParams.set('timezone','America/Argentina/Buenos_Aires');
+      const r=await fetch(u.toString(),{cache:force?'no-store':'default'}); if(!r.ok)throw new Error('weather '+r.status);
+      const data=await r.json(); try{localStorage.setItem(KEY,JSON.stringify({coords:c,savedAt:Date.now(),data}))}catch(_){}
+      render(data,false);
+    }catch(e){
+      let cache=null; try{cache=safeJSON(localStorage.getItem(KEY));}catch(_){}
+      if(cache?.data){render(cache.data,true)} else {const grid=$(GRID);if(grid)grid.innerHTML='<div class="v87-weather-empty">No se pudo cargar el pronóstico ahora. Probá “Actualizar” en unos segundos.</div>';setStatus('No se pudo cargar el pronóstico.');}
+    }finally{busy=false;if(refresh)refresh.disabled=false;}
+  }
+  function requestLocation(){
+    if(!navigator.geolocation){setStatus('Tu navegador no permite obtener la ubicación.');return}
+    setStatus('Solicitando ubicación…'); navigator.geolocation.getCurrentPosition(pos=>{saveCoords({lat:Number(pos.coords.latitude),lon:Number(pos.coords.longitude),label:'Ubicación actual'});load(true)},()=>setStatus('No se pudo obtener la ubicación. Se mantiene Paraná, Entre Ríos.'),{enableHighAccuracy:false,timeout:10000,maximumAge:6*60*60*1000});
+  }
+  function init(){
+    if(!$(CARD)||$(GRID)?.dataset.v90ready==='1')return;
+    const grid=$(GRID); if(grid)grid.dataset.v90ready='1';
+    const c=getCoords(); const loc=$(LOC); if(loc)loc.textContent='📍 '+(c.label||'Paraná, Entre Ríos')+' · '+Number(c.lat).toFixed(3)+', '+Number(c.lon).toFixed(3);
+    const b=$('v87WeatherLocationBtn'); if(b && !b.dataset.v90bound){b.dataset.v90bound='1';b.addEventListener('click',requestLocation)}
+    const r=$('v87WeatherRefreshBtn'); if(r && !r.dataset.v90bound){r.dataset.v90bound='1';r.addEventListener('click',()=>load(true))}
+    const cache=safeJSON(localStorage.getItem(KEY));
+    if(cache?.data && Date.now()-(Number(cache.savedAt)||0)<30*60*1000){render(cache.data,true); load(false)} else load(false);
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
+</script>
+
+<!-- V98 training stats repair -->
+<link href="./css/65-training-stats-repair.css" rel="stylesheet"/>
+<link href="./css/66-home-practical-summary.css" rel="stylesheet"/>
+<link href="./css/67-nutrition-daily-summary.css" rel="stylesheet"/>
+<link href="./css/71-nutrition-meal-order.css" rel="stylesheet"/>
+<link href="./css/72-nutrition-meal-builder.css" rel="stylesheet"/>
+<link href="./css/73-nutrition-stage1-summary.css" rel="stylesheet"/>
+<link href="./css/74-nutrition-quick-access.css" rel="stylesheet"/>
+<link href="./css/75-nutrition-data-protection.css" rel="stylesheet"/>
+<link href="./css/76-nutrition-advanced.css" rel="stylesheet"/>
+<link href="./css/77-nutrition-stage5-polish.css" rel="stylesheet"/>
+<link href="./css/78-nutrition-food-entry.css" rel="stylesheet"/>
+<link href="./css/79-nutrition-units-preparation.css" rel="stylesheet"/>
+<script src="./js/46-v98-training-stats-repair.js"></script>
+<script src="./js/47-nutrition-food-catalog.js"></script>
+<script src="./js/48-openfoodfacts-adapter.js"></script>
+<script src="./js/49-nutrition-persistence.js?v=e87.8"></script>
+<script src="./js/50-nutrition-food-autocomplete.js?v=e54"></script>
+<script src="./js/51-nutrition-meal-order.js"></script>
+<script src="./js/52-nutrition-meal-builder.js?v=e23"></script>
+<script src="./js/53-nutrition-meal-copy.js"></script>
+<script src="./js/54-nutrition-consumption.js?v=e23"></script>
+<script src="./js/55-nutrition-live-summary.js?v=e23"></script>
+<script src="./js/56-nutrition-quick-access.js"></script>
+<script src="./js/57-nutrition-account-sync.js"></script>
+<script src="./js/58-nutrition-advanced.js?v=e54"></script>
+<link href="./css/80-nutrition-routine-tools.css" rel="stylesheet"/>
+<script src="./js/59-nutrition-routine-tools.js"></script>
+<link href="./css/81-nutrition-accessibility-final.css" rel="stylesheet"/>
+<link href="./css/82-nutrition-final-audit.css" rel="stylesheet"/>
+<script src="./js/60-nutrition-accessibility-final.js"></script>
+<script src="./js/61-nutrition-final-audit.js"></script>
+<link href="./css/83-nutrition-week-planner-shopping.css" rel="stylesheet"/>
+<script src="./js/62-nutrition-week-planner-shopping.js?v=e61"></script>
+<link href="./css/86-nutrition-week-plan-editor.css" rel="stylesheet"/>
+<link href="./css/110-nutrition-week-plan-quick-actions-e29.css?v=e29" rel="stylesheet"/>
+<link href="./css/111-nutrition-recipe-portion-adjustment-e30.css?v=e30" rel="stylesheet"/>
+<link href="./css/112-nutrition-week-plan-copy-day-e31.css?v=e31" rel="stylesheet"/>
+<link href="./css/113-nutrition-week-templates-e32.css?v=e32" rel="stylesheet"/>
+<link href="./css/114-nutrition-week-template-merge-e33.css?v=e33" rel="stylesheet"/>
+<link href="./css/115-nutrition-week-template-management-e34.css?v=e34" rel="stylesheet"/>
+<link href="./css/116-nutrition-week-template-comparison-e35.css?v=e35" rel="stylesheet"/>
+<link href="./css/117-nutrition-week-template-selection-e36.css?v=e36" rel="stylesheet"/>
+<link href="./css/118-nutrition-week-template-target-day-e37.css?v=e37" rel="stylesheet"/>
+<link href="./css/119-nutrition-week-template-bulk-target-e38.css?v=e38" rel="stylesheet"/>
+<link href="./css/120-nutrition-week-template-change-review-e39.css?v=e39" rel="stylesheet"/>
+<link href="./css/121-nutrition-week-template-shopping-impact-e40.css?v=e40" rel="stylesheet"/>
+<link href="./css/122-nutrition-week-template-shopping-handoff-e41.css?v=e41" rel="stylesheet"/>
+<link href="./css/123-nutrition-week-template-post-apply-impact-e42.css?v=e42" rel="stylesheet"/>
+<link href="./css/124-nutrition-week-template-post-apply-export-e43.css?v=e43" rel="stylesheet"/>
+<script src="./js/63-nutrition-week-plan-editor.js?v=e43"></script>
+<link href="./css/89-nutrition-pantry.css" rel="stylesheet"/>
+<script src="./js/66-nutrition-pantry.js?v=e70"></script>
+<link href="./css/87-nutrition-barcode-scanner.css" rel="stylesheet"/>
+<script src="./js/64-nutrition-barcode-scanner.js"></script>
+<link href="./css/88-nutrition-quality-report.css" rel="stylesheet"/>
+<link href="./css/90-nutrition-mobile-e6.css" rel="stylesheet"/>
+<link href="./css/91-nutrition-quick-registration-e7.css" rel="stylesheet"/>
+<link href="./css/92-nutrition-professional-finish-e10.css" rel="stylesheet"/>
+<link href="./css/93-nutrition-premium-dashboard-e11.css" rel="stylesheet"/>
+<link href="./css/94-nutrition-browse-filters-e12.css" rel="stylesheet"/>
+<link href="./css/95-nutrition-guided-layout-e13.css" rel="stylesheet"/>
+<link href="./css/96-nutrition-feedback-states-e14.css" rel="stylesheet"/>
+<link href="./css/97-nutrition-task-hub-e15.css" rel="stylesheet"/>
+<link href="./css/98-nutrition-meal-cards-e16.css" rel="stylesheet"/>
+<link href="./css/99-nutrition-microinteractions-e17.css" rel="stylesheet"/>
+<link href="./css/100-nutrition-view-preferences-e18.css" rel="stylesheet"/>
+<link href="./css/101-nutrition-visual-consistency-e19.css" rel="stylesheet"/>
+<link href="./css/102-nutrition-autocomplete-accessibility-e20.css?v=e21" rel="stylesheet"/>
+<link href="./css/103-nutrition-workflow-polish-e22.css?v=e22" rel="stylesheet"/>
+<link href="./css/104-nutrition-calculation-integrity-e23.css?v=e23" rel="stylesheet"/>
+<link href="./css/105-nutrition-safe-editor-e24.css?v=e24" rel="stylesheet"/>
+<link href="./css/106-nutrition-recipe-quality-e25.css?v=e25" rel="stylesheet"/>
+<link href="./css/107-nutrition-shopping-workflow-e26.css?v=e26" rel="stylesheet"/>
+<link href="./css/108-nutrition-shopping-review-e27.css?v=e27" rel="stylesheet"/>
+<link href="./css/109-nutrition-shopping-recovery-e28.css?v=e28" rel="stylesheet"/>
+<script src="./js/65-nutrition-quality-report.js?v=e57"></script>
+<script src="./js/67-nutrition-meal-save-safety-e8.js"></script>
+<script src="./js/68-nutrition-guided-layout-e13.js"></script>
+<script src="./js/69-nutrition-feedback-states-e14.js"></script>
+<script src="./js/70-nutrition-task-hub-e15.js"></script>
+<script src="./js/71-nutrition-meal-cards-e16.js"></script>
+<script src="./js/72-nutrition-microinteractions-e17.js"></script>
+<script src="./js/73-nutrition-view-preferences-e18.js?v=e69"></script>
+<script src="./js/74-nutrition-data-integrity-e23.js?v=e23"></script>
+<script src="./js/75-nutrition-safe-editor-e24.js?v=e24"></script>
+<link href="./css/125-nutrition-responsive-accessibility-e44.css?v=e44" rel="stylesheet"/>
+<script src="./js/76-nutrition-accessibility-e44.js?v=e44"></script>
+<link href="./css/126-nutrition-meal-shortcuts-e45.css?v=e45" rel="stylesheet"/>
+<script src="./js/77-nutrition-meal-shortcuts-e45.js?v=e45"></script>
+<link href="./css/127-nutrition-pantry-recipe-assistant-e46.css?v=e46" rel="stylesheet"/>
+<script src="./js/78-nutrition-pantry-recipe-assistant-e46.js?v=e46"></script>
+<link href="./css/128-nutrition-expiry-recipe-helper-e47.css?v=e47" rel="stylesheet"/>
+<script src="./js/79-nutrition-expiry-recipe-helper-e47.js?v=e47"></script>
+<link href="./css/129-nutrition-kitchen-planner-e48.css?v=e48" rel="stylesheet"/>
+<link href="./css/130-nutrition-kitchen-portions-e49.css?v=e49" rel="stylesheet"/>
+<link href="./css/131-nutrition-kitchen-shopping-handoff-e51.css?v=e51" rel="stylesheet"/>
+<script src="./js/80-nutrition-kitchen-planner-e48.js?v=e51"></script>
+    <script src="./js/92-nutrition-kitchen-results-e78.js?v=e78"></script>
+<link href="./css/132-nutrition-recipe-preparation-pantry-e52.css?v=e52" rel="stylesheet"/>
+<script src="./js/81-nutrition-recipe-preparation-pantry-e52.js?v=e52"></script>
+<link href="./css/133-nutrition-recipe-quality-e53.css?v=e53" rel="stylesheet"/>
+<script src="./js/82-nutrition-recipe-quality-e53.js?v=e53"></script>
+<link href="./css/134-nutrition-food-quality-e54.css?v=e54" rel="stylesheet"/>
+<link href="./css/135-nutrition-quality-workbench-e55.css?v=e55" rel="stylesheet"/>
+<link href="./css/136-nutrition-verification-review-e56.css?v=e56" rel="stylesheet"/>
+<link href="./css/137-nutrition-label-transcription-e57.css?v=e57" rel="stylesheet"/>
+<script src="./js/83-nutrition-food-quality-e54.js?v=e54"></script>
+<script src="./js/84-nutrition-label-transcription-e57.js?v=e57"></script>
+<link href="./css/138-nutrition-food-quality-history-e58.css?v=e58" rel="stylesheet"/>
+<link href="./css/139-nutrition-food-quality-history-pagination-e59.css?v=e59" rel="stylesheet"/>
+<link href="./css/140-nutrition-dashboard-e63.css?v=e63" rel="stylesheet"/>
+<link href="./css/141-nutrition-meal-details-collapse-e64.css?v=e64" rel="stylesheet"/>
+<link href="./css/142-nutrition-meal-editor-controls-e65.css?v=e65" rel="stylesheet"/>
+<link href="./css/143-nutrition-consumption-summary-e66.css?v=e66" rel="stylesheet"/>
+<link href="./css/144-nutrition-food-entry-simplification-e67.css?v=e67" rel="stylesheet"/>
+ <link href="./css/145-nutrition-catalog-quality-details-e68.css?v=e68" rel="stylesheet"/>
+<script src="./js/85-nutrition-food-quality-history-e58.js?v=e59"></script>
+<script src="./js/86-nutrition-meal-editor-controls-e65.js?v=e65"></script>
+<script src="./js/87-nutrition-consumption-presentation-e66.js?v=e66"></script>
+<script src="./js/88-nutrition-food-entry-simplification-e67.js?v=e67"></script>
+ <script src="./js/89-nutrition-catalog-quality-details-e68.js?v=e68"></script>
+<link href="./css/146-nutrition-final-feedback-polish-e71.css?v=e71" rel="stylesheet"/>
+<link href="./css/147-design-tokens-e73.css?v=e73" rel="stylesheet"/>
+<link href="./css/148-component-system-e74.css?v=e74" rel="stylesheet"/>
+<link href="./css/149-layout-refinement-e75.css?v=e75" rel="stylesheet"/>
+<link href="./css/150-nutrition-design-integration-e76.css?v=e76" rel="stylesheet"/>
+<link href="./css/151-nutrition-secondary-tools-e77.css?v=e77" rel="stylesheet"/>
+<link href="./css/152-nutrition-kitchen-results-e78.css?v=e78" rel="stylesheet"/>
+<link href="./css/153-nutrition-library-hub-e79.css?v=e79" rel="stylesheet"/>
+<link href="./css/154-nutrition-density-food-editor-e80.css?v=e80" rel="stylesheet"/>
+<script src="./js/90-nutrition-final-feedback-polish-e71.js?v=e71"></script>
+<script src="./js/93-nutrition-library-hub-e79.js?v=e82"></script>
+<link href="./css/156-nutrition-duplicate-review-e82.css?v=e82" rel="stylesheet"/>
+<script src="./js/94-nutrition-density-food-editor-e80.js?v=e80"></script>
+<link href="./css/155-nutrition-label-portion-converter-e81.css?v=e81" rel="stylesheet"/>
+<script src="./js/95-nutrition-label-portion-converter-e81.js?v=e81"></script>
+<link href="./css/157-nutrition-meal-entry-assistant-e83.css?v=e83" rel="stylesheet"/>
+<script src="./js/96-nutrition-meal-entry-assistant-e83.js?v=e83"></script>
+<link href="./css/158-nutrition-quantity-equivalence-e84.css?v=e84" rel="stylesheet"/>
+<script src="./js/97-nutrition-quantity-equivalence-e84.js?v=e84"></script>
+<link href="./css/159-nutrition-recipe-library-integration-e85.css?v=e85" rel="stylesheet"/>
+<script src="./js/98-nutrition-recipe-library-integration-e85.js?v=e85"></script>
+<link href="./css/160-nutrition-recipe-quality-recovery-e86.css?v=e86" rel="stylesheet"/>
+<link href="./css/161-nutrition-quick-access-polish-e87.css?v=e87.4" rel="stylesheet"/>
+<link href="./css/162-nutrition-dashboard-compact-e87-5.css?v=e87.5" rel="stylesheet"/>
+<link href="./css/163-nutrition-dashboard-redesign-e87-6.css?v=e87.6" rel="stylesheet"/>
+<link href="./css/164-nutrition-mobile-food-entry-e87-7.css?v=e87.7" rel="stylesheet"/>
+<link href="./css/165-nutrition-recipe-editor-layout-e89.css?v=e89" rel="stylesheet"/>
+<link href="./css/166-nutrition-tool-search-e90.css?v=e90" rel="stylesheet"/>
+<link href="./css/167-nutrition-kitchen-workflow-e91.css?v=e91" rel="stylesheet"/>
+ <link href="./css/168-nutrition-actual-consumption-e92.css?v=e92-theme1" rel="stylesheet"/>
+<link href="./css/169-nutrition-additional-consumption-e93.css?v=e93" rel="stylesheet"/>
+<script src="./js/99-nutrition-recipe-quality-recovery-e86.js?v=e86"></script>
+<script src="./js/100-nutrition-dashboard-compact-e87-5.js?v=e87.5"></script>
+<script src="./js/101-nutrition-recipe-save-idempotency-e88.js?v=e88"></script>
+<script src="./js/102-nutrition-recipe-editor-layout-e89.js?v=e89"></script>
+<script src="./js/103-nutrition-tool-search-e90.js?v=e90"></script>
+<script src="./js/104-nutrition-kitchen-workflow-e91.js?v=e91"></script>
+ <script src="./js/105-nutrition-actual-consumption-e92.js?v=e92"></script>
+<script src="./js/106-nutrition-additional-consumption-e93.js?v=e93"></script>
+</body>
+</html>

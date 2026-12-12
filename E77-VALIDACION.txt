@@ -1,0 +1,45 @@
+AgendaFICH — E77 VALIDACIÓN
+==========================
+
+Base: AgendaFICH E76.
+Alcance: integración visual de herramientas secundarias de Alimentación.
+
+Cambios:
+- Nuevo css/151-nutrition-secondary-tools-e77.css.
+- Una única referencia nueva en index.html, después de E76.
+- Se unificaron tokens heredados en herramientas E45, E46, E47, E48, E49, E51 y E52.
+- Se ajustó la tipografía, superficies, estados, foco, controles táctiles y color-scheme del selector de fecha.
+- No se modificó ningún módulo JavaScript ni sus eventos.
+- No se modificó ningún archivo SQL ni se requieren migraciones.
+- Las 150 hojas CSS anteriores son idénticas a E76.
+- Los 278 archivos protegidos de E72 conservan sus hashes.
+
+Resultados ejecutados:
+- Suite Node: 374/374 pruebas aprobadas.
+- Auditoría Chromium E77: 66/66 controles aprobados.
+- Auditoría Chromium E76: 50/50 controles aprobados.
+- Auditoría Chromium E75: 74/74 controles aprobados.
+- Auditoría Chromium E74: 65/65 controles aprobados.
+- Auditoría Chromium E71: 80/80 controles aprobados.
+- Auditoría visual E10: 14/14 combinaciones aprobadas.
+- Auditoría móvil E6: 7 viewports y diálogos de comida/objetivos a 320x400; PASS.
+- Auditorías de herramientas E45, E46, E47, E48, E51 y E52: finalizaron con código de salida 0.
+- Auditorías de calidad y catálogo E53, E54, E55, E56, E57, E58 y E59: finalizaron con código de salida 0.
+- Auditoría E48: 18/18.
+- Auditoría E51: 17/17.
+- Auditoría E52: 17/17.
+- Sintaxis JavaScript: 91/91 módulos correctos.
+- Módulos JavaScript idénticos a E76: 91/91.
+- Archivos SQL idénticos a E76: 41/41.
+- Hojas CSS existentes idénticas a E76: 150/150; se agrega una nueva, total 151.
+- Referencias locales CSS/JS del HTML: 240/240 existentes.
+- Identificadores HTML: 530; todos únicos.
+- Archivos protegidos E72: 278/278 hashes coincidentes.
+
+Incidencia funcional anterior, no introducida por E77:
+La auditoría de porciones E49 devuelve 20/22 en E77 y también 20/22 al repetirse contra el paquete E76 original. Los dos controles que fallan se refieren a consolidación de existencias compartidas/faltantes en unidades base y copia de texto legible. Como E77 solo agrega CSS y una referencia en el HTML, no se alteró la lógica; ambos puntos quedan pendientes de una revisión funcional separada.
+
+Alcance de las auditorías:
+Las auditorías visuales de Chromium usan HTML real, CSS de producción y datos ficticios, con JavaScript desactivado. Las pruebas funcionales históricas utilizan sus fixtures locales. Ninguna de estas pruebas autentica contra Supabase ni certifica la sincronización en producción, RLS o los movimientos reales del inventario. Esas verificaciones requieren prueba manual en el entorno conectado.
+
+No se requiere ejecutar SQL ni realizar cambios en Supabase para E77.

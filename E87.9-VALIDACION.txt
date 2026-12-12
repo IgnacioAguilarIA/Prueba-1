@@ -1,0 +1,45 @@
+AgendaFICH E87.9 — Etapa 6: organización guiada del editor de recetas
+Base: AgendaFICH E87.8, cuya etapa de idempotencia de recetas fue preparada tras SQL49/SQL50.
+
+ALCANCE
+- Prioriza el nombre, las porciones y la búsqueda/lista de ingredientes al crear recetas.
+- En móvil, los detalles opcionales comienzan plegados al crear una receta nueva.
+- En escritorio, los detalles opcionales permanecen abiertos.
+- Al editar una receta que ya tiene notas, instrucciones, tiempos o peso final, el bloque se abre para preservar la visibilidad de los datos.
+- Los detalles opcionales siguen dentro del formulario y mantienen los IDs originales.
+- La revisión nutricional se mantiene después del área de ingredientes.
+- El guardado continúa utilizando el flujo idempotente E88.
+
+ARCHIVOS DE APLICACIÓN
+- index.html: carga CSS 165 y JS 102.
+- css/165-nutrition-recipe-editor-layout-e89.css: nueva capa de estilos limitada al modal de recetas.
+- js/102-nutrition-recipe-editor-layout-e89.js: nuevo organizador que reubica nodos existentes sin sustituirlos.
+- No se modificaron módulos JavaScript existentes.
+
+BASE DE DATOS
+- No hay migraciones nuevas en E87.9.
+- El usuario aportó la exportación de SQL50 con los ocho controles en true: recipe_table_exists, rls_enabled, user_id_not_null, key_column_ok, fingerprint_column_ok, unique_partial_index_ok, pair_constraint_ok y no_duplicate_keys.
+- E87.9 no ejecuta consultas ni modifica la instancia Supabase.
+
+PRUEBAS
+- Suite Node: 470/470.
+- Sintaxis JavaScript: 102/102.
+- E89 editor guiado en navegador: 8/8.
+- E25 editor de recetas: 5/5.
+- E53 calidad nutricional: 7/7.
+- E85 biblioteca y alimentos personales: 20/20.
+- E86 calidad y recuperación: 11/11.
+- E24 editor seguro: 8/8.
+- Manifiesto de archivos protegidos: 278/278.
+- El manifiesto de integridad E87.8 difiere únicamente en index.html, que incorpora las referencias a los dos archivos nuevos y cache-busting de E89.
+
+PROTECCIONES
+- Los 278 archivos del manifiesto protegido conservan sus hashes.
+- No se modificaron archivos ni funciones de Entrenamiento.
+- No se modificó js/03-inline-script-03.js ni funciones globales compartidas.
+- No se modificaron cálculos nutricionales, cantidades, equivalencias, persistencia, historial ni datos existentes.
+
+LIMITACIONES
+- Las pruebas automatizadas usan fixtures y mocks locales; no son una prueba de extremo a extremo contra la cuenta productiva.
+- La prueba manual recomendada está en tests/MANUAL-E89-RECETAS-CHECKLIST.md.
+- La incidencia preexistente E87-F01 de concurrencia al cambiar de cuenta en el controlador compartido permanece fuera del alcance.

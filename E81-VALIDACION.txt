@@ -1,0 +1,51 @@
+AgendaFICH E81 — Informe de validación
+======================================
+
+Base: E80
+Alcance: retirar una línea de objetivos redundante del panel de Alimentación y añadir una ayuda opcional para convertir valores de etiquetas expresados por porción a la base por 100 g del editor de alimentos propios.
+
+Cambios incluidos
+-----------------
+- Nuevo CSS: css/155-nutrition-label-portion-converter-e81.css
+- Nuevo JS: js/95-nutrition-label-portion-converter-e81.js
+- index.html carga los dos recursos nuevos después de E80.
+- #nutritionGoalSummary permanece en el DOM, pero su presentación se oculta dentro de #nutritionPanel; así renderNutritionGoals() puede continuar actualizándolo sin errores.
+- Se elimina el margen inferior reservado debajo de las tarjetas de progreso.
+- El editor de alimentos propios agrega un conversor plegable por porción en gramos.
+- La conversión aplica valor_por_100g = valor_por_porción × 100 / gramos_de_porción y redondea a dos decimales.
+- La conversión acepta coma o punto decimal, valida peso/rangos y no inventa fibra cuando la etiqueta no la informa.
+- El conversor solo copia valores al formulario tras una acción explícita. No guarda; se mantiene el botón habitual de guardar.
+- No se convierte ml a g sin densidad conocida.
+
+Pruebas
+-------
+- Suite Node completa: 392/392 aprobadas (node --test tests/*.test.cjs).
+- Prueba unitaria E81: 6/6 aprobadas (incluida en la suite anterior).
+- Auditoría navegador E81: 29/29 aprobadas.
+- Regresión navegador E80: 36/36 aprobadas.
+- Regresión navegador E79: 19/19 aprobadas.
+- Regresión de alta simplificada E67: 96/96 aprobadas.
+- Regresión de calidad de catálogo E68: 112/112 aprobadas.
+- Transcripción de etiquetas E57: 15/15 aprobadas.
+- Calidad de alimentos E54: 10/10 aprobadas.
+- Estados visuales E71: 80/80 aprobadas.
+- Integración visual E76: 50/50 aprobadas.
+- Herramientas secundarias E77: 66/66 aprobadas.
+- Auditoría general E10: 14/14 combinaciones de tema/vista aprobadas.
+- Auditoría móvil E6: 7 tamaños de viewport, formularios/diálogos sin desbordamiento.
+- Sintaxis JavaScript: 95/95 módulos pasan node --check.
+- HTML estático: 531 IDs, sin duplicados.
+- Recursos locales CSS/JS: 248 referencias, ninguna rota.
+
+Integridad y alcance
+--------------------
+- Los 278 archivos protegidos de E72 verifican contra E81-PROTEGIDOS.sha256.
+- Comparación E80 → E81: los archivos preexistentes, salvo README.md e index.html, permanecen idénticos; no falta ningún archivo anterior.
+- Se añade un archivo JavaScript y una hoja CSS: 95 JS, 155 CSS y 41 SQL en total.
+- Los SQL no se modifican.
+- No se modifican Entrenamiento, los cálculos del panel, la persistencia, las consultas, las políticas RLS ni la sincronización.
+- No se requiere ejecutar migraciones SQL.
+
+Límites
+------
+Las auditorías Chromium y las pruebas automatizadas usan datos ficticios y proveedores locales. No certifican la instancia real de Supabase, sus políticas RLS de producción ni la sincronización entre dispositivos. El guardado final debe probarse en la instalación conectada.

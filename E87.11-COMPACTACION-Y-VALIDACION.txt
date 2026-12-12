@@ -1,0 +1,56 @@
+AGENDAFICH E87.11 — INFORME DE COMPACTACIÓN Y VALIDACIÓN
+Fecha: 12-12-2026
+Base: AgendaFICH_E87_11_Etapa8.zip
+
+CAMBIOS DE PAQUETE (NO DE APLICACIÓN)
+- Se añadió INFORMACION_COMPLETA_DEL_PROYECTO.txt. Reúne el contexto técnico y
+  funcional y agrega el contenido de 78 documentos, historiales, validaciones,
+  checklists y registros de auditoría existentes.
+- README.md ahora indica que el archivo de contexto es el punto de entrada.
+- Se incorporó E87_11_CIERRE_DE_AUDITORIA.txt dentro del proyecto.
+- Se añadió tests/artifacts/README.txt para explicar las capturas opcionales.
+- Se separaron del paquete principal 161 capturas PNG generadas por auditorías
+  (13,92 MB sin comprimir). Se conservan sin cambios en Evidencias_Visuales_E87_11.zip.
+- Se eliminaron los directorios/cachés Python __pycache__ y archivos .pyc.
+- Se mantienen los informes JSON/CSV, pruebas, módulos JS/CSS, HTML, datos, SQL,
+  documentación técnica original y el manifiesto protegido.
+
+CÓDIGO DE EJECUCIÓN
+No se minificó ni editó index.html, js/, css/, data/, manifest.webmanifest, sw.js
+ni los scripts SQL. Se compararon 276 archivos de ejecución contra el ZIP original:
+276/276 permanecen byte por byte idénticos.
+Esta decisión evita modificar el orden de carga, ámbitos globales, selectores,
+expresiones, strings o contratos que podrían afectar la aplicación.
+
+REDUCCIÓN DE TAMAÑO
+- ZIP original: 17.552.799 bytes.
+- ZIP compacto: 3.815.409 bytes.
+- Reducción: aproximadamente 78,3 %.
+- Capturas históricas preservadas aparte: 161 PNG en Evidencias_Visuales_E87_11.zip.
+
+VALIDACIONES EJECUTADAS SOBRE EL PAQUETE COMPACTO EXTRAÍDO
+- Suite Node: 480/480 aprobadas, 0 fallos.
+- Sintaxis JavaScript: 104/104 módulos aprobados con node --check.
+- Manifiesto protegido E87.11: 278/278 hashes coincidentes.
+- Manifiesto integral compacto: 690/690 hashes coincidentes.
+- Comparación de archivos de ejecución: 276/276 sin cambios ni ausencias.
+- ZIP principal: comprobación de integridad sin errores.
+- ZIP de evidencias: comprobación de integridad sin errores y 161 PNG presentes.
+
+ALCANCE
+La compactación no cambia el comportamiento ni agrega funciones. Las capturas PNG
+son artefactos generados por auditorías, no recursos usados por la aplicación. Los
+scripts de navegador pueden regenerarlas. Los informes JSON/CSV se conservan.
+
+PENDIENTES EXTERNOS NO RESUELTOS POR ESTA TAREA
+- SQL47/48: sin evidencia de ejecución y postcheck aprobado en Supabase.
+- E87-F01: riesgo documentado de concurrencia durante cambio rápido de cuenta en
+  el controlador compartido. No se tocó.
+- Offline total: el soporte de Alimentación sigue siendo parcial.
+- SQL42/43 y pruebas reales de aislamiento, backups y restauración: requieren
+  resultados del proyecto Supabase del usuario.
+
+PROTECCIONES
+- No se modificó ningún archivo de Entrenamiento.
+- Los 278 archivos del manifiesto protegido siguen idénticos.
+- No se realizaron escrituras ni migraciones en Supabase.

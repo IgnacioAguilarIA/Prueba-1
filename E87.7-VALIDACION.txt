@@ -1,0 +1,49 @@
+AgendaFICH E87.7 — simplificación móvil del menú Agregar comida
+
+BASE
+- Continúa desde E87.6, versión que el usuario indicó que ya probó y funciona correctamente.
+- Responde a la captura móvil aportada el 11-12-2026: el catálogo mostraba demasiadas instrucciones, un bloque alto de código de barras, el buscador, una explicación larga y varios accesos secundarios acumulados.
+
+CAMBIOS DE APLICACIÓN
+- Se agregó css/164-nutrition-mobile-food-entry-e87-7.css y una referencia al final de las capas visuales en index.html.
+- Solo actúa dentro de #nutritionOverlay y en pantallas de hasta 600 px.
+- En móvil las instrucciones introductorias, el paso a paso y la explicación redundante se mantienen disponibles para tecnologías de asistencia, pero dejan de ocupar espacio visual.
+- El lector de código de barras pasa de una tarjeta alta a una acción secundaria compacta. Su panel de escaneo/ingreso permanece disponible al pulsar el botón.
+- El campo «Buscar alimento» permanece como acción principal, con un objetivo táctil de 48 px y tipografía de 16 px para evitar zoom automático en navegadores móviles.
+- «Ver todos los resultados» pasa a ser un botón secundario compacto; continúa visible y operativo.
+- Recientes/favoritos y creación/administración de alimentos siguen disponibles en sus desplegables, con menor altura inicial.
+- Se mantiene visible el estado dinámico del catálogo y se conserva el panel de selección/cantidad al seleccionar un alimento.
+- En escritorio (más de 600 px) se conserva la presentación anterior.
+
+AISLAMIENTO
+- No se modificó JavaScript existente.
+- No se cambiaron IDs, handlers, eventos, funciones, estructuras de datos ni lógica del catálogo.
+- No se modificaron módulos ni estilos de Entrenamiento.
+- No se modificaron cálculos nutricionales, historial, registros, persistencia o sincronización.
+- No se modificó SQL, Supabase, tablas, políticas, permisos ni datos.
+- Las reglas nuevas quedan acotadas a #nutritionOverlay.
+
+VALIDACIÓN
+- Suite Node completa: 459/459 pruebas aprobadas.
+- Pruebas nuevas de contrato E87.7: 4/4 aprobadas.
+- Sintaxis JavaScript: 100/100 archivos válidos con node --check.
+- Archivos protegidos E87.6: 278/278 hashes coincidentes.
+- Auditoría móvil E87.7: 80/80 comprobaciones aprobadas en seis anchos (320, 360, 390, 600, 768 y 1366 px) y temas claro/oscuro.
+- Auditoría previa E67: 96/96 comprobaciones aprobadas.
+- Auditoría previa del panel E87.6: 152/152 comprobaciones aprobadas.
+- Recursos locales referenciados en index.html: 263; faltantes: 0.
+
+ALCANCE Y LIMITACIONES
+- Las pruebas de navegador utilizan Chromium, HTML/controles locales y contenido ficticio; no autentican contra Supabase ni prueban guardados reales.
+- Los hashes protegidos demuestran que los archivos enumerados no fueron alterados; no sustituyen una prueba manual integral de todas las secciones.
+- No se ejecutaron migraciones SQL ni operaciones sobre la base de datos.
+- El usuario debe comprobar en su dispositivo real el alto del modal, teclado móvil, sugerencias y lector de códigos.
+
+ARCHIVOS NUEVOS PRINCIPALES
+- css/164-nutrition-mobile-food-entry-e87-7.css
+- tests/nutrition-mobile-food-entry-e87-7.test.cjs
+- tests/e87_7_mobile_food_entry_browser_audit.py
+- tests/artifacts/e87.7/ (capturas e informe)
+- E87.7-PROTEGIDOS.sha256
+- E87.7-INTEGRIDAD.sha256
+- E87.7-VALIDACION.txt

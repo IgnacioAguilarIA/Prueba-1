@@ -1,0 +1,37 @@
+AgendaFICH E84 — Informe de validación
+Fecha de trabajo: 10 de diciembre de 2026
+Base: AgendaFICH E83
+
+CAMBIOS
+- Se corrigió la distribución del campo de gramos del catálogo: en celulares hasta 420 px ocupa una fila completa y el selector de unidad queda debajo.
+- Se reorganizó cada ingrediente del constructor en móvil para que su campo de cantidad utilice todo el ancho disponible.
+- Se conservaron los botones existentes de ajuste rápido y se les dio una disposición móvil más amplia.
+- Se mejoró la legibilidad del editor de recetas y se conservaron los controles de equivalencias existentes.
+- Se añadieron pruebas de cambio de cantidad para verificar que el borrador actualiza cantidad y snapshot en gramos.
+
+RESULTADOS
+- Suite Node completa: 411/411 aprobada.
+- Auditoría E84 Chromium: 109/109 aprobada.
+- Auditoría E83 Chromium: 74/74 aprobada.
+- Auditoría E71 Chromium: 80/80 aprobada.
+- Auditoría móvil E6: 7 viewports aprobados.
+- Archivos protegidos de E72: 278/278 hashes correctos.
+- Sintaxis JavaScript: 97/97 módulos correctos.
+- Archivos SQL: 41; sin cambios.
+
+MEDICIONES DEL FIXTURE LOCAL
+- 320 px: catálogo 173 x 60 px; constructor 201 x 62 px.
+- 390 px: catálogo 233 x 62 px; constructor 259 x 62 px.
+- 768 px: catálogo 348 x 56 px; constructor 123 x 52 px.
+- 1366 px: catálogo 406 x 56 px; constructor 151 x 52 px.
+- Temas claro y oscuro aprobados.
+- Cambio probado de 80 a 125,5 g: quantity=125.5 y quantity_in_grams=125.5 en el borrador.
+
+INTEGRIDAD
+- Comparación E83→E84: los únicos archivos previos modificados son index.html (para cargar E84) y README.md (documentación de la nueva versión).
+- Se añadieron una hoja CSS, un módulo JS, pruebas, capturas y documentación.
+- Los 278 archivos protegidos de E72 permanecen intactos.
+- No se modificaron cálculos nutricionales, persistencia, sincronización, consultas, políticas ni módulos de Entrenamiento.
+
+ALCANCE
+Las pruebas usan datos/proveedores locales. No verifican directamente la instancia real de Supabase ni la sincronización entre dispositivos. No se necesitan migraciones SQL para E84.

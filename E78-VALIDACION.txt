@@ -1,0 +1,44 @@
+AgendaFICH — E78 VALIDACIÓN
+===========================
+
+Base: AgendaFICH E77.
+Alcance: mejora visible del resultado del Plan de cocina en Alimentación.
+
+Cambios de esta etapa:
+- Nuevo js/92-nutrition-kitchen-results-e78.js.
+- Nuevo css/152-nutrition-kitchen-results-e78.css.
+- Dos referencias nuevas en index.html.
+- Panel con cuatro indicadores: recetas, requisitos totalmente cubiertos, faltantes e ingredientes por revisar.
+- Barra de cobertura definida como requisitos medibles totalmente cubiertos / total de requisitos medibles.
+- Filtros Todo / Faltantes / Por revisar, que solo modifican la visibilidad de resultados calculados.
+- Actualización de fixture E49: lotes de stock activos con vencimiento futuro, lote vencido de control y casos de filtro/indicadores.
+
+Resultados ejecutados:
+- Suite Node: 375/375 aprobadas.
+- Auditoría nueva E78 (incluida en el recorrido E49): 41/41 aprobadas.
+- Regresión del Plan de cocina E48: 18/18.
+- E45 accesos y comidas habituales: 20/20.
+- E46 disponibilidad de recetas en despensa: 17/17.
+- E47 coincidencias con vencimientos: 20/20.
+- E51 vista previa/confirmación hacia lista oficial: 17/17.
+- E52 preparación transaccional de recetas: 17/17.
+- E76 integración visual de Alimentación: 50/50.
+- E77 herramientas secundarias de Alimentación: 66/66.
+- E71 estados y feedback: 80/80.
+- E75 navegación y paneles: 74/74 aprobadas.
+- E74 componentes generales: 65/65 aprobadas.
+- E6 móvil: siete viewports y diálogos; PASS.
+- Sintaxis JavaScript: 92/92 archivos dentro de js/ correctos.
+- JavaScript preexistente de E77: 91/91 idénticos.
+- CSS preexistente de E77: 151/151 idénticos.
+- SQL respecto de E77: 41/41 idénticos.
+- Archivo sw.js idéntico a E77.
+- Archivos protegidos de E72: 278/278 hashes coincidentes.
+
+Incidencia de auditoría E49 resuelta:
+Los lotes de la prueba anterior vencían en octubre de 2026. Al ejecutar el test en diciembre de 2026, el cálculo excluía esos lotes correctamente. Se actualizaron los datos de prueba y se agregó un lote de avena vencido para probar explícitamente que no se cuente. No se modificó la lógica de stock de la app.
+
+Limitaciones:
+Las pruebas se realizaron con Chromium, fixtures locales y datos ficticios. No se autenticó contra Supabase ni se ejecutaron escrituras reales. No certifican RLS ni sincronización entre dispositivos. El indicador de cobertura mide requisitos de ingredientes totalmente cubiertos, no una cobertura parcial por peso/cantidad ni una métrica nutricional.
+
+No se agregaron migraciones ni es necesario ejecutar SQL para E78.

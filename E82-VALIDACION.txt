@@ -1,0 +1,45 @@
+AgendaFICH E82 — Informe de validación
+======================================
+
+Base: E81
+Alcance: retirar de Alimentación el bloque completo de cuatro tarjetas de progreso/objetivos y mejorar la revisión de posibles duplicados en el Centro de gestión.
+
+Cambios incluidos
+-----------------
+- Nuevo CSS: css/156-nutrition-duplicate-review-e82.css
+- index.html carga la hoja CSS nueva y actualiza el cache-busting del módulo de biblioteca a E82.
+- js/93-nutrition-library-hub-e79.js muestra cada registro candidato por separado, con marca, preparación, unidad base y estado de calidad.
+- Cada candidato tiene su propia acción para abrir el editor existente (registro A o B).
+- El bloque completo #nutritionGoalsDisclosure se oculta dentro de #nutritionPanel. Las cuatro tarjetas y el resumen redundante dejan de ocupar espacio.
+- Se conservan los nodos internos de objetivos y sus renderizadores para no modificar cálculos, eventos ni dependencias existentes.
+- La acción independiente Configurar objetivos se conserva para vistas que dependen de ella.
+- La revisión de duplicados no fusiona, elimina ni modifica registros automáticamente.
+
+Pruebas
+-------
+- Suite Node completa: 395/395 aprobadas (node --test tests/*.test.cjs).
+- Auditoría navegador E82: 23/23 aprobadas.
+- Auditoría navegador del Centro de gestión E79, ampliada para ambos candidatos: 22/22 aprobadas.
+- Auditoría navegador E81 de conversor y retirada del panel: 30/30 aprobadas.
+- Auditoría visual E71: 80/80 aprobadas.
+- Auditoría visual E10: 14/14 combinaciones de tema/vista aprobadas.
+- Auditoría móvil E6: 7 tamaños de viewport y diálogos de altura reducida aprobados.
+- Sintaxis JavaScript: 95/95 módulos pasan node --check.
+- HTML estático: 531 IDs únicos, sin duplicados.
+- Recursos locales CSS/JS: 250 referencias, ninguna rota.
+- E81-PROTEGIDOS.sha256: los 278 archivos protegidos verifican correctamente.
+
+Integridad y alcance
+-------------------
+- E82 agrega una hoja CSS; no agrega ni modifica SQL.
+- La comparación contra E81 confirma que no falta ningún archivo previo.
+- Los únicos cambios de código preexistente son index.html y js/93-nutrition-library-hub-e79.js.
+- Se actualizan dos pruebas de biblioteca y la auditoría del conversor/objetivos, y se agregan las pruebas específicas E82.
+- Los artefactos históricos de pruebas que se regeneraron durante las auditorías se restauraron desde E81.
+- Los 278 archivos protegidos de E72 mantienen sus hashes originales.
+- No se modifican Entrenamiento, cálculos nutricionales, objetivos persistidos, consultas, guardado, sincronización, políticas RLS ni tablas.
+- No se requiere ejecutar migraciones SQL.
+
+Límites
+------
+Las auditorías Chromium y pruebas automatizadas usan datos ficticios y proveedores locales. No certifican la instancia real de Supabase, sus políticas RLS de producción ni la sincronización entre dispositivos. El guardado de alimentos debe comprobarse en la instalación conectada.

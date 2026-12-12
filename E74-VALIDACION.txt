@@ -1,0 +1,33 @@
+AgendaFICH — E74 VALIDACIÓN
+==========================
+
+Base: E73, que parte de E72. Se conservan E72 como respaldo original y E73 como etapa previa.
+Alcance: modernización visual de componentes generales mediante una hoja CSS nueva.
+
+Cambios de ejecución:
+- Nuevo css/148-component-system-e74.css.
+- Una referencia a esa hoja agregada después de E73 en index.html.
+- No se modificaron ni agregaron módulos JavaScript.
+- No se modificaron archivos SQL ni se requieren migraciones.
+- No se modificaron IDs, data-attributes, eventos, cálculos, validaciones funcionales, persistencia ni sincronización.
+
+Resultados verificados:
+- Suite completa Node: 365/365 pruebas aprobadas.
+- Auditoría Chromium E74: 65/65 controles aprobados.
+- Regresión Chromium E71: 80/80 controles aprobados.
+- Regresión visual E10: 14/14 combinaciones de tema/resolución aprobadas.
+- Sintaxis JavaScript: 91/91 módulos correctos.
+- Referencias CSS/JS locales del HTML: 237/237 existentes.
+- Identificadores HTML: 530, todos únicos.
+- Archivos protegidos E72: 278/278 hashes coincidentes.
+- CSS: 148 hojas; JS: 91 módulos; SQL: 41 scripts.
+
+Cobertura de navegador E74:
+- Tema oscuro y claro.
+- Anchos de 320, 390, 768 y 1366 píxeles.
+- Acceso, campos, pestañas, botones, modales, avisos y mensajes.
+- Foco visible por teclado, movimiento reducido y estados semánticos.
+- Sin desbordamiento horizontal ni controles invisibles en la fixture.
+
+Limitaciones:
+Las pruebas se ejecutaron localmente con fixtures y datos controlados. No se inició sesión en la cuenta real de Supabase, no se probaron políticas RLS ni se certificó la sincronización remota o el despliegue en un teléfono físico. Los componentes especializados que no utilizan las clases comunes mantienen sus reglas particulares y se continuarán revisando en E75/E76.

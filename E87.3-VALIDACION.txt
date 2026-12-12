@@ -1,0 +1,24 @@
+AgendaFICH E87.3 — Preparación de endurecimiento de ACL predeterminadas
+
+CSV SQL46 inspeccionado: 71 filas (2 CREATOR_ROLE_ACCESS, 66 DEFAULT_ACL_ENTRY, 3 PUBLIC_SCHEMA_ACCESS).
+Hallazgo: postgres y supabase_admin tienen ACL predeterminadas amplias para anon/authenticated en tablas y secuencias de public. No aparecen ACL globales ni concesiones PUBLIC en las filas exportadas. CREATE del esquema public es false para anon/authenticated/service_role.
+
+Decisión:
+- Modificar solo ACL predeterminadas del creador postgres en public.
+- Dejar supabase_admin intacto (superusuario administrado, sin pertenencia de la sesión actual).
+- Mantener CRUD de authenticated, quitar sus privilegios especiales de tablas y mantener sus permisos de secuencias.
+- Corregir MAINTAIN en las cuatro tablas compartidas actuales, conservando CRUD.
+
+Archivos nuevos: SQL47 (transaccional), SQL48 (solo lectura), documentación y checklist de dos cuentas.
+Controles estáticos SQL47/SQL48: 15/15 PASS.
+Archivos protegidos E72: 278/278 verificados.
+Manifiesto E87.3: se genera por separado.
+
+LIMITACIÓN: no hay servidor PostgreSQL/Supabase conectado en este entorno; SQL47 no se ejecutó aquí. Ejecutar primero en staging, luego exportar SQL48 y completar pruebas runtime de dos cuentas/cambio de sesión. E87 continúa abierta; no avanzar a E88 hasta cerrar estos controles.
+
+Conteos finales:
+- 720 archivos listados en E87.3-INTEGRIDAD.sha256 (el manifiesto no se incluye a sí mismo).
+- 278/278 hashes del conjunto protegido E72 coinciden.
+- 15/15 controles estáticos propios de SQL47/SQL48.
+
+No se ejecutó SQL47 ni SQL48 contra PostgreSQL local o Supabase. No se afirma resultado PASS de producción hasta que el usuario ejecute SQL47 en staging y exporte SQL48.

@@ -1,0 +1,37 @@
+AgendaFICH E87 — Auditoría previa a producción de Alimentación
+
+VALIDACIÓN LOCAL
+- Suite Node completa: 437/437 pruebas aprobadas (424 históricas + 13 controles estáticos E87).
+- Controles estáticos nuevos E87: 13/13.
+- Archivos protegidos de E72: 278/278 hashes verificados.
+- JavaScript: 99 archivos presentes; todos los módulos de E86 permanecen idénticos.
+- CSS: 160 archivos presentes; todas las hojas de E86 permanecen idénticas.
+- SQL: 43 archivos presentes; las 41 migraciones/consultas históricas permanecen idénticas y se agregan los diagnósticos 42 y 43.
+- index.html: idéntico a E86; no se cambió ningún recurso de ejecución.
+- Sin cambios de ejecución: no se modificó JavaScript, CSS ni HTML. E87 agrega documentación, pruebas y dos consultas SQL diagnósticas.
+
+ALCANCE DE LOS SQL
+- SQL42: consulta de solo lectura a catálogos PostgreSQL para inventariar tablas, RLS, políticas, grants, privilegios y funciones/RPC de Alimentación y las tablas compartidas tasks/personal_dates/workout_exercises/workout_logs.
+- SQL43: cuenta referencias cruzadas, faltantes y claves idempotentes duplicadas y vínculos de logs con ejercicios de otra cuenta. Crea una tabla TEMP de sesión para consolidar contadores; no modifica tablas ni filas permanentes.
+- Compatibilidad: SQL42 utiliza acldefault con el tipo PostgreSQL "char", corrigiendo la incompatibilidad histórica detectada en SQL39.
+
+HALLAZGOS DE REVISIÓN ESTÁTICA
+- E87-F01 (ALTA): posible carrera de cambio de cuenta durante refreshAll en el controlador compartido. No se modificó para no intervenir Entrenamiento; requiere una etapa correctiva propia y regresión de todas las secciones.
+- E87-F02 (MEDIA-ALTA): la creación de recetas no posee clave idempotente dedicada; un reintento tras respuesta incierta podría duplicar la receta.
+- E87-F03 (MEDIA): SQL39 conserva la llamada incompatible acldefault(text, oid); usar SQL42 para el nuevo diagnóstico.
+- E87-F04 (INFORMATIVA): la cola sin conexión de Alimentación es parcial y la app documenta qué operaciones requieren conexión.
+
+NO VERIFICADO EN ESTA ENTREGA
+- No se ejecutaron SQL42/43 contra el Supabase real.
+- No se comprobó RLS/grants/policies de producción ni aislamiento HTTP con dos cuentas.
+- No se verificó sincronización entre dispositivos, recuperación real ante timeouts, ni backups/restauración.
+- No hay motor PostgreSQL ni sesión Supabase conectada en este entorno; la validación SQL fue estática.
+
+SIGUIENTE ACCIÓN
+1. Ejecutar SQL42 en Supabase SQL Editor y exportar CSV.
+2. Revisar resultados y luego ejecutar SQL43; exportar CSV.
+3. Completar tests/MANUAL-E87-DOS-CUENTAS-SINCRONIZACION.md con cuentas de prueba.
+4. Corregir E87-F01 con una etapa aislada que incluya regresiones de Entrenamiento.
+5. Diseñar idempotencia de creación de recetas (E87-F02) en una migración aditiva después de revisar el estado real del esquema.
+
+No ejecutar migraciones correctivas por el solo hecho de obtener un estado REVIEW. E87 no requiere ejecutar una migración.

@@ -1,0 +1,53 @@
+AgendaFICH E87.6 — Etapa 3: rediseño visual del panel principal de Alimentación
+
+BASE
+- Continúa desde E87.5, probada manualmente por el usuario.
+- Conserva las mejoras E87.4 (accesos rápidos) y E87.5 (desplegables inicialmente cerrados).
+
+CAMBIOS
+- Se agregó css/163-nutrition-dashboard-redesign-e87-6.css y una referencia al final de las capas visuales en index.html.
+- La cabecera de Alimentación queda agrupada en una superficie visual con jerarquía clara para el título, descripción y acción principal.
+- Se refinan espaciados, jerarquía tipográfica y lectura numérica del resumen diario.
+- Se armoniza el selector semanal y los botones de días.
+- En móvil, los tipos de comida se presentan como una fila desplazable horizontalmente, de acuerdo con la indicación existente «Deslizá para ver más»; las etiquetas largas ya no se comprimen en una grilla estrecha.
+- Se refinan el espaciado de las tarjetas y el área táctil de acciones (mínimo 44 px para editar/eliminar).
+- Los ajustes contemplan temas claro y oscuro, movimiento reducido y modo de colores forzados.
+
+AISLAMIENTO
+- Cambio funcional: ninguno.
+- No se modificó JavaScript.
+- No se modificó ningún módulo de Entrenamiento ni estilos compartidos de otras secciones.
+- Todos los selectores de la hoja nueva comienzan con #nutritionPanel.
+- No se cambiaron IDs, eventos, estructura de datos, cálculos nutricionales, validaciones, persistencia, sincronización ni navegación.
+- No se modificó SQL, Supabase, tablas, políticas, permisos ni datos.
+- Se conserva la capa CSS y el módulo JavaScript E87.5 responsables de iniciar «Más herramientas» y los detalles de comidas plegados.
+
+VALIDACIÓN
+- Suite Node completa: 455/455 pruebas aprobadas.
+- Sintaxis JavaScript: 100/100 archivos válidos con node --check.
+- Archivos protegidos E87.5: 278/278 hashes coincidentes.
+- Auditoría visual E87.6: 152/152 comprobaciones aprobadas en ocho anchos (320, 360, 390, 600, 768, 1024, 1366 y 1920 px) y temas claro/oscuro.
+- Auditoría E13: 4 tamaños; desplegables iniciales cerrados, agrupación y controles conservados, sin desbordamiento.
+- Auditoría E15: móvil/tablet/escritorio; 9 herramientas, plegado y objetivos táctiles; sin fallos.
+- Auditoría E18: 8/8 casos de preferencias, cambios manuales y separación por cuenta.
+- Auditoría E63: 40/40 comprobaciones del panel principal.
+- Auditoría E64: 24/24 comprobaciones de apertura/cierre de detalles.
+- Auditoría E69: 32/32 comprobaciones de estado manual y tarjetas dinámicas.
+- Auditoría E76: 50/50 comprobaciones de integración visual.
+- Auditoría E87.4: 60/60 comprobaciones de accesos rápidos.
+- Prueba específica E87.6: 6/6 contratos de carga, aislamiento y alcance visual.
+
+ALCANCE Y LIMITACIONES
+- Las pruebas de navegador utilizan Chromium, contenido ficticio y CSS/HTML locales; algunas capas de comportamiento se prueban con funciones simuladas.
+- Las verificaciones visuales no autentican en Supabase ni prueban guardado/sincronización real.
+- Los hashes protegidos demuestran que los archivos listados no fueron alterados; no equivalen a una prueba manual integral de todas las funciones de Entrenamiento.
+- No se ejecutaron migraciones SQL ni operaciones sobre la base de datos.
+
+ARCHIVOS NUEVOS PRINCIPALES
+- css/163-nutrition-dashboard-redesign-e87-6.css
+- tests/nutrition-dashboard-redesign-e87-6.test.cjs
+- tests/e87_6_dashboard_redesign_browser_audit.py
+- tests/artifacts/e87.6/ (capturas y reporte de navegador)
+- E87.6-PROTEGIDOS.sha256
+- E87.6-INTEGRIDAD.sha256
+- E87.6-VALIDACION.txt

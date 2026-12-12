@@ -1,0 +1,33 @@
+AgendaFICH E86 — Informe de validación
+Fecha: 10 de diciembre de 2026
+Base: AgendaFICH E85
+
+CAMBIOS
+- Se agrega un detalle plegable de procedencia, calidad, nutrientes faltantes y equivalencia por ingrediente en el editor de recetas.
+- Se agrega una descarga JSON local del borrador cuando el sistema no confirma el guardado.
+- Se incorpora un reintento para búsquedas fallidas de ingredientes, delegado a la búsqueda original.
+- Se corrige el tema oscuro del panel E53 dentro del editor avanzado usando el contrato real body.light.
+- No se incorpora reintento automático de guardado ni una ruta de escritura nueva.
+
+PRUEBAS APROBADAS
+- Suite Node completa: 424/424.
+- Auditoría Chromium E86: 11/11.
+- Integración de recetas E85: 20/20.
+- Cantidades y equivalencias E84: 109/109.
+- Alta de comidas E83: 74/74.
+- Regresión visual E71: 80/80.
+- Auditoría visual E10: 14/14 combinaciones de tema y vista.
+- Auditoría móvil E6: 7 viewports y diálogos compactos de 320×400.
+- Archivos protegidos de E72: 278/278 hashes verificados.
+
+INTEGRIDAD
+- No se eliminaron archivos de E85. Entre los recursos de ejecución, solo index.html cambia para cargar E86; README.md y docs/VALIDACIONES-Y-REGISTROS.md se actualizan como documentación. Los módulos JS/CSS anteriores y los 41 SQL permanecen intactos.
+- Se agregan un JS y un CSS, pruebas, capturas e informes E86.
+- Distribución resultante: 99 archivos JavaScript, 160 hojas CSS y 41 archivos SQL.
+- Manifiesto E86: verificar desde la raíz con `sha256sum -c E86-INTEGRIDAD.sha256`.
+- No se requieren migraciones SQL.
+
+ALCANCE Y LIMITACIONES
+Las auditorías usan Chromium, fixtures locales y datos ficticios. No comprueban las credenciales, RLS, aislamiento de cuentas, guardado o sincronización contra la instancia real de Supabase. La descarga JSON es local y no acredita que una receta haya sido guardada remotamente. Si una respuesta de guardado se interrumpe, se debe revisar Mis recetas antes de reintentar manualmente para evitar duplicados.
+
+Entrenamiento y los 278 archivos protegidos de E72 no recibieron modificaciones.

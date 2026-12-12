@@ -1,0 +1,82 @@
+AgendaFICH — E79 VALIDACIÓN
+===========================
+
+Base: AgendaFICH E78.
+Alcance: nuevo Centro de gestión de alimentos y recetas dentro de Alimentación.
+
+CAMBIOS
+-------
+- Nuevo js/93-nutrition-library-hub-e79.js.
+- Nuevo css/153-nutrition-library-hub-e79.css.
+- index.html incorpora el botón nutritionOpenLibraryE79Btn y carga ambos recursos nuevos.
+- El centro consulta alimentos propios y recetas mediante AgendaNutritionData.loadUserFoods() y AgendaNutritionData.loadRecipes().
+- Resumen de cantidad de alimentos/recetas, elementos por revisar y posibles duplicados.
+- Búsqueda combinada y filtros por tipo/calidad.
+- Los nutrientes ausentes se representan como desconocidos; no se sustituyen por cero.
+- Se muestran etiquetas de calidad/procedencia diferenciadas.
+- Relaciones alimento-receta detectadas por coincidencia normalizada del nombre del ingrediente.
+- Los posibles duplicados son sugerencias conservadoras: se separan diferencias de marca, preparación y unidad; no hay fusión ni eliminación automática.
+- La edición de alimentos y la gestión general de recetas se delegan a los editores existentes.
+- Se cancela la presentación de datos obsoletos si cambia la cuenta durante la carga.
+- El diálogo incorpora gestión de foco, Escape, restauración de foco y scroll, aria-live y responsive.
+
+RESULTADOS
+----------
+Suite Node completa:
+- 382/382 pruebas aprobadas, 0 fallidas.
+
+Nueva auditoría E79:
+- Centro de gestión: 19/19 controles aprobados.
+- Temas claro/oscuro; viewports 320, 360, 390, 768 y 1366 px.
+- Búsqueda, filtros, calidad, relación receta-alimento, edición delegada, ausencia de escrituras, Escape, scroll y cambio de cuenta durante carga.
+
+Regresiones de Alimentación ejecutadas:
+- E45 comidas habituales: 20/20.
+- E46 disponibilidad de recetas en despensa: 17/17.
+- E47 vencimientos y recetas: 20/20.
+- E48 Plan de cocina: 18/18.
+- E49 porciones y resultados del Plan de cocina: 41/41.
+- E51 puente a lista oficial de compras: 17/17.
+- E52 preparación transaccional de recetas: 17/17.
+- E53 calidad de recetas: 7/7.
+- E54 calidad nutricional de alimentos: 10/10.
+- E55 catálogo de alimentos: 12/12.
+- E56 verificación nutricional: 13/13.
+- E57 transcripción de etiquetas: 15/15.
+- E58 historial de calidad: 11/11.
+- E59 historial de calidad: 11/11.
+
+Total de las auditorías de regresión listadas (E45–E59): 229/229. Sumando la auditoría nueva E79: 248/248 controles de navegador.
+
+Regresiones visuales y responsive:
+- E6: siete viewports y diálogos; PASS.
+- E10 visual: 14/14.
+- E71 feedback/estados: 80/80.
+- E73 tokens visuales: 40/40.
+- E74 componentes: 65/65.
+- E75 paneles/navegación: 74/74.
+- E76 integración visual de Alimentación: 50/50.
+- E77 herramientas secundarias de Alimentación: 66/66.
+
+INTEGRIDAD Y ALCANCE
+--------------------
+- Sintaxis de los 93 archivos JavaScript: correcta (node --check).
+- Los 92 JavaScript preexistentes de E78 son idénticos.
+- Los 152 CSS preexistentes de E78 son idénticos.
+- Los 41 archivos SQL de E78 son idénticos.
+- sw.js idéntico a E78.
+- Archivos protegidos de E72: 278/278 hashes coincidentes.
+- IDs estáticos de index.html: 531, todos únicos.
+- Referencias locales CSS/JS de index.html: ninguna rota.
+- No se modificaron tablas, policies, migraciones ni llamadas de persistencia.
+- No se modificó Entrenamiento.
+
+HARRIS-BENEDICT
+---------------
+Se buscó una implementación existente en los recursos de E78 y no se encontró una calculadora Harris-Benedict. E79 no incorpora estimaciones metabólicas ni objetivos calóricos para bajar/subir peso. Esta funcionalidad no se añadió.
+
+LIMITACIONES
+------------
+Las pruebas de navegador ejecutan fixtures y proveedores simulados/locales. No se autenticó en la instancia real de Supabase, no se ejecutaron escrituras reales y no se certifican RLS ni sincronización entre dispositivos. Las relaciones alimento-receta se identifican por coincidencia normalizada de nombres; no representan una relación persistida ni una equivalencia nutricional. Las coincidencias de duplicados requieren revisión humana.
+
+No se agregaron migraciones. No es necesario ejecutar SQL para E79.

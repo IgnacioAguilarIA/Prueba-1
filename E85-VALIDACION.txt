@@ -1,0 +1,36 @@
+AgendaFICH E85 — Informe de validación
+Fecha: 10 de diciembre de 2026
+Base: AgendaFICH E84
+
+CAMBIOS
+- Acceso rápido a alimentos personales recientes dentro del editor de recetas.
+- Reutilización de búsqueda local-first existente.
+- Etiquetas de procedencia y filtros de resultados.
+- Confirmación de doble activación para repetir un ingrediente con el mismo nombre.
+- Acceso al historial E58 desde tarjetas de alimentos y sugerencias de duplicados.
+- Protección contra representación de datos si cambia la cuenta durante una consulta.
+- Estado de búsqueda temporal reemplazado por el recuento de resultados cuando termina la búsqueda.
+
+PRUEBAS APROBADAS
+- Node: 417/417.
+- Chromium E85: 20/20.
+- E79 Centro de gestión: 22/22.
+- E58 Historial: 11/11.
+- E84 Cantidades/equivalencias: 109/109.
+- E83 Alta de comidas: 74/74.
+- E71 Regresión visual: 80/80.
+- E77 Herramientas secundarias: 66/66.
+- E82 Objetivos y revisión de duplicados: 23/23.
+- E10 Auditoría visual: 14/14.
+- E6 Responsive: 7 viewports y diálogos compactos.
+- E82-PROTEGIDOS: 278/278 hashes correctos.
+
+INTEGRIDAD
+- Los 662 archivos existentes de E84 se conservaron.
+- Archivos anteriores con contenido modificado: README.md (documentación E85) e index.html (carga CSS/JS E85).
+- Se añadieron CSS/JS E85, pruebas, capturas e informes.
+- 98 archivos JavaScript, 159 hojas CSS y 41 archivos SQL.
+- No se requieren migraciones SQL.
+
+ALCANCE Y LIMITACIONES
+Las auditorías de navegador utilizan fixtures locales y datos ficticios. No se ejecutaron escrituras ni se validaron credenciales, RLS, guardado o sincronización contra la instancia de Supabase del usuario. Los módulos originales de guardado y sincronización no se modificaron. Entrenamiento no recibió modificaciones.

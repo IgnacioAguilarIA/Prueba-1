@@ -1,0 +1,27 @@
+AgendaFICH — E73 VALIDACIÓN
+==========================
+
+Base: AgendaFICH E72 (el ZIP de origen se conserva por separado).
+Alcance: tokens de diseño CSS; sin rediseño efectivo de componentes en esta etapa.
+
+Cambios:
+- Nuevo css/147-design-tokens-e73.css.
+- Una referencia a esa hoja agregada en index.html.
+- Nueva prueba tests/design-tokens-e73.test.cjs.
+- Nueva auditoría tests/e73_design_tokens_browser_audit.py.
+- Documentación E73 incorporada.
+
+Verificaciones ejecutadas:
+- Node: 360/360 pruebas aprobadas.
+- Chromium E73: 40/40 controles aprobados; temas claro y oscuro; 320, 390, 768 y 1366 px.
+- Regresión de las auditorías de interfaz existentes: E71 80/80 y E10 14/14 aprobadas.
+- Archivos protegidos E72: 278/278 hashes coincidentes.
+- JavaScript: no se modificaron los 91 módulos.
+- SQL: no se modificaron las 41 migraciones.
+- Persistencia, eventos y conexión Supabase: sin cambios de código.
+
+Limitaciones:
+Las pruebas de esta etapa son automatizadas/locales. No se inició una sesión productiva de Supabase ni se probaron RLS, guardado remoto o sincronización entre dispositivos.
+
+Siguiente etapa sugerida:
+E74 — aplicar tokens gradualmente a componentes generales, sin reglas globales indiscriminadas y con pruebas de regresión por grupo.

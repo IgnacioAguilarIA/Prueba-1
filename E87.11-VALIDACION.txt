@@ -1,0 +1,51 @@
+AgendaFICH E87.11 — Etapa 8: flujo contextual Planificar → Compras → Despensa
+Base: AgendaFICH E87.10, probada y aceptada por el usuario.
+
+OBJETIVO
+Facilitar el recorrido entre el planificador semanal, la lista de compras y la despensa, conservando la semana seleccionada y evitando que se apilen ventanas modales.
+
+CAMBIOS DE APLICACIÓN
+- index.html: agrega una referencia CSS y una referencia JS para la capa E91.
+- css/167-nutrition-kitchen-workflow-e91.css: estilos adaptables del indicador de tres pasos y sus accesos contextuales.
+- js/104-nutrition-kitchen-workflow-e91.js: navegación entre los tres modales mediante las APIs públicas existentes.
+- No se modifican módulos JavaScript existentes, consultas, RPC, cálculos ni persistencia.
+- No se agregan migraciones SQL y no se cambia Supabase.
+
+PRUEBAS AUTOMATIZADAS
+- Suite Node completa: 480/480.
+- Pruebas unitarias específicas E91: 7/7 (incluidas en la suite Node).
+- Auditoría de navegador E91: 88/88, Chromium, anchos 320/390/768/1366 px y temas claro/oscuro.
+- Auditoría E90 de búsqueda de herramientas: 128/128.
+- Auditoría E89 de editor de recetas: 8/8.
+- Auditoría E61 de sincronización de compras: 17/17.
+- Auditoría E70 de foco/teclado de despensa: 7/7.
+- Auditoría E77 de herramientas secundarias: 66/66.
+- Auditoría E79 de biblioteca: 22/22.
+- Auditoría E84 de cantidades y equivalencias: 109/109.
+- Auditoría E48 del planificador de cocina: 18/18.
+- Auditoría E51 de traspaso plan-compras: 17/17.
+- Sintaxis JavaScript: 104/104 módulos válidos con node --check.
+- Referencias locales de index.html: 270/270 presentes.
+- SQL47/48: 15/15 comprobaciones estáticas.
+- Auditoría estática de permisos anterior: 16/16.
+
+PROTECCIONES E INTEGRIDAD
+- Los 278 archivos de E87.10-PROTEGIDOS.sha256 conservan los mismos hashes: 278/278.
+- Manifiesto integral E87.11: 848/848 archivos verificados (el manifiesto no se incluye a sí mismo).
+- E87.11-PROTEGIDOS.sha256 es una copia exacta del manifiesto E87.10; mantiene la misma lista y los mismos hashes.
+- No se modifica ningún archivo protegido de Entrenamiento, el controlador compartido ni los módulos de planificador, compras y despensa.
+- No se cambian datos del usuario, recetas, cantidades, registros ni inventario.
+
+ALCANCE DE LAS PRUEBAS Y LIMITACIONES
+- La auditoría E91 comprueba el flujo visual y de navegación con modales simulados y APIs públicas de prueba. No ejecuta consultas a Supabase ni escrituras reales.
+- Las auditorías E48/E51/E61 y las restantes son regresiones automatizadas locales; no equivalen a una prueba integral contra la cuenta productiva.
+- Antes de dar por validado el recorrido en producción, realizar el checklist manual E91 con datos de prueba, una semana distinta de la actual, desde celular y computadora.
+- La incidencia preexistente E87-F01 de concurrencia al cambiar de cuenta en el controlador compartido permanece fuera del alcance y no se modifica en esta entrega.
+
+PUBLICACIÓN
+Actualizar en GitHub estos tres archivos:
+1. index.html
+2. css/167-nutrition-kitchen-workflow-e91.css
+3. js/104-nutrition-kitchen-workflow-e91.js
+
+No ejecutar SQL para E87.11. No modificar variables, tablas ni políticas de Supabase.

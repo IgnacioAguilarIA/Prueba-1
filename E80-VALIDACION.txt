@@ -1,0 +1,53 @@
+AgendaFICH E80 — Informe de validación
+======================================
+
+Base: E79
+Alcance: compactación visual del Centro de gestión de alimentos y del editor de alimentos personalizados.
+
+Cambios incluidos
+-----------------
+- Nuevo CSS: css/154-nutrition-density-food-editor-e80.css
+- Nuevo JS: js/94-nutrition-density-food-editor-e80.js
+- index.html incorpora las referencias a esos dos archivos.
+- El Centro de gestión usa indicadores compactos en móvil, tarjetas más densas y detalles secundarios plegables.
+- El editor muestra primero identidad y valores nutricionales principales. Porciones, preparación, equivalencias y otros metadatos quedan en una sección expandible.
+- Al editar, la sección opcional se abre automáticamente cuando encuentra valores existentes que merecen revisión.
+- La reorganización mueve nodos ya existentes; conserva IDs, valores, validaciones y listeners.
+- No se implementan escrituras ni cambios de persistencia desde E80.
+
+Pruebas principales
+-------------------
+- Suite Node: 386/386 aprobadas.
+- Auditoría E80 en Chromium: 36/36 aprobadas.
+- E79 Centro de gestión: 19/19 aprobadas.
+- E68 calidad de catálogo/formulario: 112/112 aprobadas.
+- E67 simplificación de alta: 96/96 aprobadas.
+- E77 herramientas secundarias: 66/66 aprobadas.
+- E76 integración visual Alimentación: 50/50 aprobadas.
+- E71 estados y feedback: 80/80 aprobadas.
+- E73 tokens: 40/40 aprobadas.
+- E74 componentes: 65/65 aprobadas.
+- E75 paneles/navegación: 74/74 aprobadas.
+- E53 calidad de recetas: 7/7 aprobadas.
+- E54 calidad nutricional: 10/10 aprobadas.
+- E55 banco de alimentos: 12/12 aprobadas.
+- E56 verificación nutricional: 13/13 aprobadas.
+- E57 transcripción de etiquetas: 15/15 aprobadas.
+- E58 historial de calidad de alimentos: 11/11 aprobadas.
+- E59 historial de calidad de alimentos: 11/11 aprobadas.
+- E6: 7 viewports y diálogos, sin desbordamientos.
+- E10: 14/14 combinaciones de tema/vista.
+- Sintaxis JavaScript: todos los módulos pasan node --check.
+
+Integridad y alcance
+--------------------
+- Los 278 archivos protegidos de E72 verifican con E72-PROTEGIDOS.sha256.
+- La comparación de E79-INTEGRIDAD.sha256 muestra dos diferencias intencionales: README.md (documentación de la versión actual) e index.html (referencias a los dos recursos nuevos). Los artefactos de auditorías históricas que se regeneraron durante las pruebas se restauraron desde E79.
+- Se agregan exactamente un archivo JavaScript y una hoja CSS; los módulos JS, CSS y SQL preexistentes permanecen idénticos.
+- Conteo actual: 94 archivos JS, 154 CSS y 41 SQL.
+- No se modifican SQL, políticas RLS, tablas, consultas, sincronización ni archivos de Entrenamiento.
+- No se requiere ejecutar migraciones SQL.
+
+Límites
+-------
+Las auditorías de navegador usan Chromium, datos ficticios y proveedores de prueba. No certifican la instancia real de Supabase, las políticas RLS de producción ni la sincronización entre dispositivos. La aplicación debe probarse en la instalación conectada antes de dar esos puntos por verificados.

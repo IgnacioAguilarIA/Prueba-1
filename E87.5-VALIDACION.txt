@@ -1,0 +1,47 @@
+AgendaFICH E87.5 — Etapa 2: panel principal compacto de Alimentación
+
+CAMBIO REALIZADO
+- Se cierra «Más herramientas» al iniciar la sección en todos los tamaños de pantalla.
+- El contenido de «Más herramientas» y el acceso directo a la última herramienta no ocupan espacio mientras el desplegable permanece cerrado.
+- Los detalles completos de cada comida (alimentos, notas y nutrientes) comienzan plegados en el modo «Adaptable» y «Compacta».
+- El resumen breve de la tarjeta y las calorías se conservan; la lista completa de alimentos y los metadatos permanecen dentro del desplegable.
+- El usuario puede abrir/cerrar ambos desplegables manualmente.
+- La preferencia explícita «Completa» sigue abriendo los detalles de las comidas. Se conservan las preferencias locales por cuenta y el estado manual de tarjetas existentes.
+- Las comidas agregadas dinámicamente reciben el modo de vista vigente sin cambiar las tarjetas anteriores.
+- Cambiar el ancho de la ventana no vuelve a abrir automáticamente «Más herramientas».
+- El contenido cerrado usa display:none dentro de #nutritionPanel, por lo que no deja espacio vacío.
+
+AISLAMIENTO
+- Nuevo módulo: js/100-nutrition-dashboard-compact-e87-5.js.
+- Nueva capa CSS: css/162-nutrition-dashboard-compact-e87-5.css.
+- Los módulos compartidos js/68-nutrition-guided-layout-e13.js, js/70-nutrition-task-hub-e15.js y js/73-nutrition-view-preferences-e18.js se restauraron exactamente a sus versiones de E87.4.
+- No se modificó ningún archivo de Entrenamiento.
+- No se modificó SQL, Supabase, tablas, políticas ni datos nutricionales.
+
+VALIDACIÓN EJECUTADA
+- Suite Node completa: 449/449 pruebas aprobadas.
+- Sintaxis JavaScript: 100/100 archivos válidos.
+- Archivos protegidos: 278/278 hashes coincidentes con E87.4.
+- Auditoría E13: 4 tamaños de pantalla, sin desbordamiento y con «Más herramientas» cerrado.
+- Auditoría E15: móvil, tablet y escritorio; herramientas y detalles empiezan cerrados; controles continúan abriendo; se verifica redimensionamiento y agrupación de herramientas nuevas.
+- Auditoría E18: 8 combinaciones de viewport/tema; modo «Completa», persistencia por cuenta y acceso a última herramienta.
+- Auditoría E64: 24 comprobaciones de apertura/cierre y ausencia de espacio residual.
+- Auditoría E69: 32 comprobaciones de alternancia manual, actualizaciones y tarjetas dinámicas.
+- Auditoría E68: 112 comprobaciones de vista previa, detalles y calidad del catálogo.
+- Auditorías E16 y E17: 8 comprobaciones cada una.
+- Regresión de E87.4: 60/60 comprobaciones visuales del acceso rápido.
+- Referencias locales del HTML: 262 verificadas, 0 ausentes.
+
+ALCANCE Y LIMITACIONES
+- Las auditorías de navegador usan Chromium y datos simulados para los recorridos de pantalla; no sustituyen una prueba real con la sesión del usuario, dos dispositivos o Supabase productivo.
+- No se ejecutaron migraciones SQL ni se modificó la base de datos.
+- La integridad de los archivos protegidos confirma que Entrenamiento no fue editado; las pruebas no constituyen una prueba manual de todos los recorridos de Entrenamiento.
+
+ARCHIVOS NUEVOS PRINCIPALES
+- css/162-nutrition-dashboard-compact-e87-5.css
+- js/100-nutrition-dashboard-compact-e87-5.js
+- tests/nutrition-dashboard-compact-e87-5.test.cjs
+- E87.5-PROTEGIDOS.sha256
+- E87.5-INTEGRIDAD.sha256
+- E87.5-VALIDACION.txt
+- tests/artifacts/e87.5/ (capturas de referencia)
