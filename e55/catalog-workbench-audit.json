@@ -1,0 +1,185 @@
+{
+  "checks": [
+    {
+      "name": "workbench opens inside existing quality report with all foods visible",
+      "passed": true,
+      "result": "Mostrando 4 de 4 coincidencia(s), de 4 alimento(s) cargado(s). La auditoría y los CSV incluyen todos los alimentos, independientemente de estos filtros."
+    },
+    {
+      "name": "search filters by food name immediately",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "incomplete filter shows only entries with missing nutritional data",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "unverified filter excludes entries already marked user-verified, even if they have separate alerts",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "attention queue includes unverified and verified entries with audit errors, but not clean verified item",
+      "passed": true,
+      "result": [
+        "Producto raro\nMarca X · Etiqueta del envase\nRevisado por vos contra la etiqueta · Revisado: 2026-10-20 · 1 alerta(s) orientativa(s)\nHistorial\nEditar alimento\nTranscribir etiqueta\nVerificado anteriormente · corregir alertas",
+        "Avena\nA granel · Carga manual\nFaltan nutrientes en la fuente · Faltan: grasas · 1 alerta(s) orientativa(s)\nHistorial\nEditar alimento\nTranscribir etiqueta\nCompletar datos antes de verificar",
+        "Yogur natural\nLácteos del Sur · Carga manual\nCarga manual sin verificación registrada · Sin alertas de reglas\nHistorial\nEditar alimento\nTranscribir etiqueta\nRevisar y confirmar etiqueta"
+      ]
+    },
+    {
+      "name": "alert filter prioritizes errors ahead of warnings",
+      "passed": true,
+      "result": [
+        "Producto raro\nMarca X · Etiqueta del envase\nRevisado por vos contra la etiqueta · Revisado: 2026-10-20 · 1 alerta(s) orientativa(s)\nHistorial\nEditar alimento\nTranscribir etiqueta\nVerificado anteriormente · corregir alertas",
+        "Avena\nA granel · Carga manual\nFaltan nutrientes en la fuente · Faltan: grasas · 1 alerta(s) orientativa(s)\nHistorial\nEditar alimento\nTranscribir etiqueta\nCompletar datos antes de verificar"
+      ]
+    },
+    {
+      "name": "alphabetic sort is predictable",
+      "passed": true,
+      "result": [
+        "Avena",
+        "Harina integral",
+        "Producto raro",
+        "Yogur natural"
+      ]
+    },
+    {
+      "name": "account switch during quick-edit lookup keeps report open and does not open editor",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "edit shortcut reloads the exact account-owned food before opening the editor",
+      "passed": true,
+      "result": {
+        "id": "hf-3",
+        "userFoodId": "hf-3",
+        "name": "Avena",
+        "brand": "A granel",
+        "source": "Mis alimentos",
+        "sourceType": "user_food",
+        "recordSource": "manual",
+        "externalId": "hf-3",
+        "fingerprint": "fp-hf-3",
+        "unit": "g",
+        "preparationState": "unspecified",
+        "densityGPerMl": null,
+        "gramsPerUnit": null,
+        "gramsPerPortion": null,
+        "servingQuantity": 100,
+        "servingSize": "Porción habitual",
+        "calories": 380,
+        "protein": 13,
+        "carbs": 68,
+        "fat": null,
+        "fiber": 10,
+        "nutritionQualityStatus": "incomplete",
+        "nutritionMissing": [
+          "grasas"
+        ],
+        "nutritionVerifiedAt": null,
+        "isGeneric": false
+      }
+    },
+    {
+      "name": "edit lookup scopes to the active account",
+      "passed": true,
+      "result": [
+        "user-a",
+        "user-a"
+      ]
+    },
+    {
+      "name": "responsive layout avoids document horizontal overflow at six breakpoints",
+      "passed": true,
+      "result": [
+        {
+          "w": 320,
+          "doc": 320,
+          "dlg": 318,
+          "client": 318
+        },
+        {
+          "w": 360,
+          "doc": 360,
+          "dlg": 358,
+          "client": 358
+        },
+        {
+          "w": 390,
+          "doc": 390,
+          "dlg": 388,
+          "client": 388
+        },
+        {
+          "w": 768,
+          "doc": 768,
+          "dlg": 734,
+          "client": 734
+        },
+        {
+          "w": 1024,
+          "doc": 1024,
+          "dlg": 898,
+          "client": 898
+        },
+        {
+          "w": 1440,
+          "doc": 1440,
+          "dlg": 898,
+          "client": 898
+        }
+      ]
+    },
+    {
+      "name": "filters and edit buttons remain reachable on mobile",
+      "passed": true,
+      "result": null
+    }
+  ],
+  "passed": 12,
+  "total": 12,
+  "failures": [],
+  "widths": [
+    {
+      "w": 320,
+      "doc": 320,
+      "dlg": 318,
+      "client": 318
+    },
+    {
+      "w": 360,
+      "doc": 360,
+      "dlg": 358,
+      "client": 358
+    },
+    {
+      "w": 390,
+      "doc": 390,
+      "dlg": 388,
+      "client": 388
+    },
+    {
+      "w": 768,
+      "doc": 768,
+      "dlg": 734,
+      "client": 734
+    },
+    {
+      "w": 1024,
+      "doc": 1024,
+      "dlg": 898,
+      "client": 898
+    },
+    {
+      "w": 1440,
+      "doc": 1440,
+      "dlg": 898,
+      "client": 898
+    }
+  ]
+}

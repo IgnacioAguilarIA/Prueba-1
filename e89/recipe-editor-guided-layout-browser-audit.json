@@ -1,0 +1,98 @@
+{
+  "stage": "E89",
+  "checks": [
+    {
+      "name": "mobile new recipe editor prioritizes name, servings and ingredients; optional fields folded",
+      "passed": true,
+      "result": {
+        "detailsCollapsed": true,
+        "modalScrollTop": 0,
+        "nameBox": {
+          "x": 24,
+          "y": 315.5,
+          "width": 342,
+          "height": 21
+        },
+        "name": 1,
+        "servings": 2,
+        "workspace": 3,
+        "quality": 4,
+        "optional": 5,
+        "status": 6,
+        "optionalFields": true,
+        "allFieldsRemainInForm": true
+      }
+    },
+    {
+      "name": "E84 hint, E85 personal foods and result list remain integrated",
+      "passed": true,
+      "result": {
+        "hintInsideSearch": true,
+        "quickFoodsInsideSearch": true,
+        "resultsInsideSearch": true
+      }
+    },
+    {
+      "name": "optional recipe fields retain their original values and draft bridge",
+      "passed": true,
+      "result": {
+        "notes": "Dejar reposar cinco minutos",
+        "instructions": [
+          "Mezclar",
+          "Servir"
+        ],
+        "prep": "7",
+        "count": 1
+      }
+    },
+    {
+      "name": "search and add ingredient still updates the selected ingredients list",
+      "passed": true,
+      "result": {
+        "ingredientEditor": "Avena\nNatural · Crudo · energía: 380 kcal · proteínas: 13 g · carbohidratos: 68 g · grasas: 7 g / 100 g\nCantidad (g)\nQuitar\nBanana\nCrudo · energía: 89 kcal · proteínas: 1.1 g · carbohidratos: 22.8 g · grasas: 0.3 g / 100 g\nCantidad (g)\nQuitar",
+        "draftCount": 2
+      }
+    },
+    {
+      "name": "mobile recipe modal fits the viewport without horizontal overflow",
+      "passed": true,
+      "result": {
+        "x": 8,
+        "y": 40.640625,
+        "width": 374,
+        "height": 795.359375
+      }
+    },
+    {
+      "name": "reorganized editor still saves through the existing E88 idempotent path",
+      "passed": true,
+      "result": {
+        "calls": 1,
+        "operationKey": "101e43b1-1f53-4cbe-915d-c04c4cf855f8",
+        "name": "Receta de prueba E89",
+        "ingredients": 2,
+        "notes": "Dejar reposar cinco minutos"
+      }
+    },
+    {
+      "name": "desktop keeps optional recipe fields open",
+      "passed": true,
+      "result": {
+        "detailsOpen": true
+      }
+    },
+    {
+      "name": "mobile edit keeps existing optional recipe data visible",
+      "passed": true,
+      "result": {
+        "detailsOpen": true,
+        "notes": "Usar leche fría",
+        "instructions": "Mezclar los ingredientes\nServir",
+        "finished": "250"
+      }
+    }
+  ],
+  "passed": 8,
+  "total": 8,
+  "failures": []
+}

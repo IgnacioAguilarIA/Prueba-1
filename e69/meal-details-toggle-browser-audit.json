@@ -1,0 +1,211 @@
+{
+  "audit": "E69 meal-details manual-toggle regression",
+  "passed": true,
+  "total": 32,
+  "passed_count": 32,
+  "viewports": [
+    "390-mobile",
+    "611-user-width",
+    "768-tablet",
+    "1366-desktop"
+  ],
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "checks": [
+    {
+      "viewport": "390-mobile",
+      "theme": "light",
+      "check": "manual-state-survives-card-update",
+      "passed": true
+    },
+    {
+      "viewport": "390-mobile",
+      "theme": "light",
+      "check": "second-toggle-works",
+      "passed": true
+    },
+    {
+      "viewport": "390-mobile",
+      "theme": "light",
+      "check": "explicit-preference-can-override",
+      "passed": true
+    },
+    {
+      "viewport": "390-mobile",
+      "theme": "light",
+      "check": "dynamic-card-keeps-manual-state",
+      "passed": true
+    },
+    {
+      "viewport": "390-mobile",
+      "theme": "dark",
+      "check": "manual-state-survives-card-update",
+      "passed": true
+    },
+    {
+      "viewport": "390-mobile",
+      "theme": "dark",
+      "check": "second-toggle-works",
+      "passed": true
+    },
+    {
+      "viewport": "390-mobile",
+      "theme": "dark",
+      "check": "explicit-preference-can-override",
+      "passed": true
+    },
+    {
+      "viewport": "390-mobile",
+      "theme": "dark",
+      "check": "dynamic-card-keeps-manual-state",
+      "passed": true
+    },
+    {
+      "viewport": "611-user-width",
+      "theme": "light",
+      "check": "manual-state-survives-card-update",
+      "passed": true
+    },
+    {
+      "viewport": "611-user-width",
+      "theme": "light",
+      "check": "second-toggle-works",
+      "passed": true
+    },
+    {
+      "viewport": "611-user-width",
+      "theme": "light",
+      "check": "explicit-preference-can-override",
+      "passed": true
+    },
+    {
+      "viewport": "611-user-width",
+      "theme": "light",
+      "check": "dynamic-card-keeps-manual-state",
+      "passed": true
+    },
+    {
+      "viewport": "611-user-width",
+      "theme": "dark",
+      "check": "manual-state-survives-card-update",
+      "passed": true
+    },
+    {
+      "viewport": "611-user-width",
+      "theme": "dark",
+      "check": "second-toggle-works",
+      "passed": true
+    },
+    {
+      "viewport": "611-user-width",
+      "theme": "dark",
+      "check": "explicit-preference-can-override",
+      "passed": true
+    },
+    {
+      "viewport": "611-user-width",
+      "theme": "dark",
+      "check": "dynamic-card-keeps-manual-state",
+      "passed": true
+    },
+    {
+      "viewport": "768-tablet",
+      "theme": "light",
+      "check": "manual-state-survives-card-update",
+      "passed": true
+    },
+    {
+      "viewport": "768-tablet",
+      "theme": "light",
+      "check": "second-toggle-works",
+      "passed": true
+    },
+    {
+      "viewport": "768-tablet",
+      "theme": "light",
+      "check": "explicit-preference-can-override",
+      "passed": true
+    },
+    {
+      "viewport": "768-tablet",
+      "theme": "light",
+      "check": "dynamic-card-keeps-manual-state",
+      "passed": true
+    },
+    {
+      "viewport": "768-tablet",
+      "theme": "dark",
+      "check": "manual-state-survives-card-update",
+      "passed": true
+    },
+    {
+      "viewport": "768-tablet",
+      "theme": "dark",
+      "check": "second-toggle-works",
+      "passed": true
+    },
+    {
+      "viewport": "768-tablet",
+      "theme": "dark",
+      "check": "explicit-preference-can-override",
+      "passed": true
+    },
+    {
+      "viewport": "768-tablet",
+      "theme": "dark",
+      "check": "dynamic-card-keeps-manual-state",
+      "passed": true
+    },
+    {
+      "viewport": "1366-desktop",
+      "theme": "light",
+      "check": "manual-state-survives-card-update",
+      "passed": true
+    },
+    {
+      "viewport": "1366-desktop",
+      "theme": "light",
+      "check": "second-toggle-works",
+      "passed": true
+    },
+    {
+      "viewport": "1366-desktop",
+      "theme": "light",
+      "check": "explicit-preference-can-override",
+      "passed": true
+    },
+    {
+      "viewport": "1366-desktop",
+      "theme": "light",
+      "check": "dynamic-card-keeps-manual-state",
+      "passed": true
+    },
+    {
+      "viewport": "1366-desktop",
+      "theme": "dark",
+      "check": "manual-state-survives-card-update",
+      "passed": true
+    },
+    {
+      "viewport": "1366-desktop",
+      "theme": "dark",
+      "check": "second-toggle-works",
+      "passed": true
+    },
+    {
+      "viewport": "1366-desktop",
+      "theme": "dark",
+      "check": "explicit-preference-can-override",
+      "passed": true
+    },
+    {
+      "viewport": "1366-desktop",
+      "theme": "dark",
+      "check": "dynamic-card-keeps-manual-state",
+      "passed": true
+    }
+  ],
+  "failures": []
+}

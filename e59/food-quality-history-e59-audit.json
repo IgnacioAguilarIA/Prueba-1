@@ -1,0 +1,137 @@
+{
+  "checks": [
+    {
+      "name": "first page loads 100 newest audit events and offers next page",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "second cursor page appends older events without duplicates",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "last page loads remaining events and stops pagination",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "cursor queries use stable date/id cursor and preserve account scope",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "date filter is applied server-side using inclusive local calendar dates",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "date-filtered page does not claim more pages when fewer than 100 match",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "reversed date range shows actionable error without querying",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "CSV exports filtered visible records with formula-injection protection",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "CSV scopes to visible filtered events rather than pretending to export all history",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "history controls have no horizontal page overflow at six widths",
+      "passed": true,
+      "result": [
+        {
+          "width": 320,
+          "doc": 320,
+          "dialog": 306,
+          "client": 306
+        },
+        {
+          "width": 360,
+          "doc": 360,
+          "dialog": 346,
+          "client": 346
+        },
+        {
+          "width": 390,
+          "doc": 390,
+          "dialog": 376,
+          "client": 376
+        },
+        {
+          "width": 768,
+          "doc": 768,
+          "dialog": 742,
+          "client": 742
+        },
+        {
+          "width": 1024,
+          "doc": 1024,
+          "dialog": 978,
+          "client": 978
+        },
+        {
+          "width": 1440,
+          "doc": 1440,
+          "dialog": 978,
+          "client": 978
+        }
+      ]
+    },
+    {
+      "name": "account switch while loading older page clears previous results",
+      "passed": true,
+      "result": null
+    }
+  ],
+  "passed": 11,
+  "total": 11,
+  "failures": [],
+  "widths": [
+    {
+      "width": 320,
+      "doc": 320,
+      "dialog": 306,
+      "client": 306
+    },
+    {
+      "width": 360,
+      "doc": 360,
+      "dialog": 346,
+      "client": 346
+    },
+    {
+      "width": 390,
+      "doc": 390,
+      "dialog": 376,
+      "client": 376
+    },
+    {
+      "width": 768,
+      "doc": 768,
+      "dialog": 742,
+      "client": 742
+    },
+    {
+      "width": 1024,
+      "doc": 1024,
+      "dialog": 978,
+      "client": 978
+    },
+    {
+      "width": 1440,
+      "doc": 1440,
+      "dialog": 978,
+      "client": 978
+    }
+  ]
+}

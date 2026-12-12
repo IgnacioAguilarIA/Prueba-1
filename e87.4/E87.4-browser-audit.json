@@ -1,0 +1,309 @@
+{
+  "stage": "AgendaFICH E87.4 — quick access visual audit",
+  "method": "Browser fixture with the actual quick-access markup and actual project CSS layers in load order; not a live Supabase or end-to-end session test.",
+  "passed": 60,
+  "total": 60,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "light 320px: título y descripción se muestran separados",
+      "passed": true,
+      "detail": "{\"title\": {\"x\": 46, \"y\": 297.25, \"width\": 104.921875, \"height\": 17.0625, \"bottom\": 314.3125, \"right\": 150.921875}, \"description\": {\"x\": 46, \"y\": 319.3125, \"width\": 201.015625, \"height\": 16.6875, \"bottom\": 336, \"right\": 247.015625}}"
+    },
+    {
+      "name": "light 320px: pestañas mantienen separación de 8px y no se superponen",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "light 320px: tamaño táctil suficiente y distribución responsiva",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "light 320px: no hay desbordamiento horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "light 320px: el estado activo se distingue del inactivo",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "light 360px: título y descripción se muestran separados",
+      "passed": true,
+      "detail": "{\"title\": {\"x\": 46, \"y\": 304, \"width\": 104.921875, \"height\": 17.0625, \"bottom\": 321.0625, \"right\": 150.921875}, \"description\": {\"x\": 46, \"y\": 326.0625, \"width\": 201.015625, \"height\": 16.6875, \"bottom\": 342.75, \"right\": 247.015625}}"
+    },
+    {
+      "name": "light 360px: pestañas mantienen separación de 8px y no se superponen",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "light 360px: tamaño táctil suficiente y distribución responsiva",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "light 360px: no hay desbordamiento horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "light 360px: el estado activo se distingue del inactivo",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "light 390px: título y descripción se muestran separados",
+      "passed": true,
+      "detail": "{\"title\": {\"x\": 49, \"y\": 310.65625, \"width\": 104.921875, \"height\": 17.0625, \"bottom\": 327.71875, \"right\": 153.921875}, \"description\": {\"x\": 49, \"y\": 332.71875, \"width\": 201.015625, \"height\": 16.6875, \"bottom\": 349.40625, \"right\": 250.015625}}"
+    },
+    {
+      "name": "light 390px: pestañas mantienen separación de 8px y no se superponen",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "light 390px: tamaño táctil suficiente y distribución responsiva",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "light 390px: no hay desbordamiento horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "light 390px: el estado activo se distingue del inactivo",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "light 600px: título y descripción se muestran separados",
+      "passed": true,
+      "detail": "{\"title\": {\"x\": 49, \"y\": 325.5625, \"width\": 104.921875, \"height\": 17.0625, \"bottom\": 342.625, \"right\": 153.921875}, \"description\": {\"x\": 49, \"y\": 347.625, \"width\": 201.015625, \"height\": 16.6875, \"bottom\": 364.3125, \"right\": 250.015625}}"
+    },
+    {
+      "name": "light 600px: pestañas mantienen separación de 8px y no se superponen",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "light 600px: tamaño táctil suficiente y distribución responsiva",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "light 600px: no hay desbordamiento horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "light 600px: el estado activo se distingue del inactivo",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "light 768px: título y descripción se muestran separados",
+      "passed": true,
+      "detail": "{\"title\": {\"x\": 50.890625, \"y\": 357.9375, \"width\": 104.921875, \"height\": 17.0625, \"bottom\": 375, \"right\": 155.8125}, \"description\": {\"x\": 50.890625, \"y\": 379, \"width\": 201.015625, \"height\": 16.6875, \"bottom\": 395.6875, \"right\": 251.90625}}"
+    },
+    {
+      "name": "light 768px: pestañas mantienen separación de 8px y no se superponen",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "light 768px: tamaño táctil suficiente y distribución responsiva",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "light 768px: no hay desbordamiento horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "light 768px: el estado activo se distingue del inactivo",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "light 1366px: título y descripción se muestran separados",
+      "passed": true,
+      "detail": "{\"title\": {\"x\": 315, \"y\": 357.9375, \"width\": 104.921875, \"height\": 17.0625, \"bottom\": 375, \"right\": 419.921875}, \"description\": {\"x\": 315, \"y\": 379, \"width\": 201.015625, \"height\": 16.6875, \"bottom\": 395.6875, \"right\": 516.015625}}"
+    },
+    {
+      "name": "light 1366px: pestañas mantienen separación de 8px y no se superponen",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "light 1366px: tamaño táctil suficiente y distribución responsiva",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "light 1366px: no hay desbordamiento horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "light 1366px: el estado activo se distingue del inactivo",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 320px: título y descripción se muestran separados",
+      "passed": true,
+      "detail": "{\"title\": {\"x\": 46, \"y\": 297.25, \"width\": 104.921875, \"height\": 17.0625, \"bottom\": 314.3125, \"right\": 150.921875}, \"description\": {\"x\": 46, \"y\": 319.3125, \"width\": 201.015625, \"height\": 16.6875, \"bottom\": 336, \"right\": 247.015625}}"
+    },
+    {
+      "name": "dark 320px: pestañas mantienen separación de 8px y no se superponen",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 320px: tamaño táctil suficiente y distribución responsiva",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 320px: no hay desbordamiento horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 320px: el estado activo se distingue del inactivo",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 360px: título y descripción se muestran separados",
+      "passed": true,
+      "detail": "{\"title\": {\"x\": 46, \"y\": 304, \"width\": 104.921875, \"height\": 17.0625, \"bottom\": 321.0625, \"right\": 150.921875}, \"description\": {\"x\": 46, \"y\": 326.0625, \"width\": 201.015625, \"height\": 16.6875, \"bottom\": 342.75, \"right\": 247.015625}}"
+    },
+    {
+      "name": "dark 360px: pestañas mantienen separación de 8px y no se superponen",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 360px: tamaño táctil suficiente y distribución responsiva",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 360px: no hay desbordamiento horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 360px: el estado activo se distingue del inactivo",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 390px: título y descripción se muestran separados",
+      "passed": true,
+      "detail": "{\"title\": {\"x\": 49, \"y\": 310.65625, \"width\": 104.921875, \"height\": 17.0625, \"bottom\": 327.71875, \"right\": 153.921875}, \"description\": {\"x\": 49, \"y\": 332.71875, \"width\": 201.015625, \"height\": 16.6875, \"bottom\": 349.40625, \"right\": 250.015625}}"
+    },
+    {
+      "name": "dark 390px: pestañas mantienen separación de 8px y no se superponen",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 390px: tamaño táctil suficiente y distribución responsiva",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 390px: no hay desbordamiento horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 390px: el estado activo se distingue del inactivo",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 600px: título y descripción se muestran separados",
+      "passed": true,
+      "detail": "{\"title\": {\"x\": 49, \"y\": 325.5625, \"width\": 104.921875, \"height\": 17.0625, \"bottom\": 342.625, \"right\": 153.921875}, \"description\": {\"x\": 49, \"y\": 347.625, \"width\": 201.015625, \"height\": 16.6875, \"bottom\": 364.3125, \"right\": 250.015625}}"
+    },
+    {
+      "name": "dark 600px: pestañas mantienen separación de 8px y no se superponen",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 600px: tamaño táctil suficiente y distribución responsiva",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 600px: no hay desbordamiento horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 600px: el estado activo se distingue del inactivo",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 768px: título y descripción se muestran separados",
+      "passed": true,
+      "detail": "{\"title\": {\"x\": 50.890625, \"y\": 357.9375, \"width\": 104.921875, \"height\": 17.0625, \"bottom\": 375, \"right\": 155.8125}, \"description\": {\"x\": 50.890625, \"y\": 379, \"width\": 201.015625, \"height\": 16.6875, \"bottom\": 395.6875, \"right\": 251.90625}}"
+    },
+    {
+      "name": "dark 768px: pestañas mantienen separación de 8px y no se superponen",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 768px: tamaño táctil suficiente y distribución responsiva",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 768px: no hay desbordamiento horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 768px: el estado activo se distingue del inactivo",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 1366px: título y descripción se muestran separados",
+      "passed": true,
+      "detail": "{\"title\": {\"x\": 315, \"y\": 357.9375, \"width\": 104.921875, \"height\": 17.0625, \"bottom\": 375, \"right\": 419.921875}, \"description\": {\"x\": 315, \"y\": 379, \"width\": 201.015625, \"height\": 16.6875, \"bottom\": 395.6875, \"right\": 516.015625}}"
+    },
+    {
+      "name": "dark 1366px: pestañas mantienen separación de 8px y no se superponen",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 1366px: tamaño táctil suficiente y distribución responsiva",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 1366px: no hay desbordamiento horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 1366px: el estado activo se distingue del inactivo",
+      "passed": true,
+      "detail": ""
+    }
+  ]
+}

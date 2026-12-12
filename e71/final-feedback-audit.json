@@ -1,0 +1,408 @@
+{
+  "stage": "E71 final feedback polish",
+  "passed": 80,
+  "total": 80,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "dark 320px: los seis estados se identifican correctamente",
+      "passed": true,
+      "detail": "[\"success\", \"error\", \"empty\", \"warning\", \"neutral\", \"loading\"]"
+    },
+    {
+      "name": "dark 320px: roles y anuncios accesibles están presentes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 320px: carga expone aria-busy y el estado deja de estar bloqueado al cambiar",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 320px: no modifica textos ni elementos ajenos",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 320px: se aplican colores de estado y spinner en carga",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 320px: el texto de feedback mantiene contraste de lectura",
+      "passed": true,
+      "detail": "[\"rgb(219, 228, 240)\", \"rgb(219, 228, 240)\", \"rgb(219, 228, 240)\", \"rgb(219, 228, 240)\", \"rgb(219, 228, 240)\", \"rgb(219, 228, 240)\"]"
+    },
+    {
+      "name": "dark 320px: no hay desbordamiento horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 320px: el feedback se actualiza de carga a éxito",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 320px: el feedback dinámico reconoce un error posterior",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 320px: el feedback vacío vuelve a estado neutral y sin aria-busy",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 390px: los seis estados se identifican correctamente",
+      "passed": true,
+      "detail": "[\"success\", \"error\", \"empty\", \"warning\", \"neutral\", \"loading\"]"
+    },
+    {
+      "name": "dark 390px: roles y anuncios accesibles están presentes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 390px: carga expone aria-busy y el estado deja de estar bloqueado al cambiar",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 390px: no modifica textos ni elementos ajenos",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 390px: se aplican colores de estado y spinner en carga",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 390px: el texto de feedback mantiene contraste de lectura",
+      "passed": true,
+      "detail": "[\"rgb(219, 228, 240)\", \"rgb(219, 228, 240)\", \"rgb(219, 228, 240)\", \"rgb(219, 228, 240)\", \"rgb(219, 228, 240)\", \"rgb(219, 228, 240)\"]"
+    },
+    {
+      "name": "dark 390px: no hay desbordamiento horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 390px: el feedback se actualiza de carga a éxito",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 390px: el feedback dinámico reconoce un error posterior",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 390px: el feedback vacío vuelve a estado neutral y sin aria-busy",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 768px: los seis estados se identifican correctamente",
+      "passed": true,
+      "detail": "[\"success\", \"error\", \"empty\", \"warning\", \"neutral\", \"loading\"]"
+    },
+    {
+      "name": "dark 768px: roles y anuncios accesibles están presentes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 768px: carga expone aria-busy y el estado deja de estar bloqueado al cambiar",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 768px: no modifica textos ni elementos ajenos",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 768px: se aplican colores de estado y spinner en carga",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 768px: el texto de feedback mantiene contraste de lectura",
+      "passed": true,
+      "detail": "[\"rgb(219, 228, 240)\", \"rgb(219, 228, 240)\", \"rgb(219, 228, 240)\", \"rgb(219, 228, 240)\", \"rgb(219, 228, 240)\", \"rgb(219, 228, 240)\"]"
+    },
+    {
+      "name": "dark 768px: no hay desbordamiento horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 768px: el feedback se actualiza de carga a éxito",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 768px: el feedback dinámico reconoce un error posterior",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 768px: el feedback vacío vuelve a estado neutral y sin aria-busy",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 1366px: los seis estados se identifican correctamente",
+      "passed": true,
+      "detail": "[\"success\", \"error\", \"empty\", \"warning\", \"neutral\", \"loading\"]"
+    },
+    {
+      "name": "dark 1366px: roles y anuncios accesibles están presentes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 1366px: carga expone aria-busy y el estado deja de estar bloqueado al cambiar",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 1366px: no modifica textos ni elementos ajenos",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 1366px: se aplican colores de estado y spinner en carga",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 1366px: el texto de feedback mantiene contraste de lectura",
+      "passed": true,
+      "detail": "[\"rgb(219, 228, 240)\", \"rgb(219, 228, 240)\", \"rgb(219, 228, 240)\", \"rgb(219, 228, 240)\", \"rgb(219, 228, 240)\", \"rgb(219, 228, 240)\"]"
+    },
+    {
+      "name": "dark 1366px: no hay desbordamiento horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 1366px: el feedback se actualiza de carga a éxito",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 1366px: el feedback dinámico reconoce un error posterior",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 1366px: el feedback vacío vuelve a estado neutral y sin aria-busy",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "light 320px: los seis estados se identifican correctamente",
+      "passed": true,
+      "detail": "[\"success\", \"error\", \"empty\", \"warning\", \"neutral\", \"loading\"]"
+    },
+    {
+      "name": "light 320px: roles y anuncios accesibles están presentes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "light 320px: carga expone aria-busy y el estado deja de estar bloqueado al cambiar",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "light 320px: no modifica textos ni elementos ajenos",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "light 320px: se aplican colores de estado y spinner en carga",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "light 320px: el texto de feedback mantiene contraste de lectura",
+      "passed": true,
+      "detail": "[\"rgb(22, 101, 52)\", \"rgb(159, 18, 57)\", \"rgb(82, 97, 118)\", \"rgb(146, 64, 14)\", \"rgb(82, 97, 118)\", \"rgb(30, 64, 175)\"]"
+    },
+    {
+      "name": "light 320px: no hay desbordamiento horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "light 320px: el feedback se actualiza de carga a éxito",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "light 320px: el feedback dinámico reconoce un error posterior",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "light 320px: el feedback vacío vuelve a estado neutral y sin aria-busy",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "light 390px: los seis estados se identifican correctamente",
+      "passed": true,
+      "detail": "[\"success\", \"error\", \"empty\", \"warning\", \"neutral\", \"loading\"]"
+    },
+    {
+      "name": "light 390px: roles y anuncios accesibles están presentes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "light 390px: carga expone aria-busy y el estado deja de estar bloqueado al cambiar",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "light 390px: no modifica textos ni elementos ajenos",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "light 390px: se aplican colores de estado y spinner en carga",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "light 390px: el texto de feedback mantiene contraste de lectura",
+      "passed": true,
+      "detail": "[\"rgb(22, 101, 52)\", \"rgb(159, 18, 57)\", \"rgb(82, 97, 118)\", \"rgb(146, 64, 14)\", \"rgb(82, 97, 118)\", \"rgb(30, 64, 175)\"]"
+    },
+    {
+      "name": "light 390px: no hay desbordamiento horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "light 390px: el feedback se actualiza de carga a éxito",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "light 390px: el feedback dinámico reconoce un error posterior",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "light 390px: el feedback vacío vuelve a estado neutral y sin aria-busy",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "light 768px: los seis estados se identifican correctamente",
+      "passed": true,
+      "detail": "[\"success\", \"error\", \"empty\", \"warning\", \"neutral\", \"loading\"]"
+    },
+    {
+      "name": "light 768px: roles y anuncios accesibles están presentes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "light 768px: carga expone aria-busy y el estado deja de estar bloqueado al cambiar",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "light 768px: no modifica textos ni elementos ajenos",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "light 768px: se aplican colores de estado y spinner en carga",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "light 768px: el texto de feedback mantiene contraste de lectura",
+      "passed": true,
+      "detail": "[\"rgb(22, 101, 52)\", \"rgb(159, 18, 57)\", \"rgb(82, 97, 118)\", \"rgb(146, 64, 14)\", \"rgb(82, 97, 118)\", \"rgb(30, 64, 175)\"]"
+    },
+    {
+      "name": "light 768px: no hay desbordamiento horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "light 768px: el feedback se actualiza de carga a éxito",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "light 768px: el feedback dinámico reconoce un error posterior",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "light 768px: el feedback vacío vuelve a estado neutral y sin aria-busy",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "light 1366px: los seis estados se identifican correctamente",
+      "passed": true,
+      "detail": "[\"success\", \"error\", \"empty\", \"warning\", \"neutral\", \"loading\"]"
+    },
+    {
+      "name": "light 1366px: roles y anuncios accesibles están presentes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "light 1366px: carga expone aria-busy y el estado deja de estar bloqueado al cambiar",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "light 1366px: no modifica textos ni elementos ajenos",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "light 1366px: se aplican colores de estado y spinner en carga",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "light 1366px: el texto de feedback mantiene contraste de lectura",
+      "passed": true,
+      "detail": "[\"rgb(22, 101, 52)\", \"rgb(159, 18, 57)\", \"rgb(82, 97, 118)\", \"rgb(146, 64, 14)\", \"rgb(82, 97, 118)\", \"rgb(30, 64, 175)\"]"
+    },
+    {
+      "name": "light 1366px: no hay desbordamiento horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "light 1366px: el feedback se actualiza de carga a éxito",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "light 1366px: el feedback dinámico reconoce un error posterior",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "light 1366px: el feedback vacío vuelve a estado neutral y sin aria-busy",
+      "passed": true,
+      "detail": ""
+    }
+  ]
+}

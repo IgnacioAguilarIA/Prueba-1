@@ -1,0 +1,157 @@
+{
+  "checks": [
+    {
+      "name": "each owned food offers the new label transcription action",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "transcription dialogue shows current provenance before it can be replaced",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "save remains disabled until explicit confirmation",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "new values generate a visible difference before writing",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "cancel has no write side effect",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "per-portion values convert to expected per-100-g comparison",
+      "passed": true,
+      "result": "Comparación antes de guardar\nPodrá quedar verificado por vos\nNUTRIENTE\tVALOR ACTUAL\tVALOR TRANSCRITO / 100 G\tDIFERENCIA\nCALORÍAS\t151 kcal\t150 kcal\t-0,66 %\nPROTEÍNAS\t3 g\t4 g\t+33,33 %\nCARBOHIDRATOS\t31 g\t30 g\t-3,23 %\nGRASAS\t1 g\t1 g\tSin cambio\nFIBRA\t4 g\t4 g\tSin cambio"
+    },
+    {
+      "name": "explicit transcription acknowledgement enables save",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "save corrects values, updates provenance and marks complete data user-verified",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "undisclosed nutrient remains flagged incomplete and gets no verification timestamp",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "unsafe URL is rejected before persistence",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "stale transcription is rejected without modifying the row",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "account switch prevents writing",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "dialog avoids horizontal document overflow at six viewport widths",
+      "passed": true,
+      "result": [
+        {
+          "width": 320,
+          "document": 320,
+          "dialog": 304,
+          "client": 304
+        },
+        {
+          "width": 360,
+          "document": 360,
+          "dialog": 344,
+          "client": 344
+        },
+        {
+          "width": 390,
+          "document": 390,
+          "dialog": 374,
+          "client": 374
+        },
+        {
+          "width": 768,
+          "document": 768,
+          "dialog": 738,
+          "client": 738
+        },
+        {
+          "width": 1024,
+          "document": 1024,
+          "dialog": 898,
+          "client": 898
+        },
+        {
+          "width": 1440,
+          "document": 1440,
+          "dialog": 898,
+          "client": 898
+        }
+      ]
+    },
+    {
+      "name": "keyboard-accessible labelled controls and dialog semantics",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "Escape closes only the transcription dialog and leaves the quality report open",
+      "passed": true,
+      "result": null
+    }
+  ],
+  "passed": 15,
+  "total": 15,
+  "failures": [],
+  "widths": [
+    {
+      "width": 320,
+      "document": 320,
+      "dialog": 304,
+      "client": 304
+    },
+    {
+      "width": 360,
+      "document": 360,
+      "dialog": 344,
+      "client": 344
+    },
+    {
+      "width": 390,
+      "document": 390,
+      "dialog": 374,
+      "client": 374
+    },
+    {
+      "width": 768,
+      "document": 768,
+      "dialog": 738,
+      "client": 738
+    },
+    {
+      "width": 1024,
+      "document": 1024,
+      "dialog": 898,
+      "client": 898
+    },
+    {
+      "width": 1440,
+      "document": 1440,
+      "dialog": 898,
+      "client": 898
+    }
+  ]
+}

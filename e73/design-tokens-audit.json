@@ -1,0 +1,210 @@
+{
+  "stage": "E73 design tokens",
+  "mode": "static Chromium fixture",
+  "passed": 40,
+  "total": 40,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "dark 320px: modo y superficies correctas",
+      "passed": true,
+      "detail": "{\"theme\": \"dark\", \"canvas\": \"#0f172a\", \"surface\": \"#111827\", \"text\": \"#fff\", \"primary\": \"#3b82f6\", \"success\": \"#bbf7d0\", \"warning\": \"#fde68a\", \"danger\": \"#fecaca\", \"fontToken\": \"Arial, Helvetica, sans-serif\", \"reducedMotion\": \"1ms\", \"bodyFont\": \"Arial, Helvetica, sans-serif\", \"bodyBackground\": \"linear-gradient(rgb(11, 17, 32), rgb(15, 23, 42))\", \"authBackground\": \"rgba(17, 24, 39, 0.96)\", \"inputBackground\": \"rgb(15, 23, 42)\", \"buttonBackground\": \"linear-gradient(135deg, rgb(59, 130, 246), rgb(37, 99, 235))\", \"horizontalOverflow\": false}"
+    },
+    {
+      "name": "dark 320px: tokens de texto, marca y estados disponibles",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 320px: movimiento reducido disponible",
+      "passed": true,
+      "detail": "1ms"
+    },
+    {
+      "name": "dark 320px: no hay desbordamiento horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 320px: estilos base de componentes no fueron reemplazados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 390px: modo y superficies correctas",
+      "passed": true,
+      "detail": "{\"theme\": \"dark\", \"canvas\": \"#0f172a\", \"surface\": \"#111827\", \"text\": \"#fff\", \"primary\": \"#3b82f6\", \"success\": \"#bbf7d0\", \"warning\": \"#fde68a\", \"danger\": \"#fecaca\", \"fontToken\": \"Arial, Helvetica, sans-serif\", \"reducedMotion\": \"1ms\", \"bodyFont\": \"Arial, Helvetica, sans-serif\", \"bodyBackground\": \"linear-gradient(rgb(11, 17, 32), rgb(15, 23, 42))\", \"authBackground\": \"rgba(17, 24, 39, 0.96)\", \"inputBackground\": \"rgb(15, 23, 42)\", \"buttonBackground\": \"linear-gradient(135deg, rgb(59, 130, 246), rgb(37, 99, 235))\", \"horizontalOverflow\": false}"
+    },
+    {
+      "name": "dark 390px: tokens de texto, marca y estados disponibles",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 390px: movimiento reducido disponible",
+      "passed": true,
+      "detail": "1ms"
+    },
+    {
+      "name": "dark 390px: no hay desbordamiento horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 390px: estilos base de componentes no fueron reemplazados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 768px: modo y superficies correctas",
+      "passed": true,
+      "detail": "{\"theme\": \"dark\", \"canvas\": \"#0f172a\", \"surface\": \"#111827\", \"text\": \"#fff\", \"primary\": \"#3b82f6\", \"success\": \"#bbf7d0\", \"warning\": \"#fde68a\", \"danger\": \"#fecaca\", \"fontToken\": \"Arial, Helvetica, sans-serif\", \"reducedMotion\": \"1ms\", \"bodyFont\": \"Arial, Helvetica, sans-serif\", \"bodyBackground\": \"linear-gradient(rgb(11, 17, 32), rgb(15, 23, 42))\", \"authBackground\": \"rgba(17, 24, 39, 0.96)\", \"inputBackground\": \"rgb(15, 23, 42)\", \"buttonBackground\": \"linear-gradient(135deg, rgb(59, 130, 246), rgb(37, 99, 235))\", \"horizontalOverflow\": false}"
+    },
+    {
+      "name": "dark 768px: tokens de texto, marca y estados disponibles",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 768px: movimiento reducido disponible",
+      "passed": true,
+      "detail": "1ms"
+    },
+    {
+      "name": "dark 768px: no hay desbordamiento horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 768px: estilos base de componentes no fueron reemplazados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 1366px: modo y superficies correctas",
+      "passed": true,
+      "detail": "{\"theme\": \"dark\", \"canvas\": \"#0f172a\", \"surface\": \"#111827\", \"text\": \"#fff\", \"primary\": \"#3b82f6\", \"success\": \"#bbf7d0\", \"warning\": \"#fde68a\", \"danger\": \"#fecaca\", \"fontToken\": \"Arial, Helvetica, sans-serif\", \"reducedMotion\": \"1ms\", \"bodyFont\": \"Arial, Helvetica, sans-serif\", \"bodyBackground\": \"linear-gradient(rgb(11, 17, 32), rgb(15, 23, 42))\", \"authBackground\": \"rgba(17, 24, 39, 0.96)\", \"inputBackground\": \"rgb(15, 23, 42)\", \"buttonBackground\": \"linear-gradient(135deg, rgb(59, 130, 246), rgb(37, 99, 235))\", \"horizontalOverflow\": false}"
+    },
+    {
+      "name": "dark 1366px: tokens de texto, marca y estados disponibles",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 1366px: movimiento reducido disponible",
+      "passed": true,
+      "detail": "1ms"
+    },
+    {
+      "name": "dark 1366px: no hay desbordamiento horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 1366px: estilos base de componentes no fueron reemplazados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "light 320px: modo y superficies correctas",
+      "passed": true,
+      "detail": "{\"theme\": \"light\", \"canvas\": \"#eef2f7\", \"surface\": \"#fff\", \"text\": \"#0f172a\", \"primary\": \"#3b82f6\", \"success\": \"#166534\", \"warning\": \"#92400e\", \"danger\": \"#991b1b\", \"fontToken\": \"Arial, Helvetica, sans-serif\", \"reducedMotion\": \"1ms\", \"bodyFont\": \"Arial, Helvetica, sans-serif\", \"bodyBackground\": \"linear-gradient(rgb(248, 250, 252), rgb(238, 242, 247))\", \"authBackground\": \"rgba(17, 24, 39, 0.96)\", \"inputBackground\": \"rgb(255, 255, 255)\", \"buttonBackground\": \"linear-gradient(135deg, rgb(59, 130, 246), rgb(37, 99, 235))\", \"horizontalOverflow\": false}"
+    },
+    {
+      "name": "light 320px: tokens de texto, marca y estados disponibles",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "light 320px: movimiento reducido disponible",
+      "passed": true,
+      "detail": "1ms"
+    },
+    {
+      "name": "light 320px: no hay desbordamiento horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "light 320px: estilos base de componentes no fueron reemplazados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "light 390px: modo y superficies correctas",
+      "passed": true,
+      "detail": "{\"theme\": \"light\", \"canvas\": \"#eef2f7\", \"surface\": \"#fff\", \"text\": \"#0f172a\", \"primary\": \"#3b82f6\", \"success\": \"#166534\", \"warning\": \"#92400e\", \"danger\": \"#991b1b\", \"fontToken\": \"Arial, Helvetica, sans-serif\", \"reducedMotion\": \"1ms\", \"bodyFont\": \"Arial, Helvetica, sans-serif\", \"bodyBackground\": \"linear-gradient(rgb(248, 250, 252), rgb(238, 242, 247))\", \"authBackground\": \"rgba(17, 24, 39, 0.96)\", \"inputBackground\": \"rgb(255, 255, 255)\", \"buttonBackground\": \"linear-gradient(135deg, rgb(59, 130, 246), rgb(37, 99, 235))\", \"horizontalOverflow\": false}"
+    },
+    {
+      "name": "light 390px: tokens de texto, marca y estados disponibles",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "light 390px: movimiento reducido disponible",
+      "passed": true,
+      "detail": "1ms"
+    },
+    {
+      "name": "light 390px: no hay desbordamiento horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "light 390px: estilos base de componentes no fueron reemplazados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "light 768px: modo y superficies correctas",
+      "passed": true,
+      "detail": "{\"theme\": \"light\", \"canvas\": \"#eef2f7\", \"surface\": \"#fff\", \"text\": \"#0f172a\", \"primary\": \"#3b82f6\", \"success\": \"#166534\", \"warning\": \"#92400e\", \"danger\": \"#991b1b\", \"fontToken\": \"Arial, Helvetica, sans-serif\", \"reducedMotion\": \"1ms\", \"bodyFont\": \"Arial, Helvetica, sans-serif\", \"bodyBackground\": \"linear-gradient(rgb(248, 250, 252), rgb(238, 242, 247))\", \"authBackground\": \"rgba(17, 24, 39, 0.96)\", \"inputBackground\": \"rgb(255, 255, 255)\", \"buttonBackground\": \"linear-gradient(135deg, rgb(59, 130, 246), rgb(37, 99, 235))\", \"horizontalOverflow\": false}"
+    },
+    {
+      "name": "light 768px: tokens de texto, marca y estados disponibles",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "light 768px: movimiento reducido disponible",
+      "passed": true,
+      "detail": "1ms"
+    },
+    {
+      "name": "light 768px: no hay desbordamiento horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "light 768px: estilos base de componentes no fueron reemplazados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "light 1366px: modo y superficies correctas",
+      "passed": true,
+      "detail": "{\"theme\": \"light\", \"canvas\": \"#eef2f7\", \"surface\": \"#fff\", \"text\": \"#0f172a\", \"primary\": \"#3b82f6\", \"success\": \"#166534\", \"warning\": \"#92400e\", \"danger\": \"#991b1b\", \"fontToken\": \"Arial, Helvetica, sans-serif\", \"reducedMotion\": \"1ms\", \"bodyFont\": \"Arial, Helvetica, sans-serif\", \"bodyBackground\": \"linear-gradient(rgb(248, 250, 252), rgb(238, 242, 247))\", \"authBackground\": \"rgba(17, 24, 39, 0.96)\", \"inputBackground\": \"rgb(255, 255, 255)\", \"buttonBackground\": \"linear-gradient(135deg, rgb(59, 130, 246), rgb(37, 99, 235))\", \"horizontalOverflow\": false}"
+    },
+    {
+      "name": "light 1366px: tokens de texto, marca y estados disponibles",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "light 1366px: movimiento reducido disponible",
+      "passed": true,
+      "detail": "1ms"
+    },
+    {
+      "name": "light 1366px: no hay desbordamiento horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "light 1366px: estilos base de componentes no fueron reemplazados",
+      "passed": true,
+      "detail": ""
+    }
+  ],
+  "limitations": "No se ejecutó autenticación, Supabase ni flujos de negocio. La hoja E73 define tokens sin aplicar estilos visuales a componentes existentes."
+}

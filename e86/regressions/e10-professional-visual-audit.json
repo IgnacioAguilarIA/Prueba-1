@@ -1,0 +1,346 @@
+{
+  "stage": "E10",
+  "mode": "static Chromium fixture",
+  "views": 14,
+  "passed": 14,
+  "failed": 0,
+  "results": [
+    {
+      "theme": "dark",
+      "viewport": "320x740",
+      "width": 320,
+      "documentWidth": 320,
+      "horizontalOverflow": false,
+      "panel": {
+        "left": 14,
+        "right": 306,
+        "width": 292,
+        "height": 761.8
+      },
+      "outsidePanel": [],
+      "overflowingLabels": [],
+      "syncBackground": "rgb(30, 41, 59)",
+      "syncColor": "rgb(148, 163, 184)",
+      "plannedBackground": "rgb(17, 24, 39)",
+      "consumedBackground": "rgba(34, 197, 94, 0.12)",
+      "touchTargetsBelow44": [],
+      "errors": []
+    },
+    {
+      "theme": "dark",
+      "viewport": "360x800",
+      "width": 360,
+      "documentWidth": 360,
+      "horizontalOverflow": false,
+      "panel": {
+        "left": 14,
+        "right": 346,
+        "width": 332,
+        "height": 741.5
+      },
+      "outsidePanel": [],
+      "overflowingLabels": [],
+      "syncBackground": "rgb(30, 41, 59)",
+      "syncColor": "rgb(148, 163, 184)",
+      "plannedBackground": "rgb(17, 24, 39)",
+      "consumedBackground": "rgba(34, 197, 94, 0.12)",
+      "touchTargetsBelow44": [],
+      "errors": []
+    },
+    {
+      "theme": "dark",
+      "viewport": "390x844",
+      "width": 390,
+      "documentWidth": 390,
+      "horizontalOverflow": false,
+      "panel": {
+        "left": 14,
+        "right": 376,
+        "width": 362,
+        "height": 739.7
+      },
+      "outsidePanel": [],
+      "overflowingLabels": [],
+      "syncBackground": "rgb(30, 41, 59)",
+      "syncColor": "rgb(148, 163, 184)",
+      "plannedBackground": "rgb(17, 24, 39)",
+      "consumedBackground": "rgba(34, 197, 94, 0.12)",
+      "touchTargetsBelow44": [],
+      "errors": []
+    },
+    {
+      "theme": "dark",
+      "viewport": "430x932",
+      "width": 430,
+      "documentWidth": 430,
+      "horizontalOverflow": false,
+      "panel": {
+        "left": 14,
+        "right": 416,
+        "width": 402,
+        "height": 726.6
+      },
+      "outsidePanel": [],
+      "overflowingLabels": [],
+      "syncBackground": "rgb(30, 41, 59)",
+      "syncColor": "rgb(148, 163, 184)",
+      "plannedBackground": "rgb(17, 24, 39)",
+      "consumedBackground": "rgba(34, 197, 94, 0.12)",
+      "touchTargetsBelow44": [],
+      "errors": []
+    },
+    {
+      "theme": "dark",
+      "viewport": "768x1024-tablet",
+      "width": 768,
+      "documentWidth": 768,
+      "horizontalOverflow": false,
+      "panel": {
+        "left": 14,
+        "right": 754,
+        "width": 740,
+        "height": 549.9
+      },
+      "outsidePanel": [],
+      "overflowingLabels": [],
+      "syncBackground": "rgb(30, 41, 59)",
+      "syncColor": "rgb(148, 163, 184)",
+      "plannedBackground": "rgb(17, 24, 39)",
+      "consumedBackground": "rgba(34, 197, 94, 0.12)",
+      "touchTargetsBelow44": [],
+      "errors": []
+    },
+    {
+      "theme": "dark",
+      "viewport": "844x390-landscape",
+      "width": 844,
+      "documentWidth": 844,
+      "horizontalOverflow": false,
+      "panel": {
+        "left": 14,
+        "right": 830,
+        "width": 816,
+        "height": 555.2
+      },
+      "outsidePanel": [],
+      "overflowingLabels": [],
+      "syncBackground": "rgb(30, 41, 59)",
+      "syncColor": "rgb(148, 163, 184)",
+      "plannedBackground": "rgb(17, 24, 39)",
+      "consumedBackground": "rgba(34, 197, 94, 0.12)",
+      "touchTargetsBelow44": [],
+      "errors": []
+    },
+    {
+      "theme": "dark",
+      "viewport": "1366x768-desktop",
+      "width": 1366,
+      "documentWidth": 1366,
+      "horizontalOverflow": false,
+      "panel": {
+        "left": 71,
+        "right": 1295,
+        "width": 1224,
+        "height": 529.5
+      },
+      "outsidePanel": [],
+      "overflowingLabels": [],
+      "syncBackground": "rgb(30, 41, 59)",
+      "syncColor": "rgb(148, 163, 184)",
+      "plannedBackground": "rgb(17, 24, 39)",
+      "consumedBackground": "rgba(34, 197, 94, 0.12)",
+      "touchTargetsBelow44": [
+        {
+          "id": "nutritionGoalBtn",
+          "text": "⚙ Configurar objetivos",
+          "height": 40
+        },
+        {
+          "id": "nutritionHistoryBtn",
+          "text": "📅 Historial",
+          "height": 40
+        },
+        {
+          "id": "addMealBtn",
+          "text": "＋ Agregar comida",
+          "height": 40
+        },
+        {
+          "id": "nutritionMealOrderToggle",
+          "text": "↕ Ordenar comidas",
+          "height": 42
+        }
+      ],
+      "errors": []
+    },
+    {
+      "theme": "light",
+      "viewport": "320x740",
+      "width": 320,
+      "documentWidth": 320,
+      "horizontalOverflow": false,
+      "panel": {
+        "left": 14,
+        "right": 306,
+        "width": 292,
+        "height": 761.8
+      },
+      "outsidePanel": [],
+      "overflowingLabels": [],
+      "syncBackground": "rgb(241, 245, 249)",
+      "syncColor": "rgb(82, 97, 118)",
+      "plannedBackground": "rgb(248, 250, 252)",
+      "consumedBackground": "rgb(240, 253, 244)",
+      "touchTargetsBelow44": [],
+      "errors": []
+    },
+    {
+      "theme": "light",
+      "viewport": "360x800",
+      "width": 360,
+      "documentWidth": 360,
+      "horizontalOverflow": false,
+      "panel": {
+        "left": 14,
+        "right": 346,
+        "width": 332,
+        "height": 741.5
+      },
+      "outsidePanel": [],
+      "overflowingLabels": [],
+      "syncBackground": "rgb(241, 245, 249)",
+      "syncColor": "rgb(82, 97, 118)",
+      "plannedBackground": "rgb(248, 250, 252)",
+      "consumedBackground": "rgb(240, 253, 244)",
+      "touchTargetsBelow44": [],
+      "errors": []
+    },
+    {
+      "theme": "light",
+      "viewport": "390x844",
+      "width": 390,
+      "documentWidth": 390,
+      "horizontalOverflow": false,
+      "panel": {
+        "left": 14,
+        "right": 376,
+        "width": 362,
+        "height": 739.7
+      },
+      "outsidePanel": [],
+      "overflowingLabels": [],
+      "syncBackground": "rgb(241, 245, 249)",
+      "syncColor": "rgb(82, 97, 118)",
+      "plannedBackground": "rgb(248, 250, 252)",
+      "consumedBackground": "rgb(240, 253, 244)",
+      "touchTargetsBelow44": [],
+      "errors": []
+    },
+    {
+      "theme": "light",
+      "viewport": "430x932",
+      "width": 430,
+      "documentWidth": 430,
+      "horizontalOverflow": false,
+      "panel": {
+        "left": 14,
+        "right": 416,
+        "width": 402,
+        "height": 726.6
+      },
+      "outsidePanel": [],
+      "overflowingLabels": [],
+      "syncBackground": "rgb(241, 245, 249)",
+      "syncColor": "rgb(82, 97, 118)",
+      "plannedBackground": "rgb(248, 250, 252)",
+      "consumedBackground": "rgb(240, 253, 244)",
+      "touchTargetsBelow44": [],
+      "errors": []
+    },
+    {
+      "theme": "light",
+      "viewport": "768x1024-tablet",
+      "width": 768,
+      "documentWidth": 768,
+      "horizontalOverflow": false,
+      "panel": {
+        "left": 14,
+        "right": 754,
+        "width": 740,
+        "height": 549.9
+      },
+      "outsidePanel": [],
+      "overflowingLabels": [],
+      "syncBackground": "rgb(241, 245, 249)",
+      "syncColor": "rgb(82, 97, 118)",
+      "plannedBackground": "rgb(248, 250, 252)",
+      "consumedBackground": "rgb(240, 253, 244)",
+      "touchTargetsBelow44": [],
+      "errors": []
+    },
+    {
+      "theme": "light",
+      "viewport": "844x390-landscape",
+      "width": 844,
+      "documentWidth": 844,
+      "horizontalOverflow": false,
+      "panel": {
+        "left": 14,
+        "right": 830,
+        "width": 816,
+        "height": 555.2
+      },
+      "outsidePanel": [],
+      "overflowingLabels": [],
+      "syncBackground": "rgb(241, 245, 249)",
+      "syncColor": "rgb(82, 97, 118)",
+      "plannedBackground": "rgb(248, 250, 252)",
+      "consumedBackground": "rgb(240, 253, 244)",
+      "touchTargetsBelow44": [],
+      "errors": []
+    },
+    {
+      "theme": "light",
+      "viewport": "1366x768-desktop",
+      "width": 1366,
+      "documentWidth": 1366,
+      "horizontalOverflow": false,
+      "panel": {
+        "left": 71,
+        "right": 1295,
+        "width": 1224,
+        "height": 529.5
+      },
+      "outsidePanel": [],
+      "overflowingLabels": [],
+      "syncBackground": "rgb(241, 245, 249)",
+      "syncColor": "rgb(82, 97, 118)",
+      "plannedBackground": "rgb(248, 250, 252)",
+      "consumedBackground": "rgb(240, 253, 244)",
+      "touchTargetsBelow44": [
+        {
+          "id": "nutritionGoalBtn",
+          "text": "⚙ Configurar objetivos",
+          "height": 40
+        },
+        {
+          "id": "nutritionHistoryBtn",
+          "text": "📅 Historial",
+          "height": 40
+        },
+        {
+          "id": "addMealBtn",
+          "text": "＋ Agregar comida",
+          "height": 40
+        },
+        {
+          "id": "nutritionMealOrderToggle",
+          "text": "↕ Ordenar comidas",
+          "height": 42
+        }
+      ],
+      "errors": []
+    }
+  ],
+  "limitations": "No auth, real Supabase session, or physical iOS/Android device is used in this visual fixture."
+}

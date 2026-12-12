@@ -1,0 +1,206 @@
+{
+  "checks": [
+    {
+      "name": "320px light: no horizontal overflow",
+      "passed": true,
+      "details": "{'viewport': 320, 'scrollWidth': 320, 'summaryHeadDisplay': 'grid', 'summaryHeadColumns': '236px', 'detailColumns': '216px', 'dayCount': 7, 'toolCount': 9, 'toolGroups': 4, 'mealCardCount': 1, 'dayHeights': [44, 44, 44, 44, 44, 44, 44], 'activeDay': 'Lunes', 'summaryVisible': True, 'plannedPanelVisible': True, 'consumedPanelVisible': True, 'dayBounds': {'x': 27, 'y': 3239.71875, 'width': 266, 'height': 160, 'left': 27, 'right': 293}, 'summaryBounds': {'x': 27, 'y': 2404.40625, 'width': 266, 'height': 821.3125, 'left': 27, 'right': 293}, 'detailsOpen': True, 'theme': 'light'}"
+    },
+    {
+      "name": "320px light: all 7 selectable days are rendered",
+      "passed": true,
+      "details": "7"
+    },
+    {
+      "name": "320px light: all 9 existing secondary tools remain grouped",
+      "passed": true,
+      "details": "{'viewport': 320, 'scrollWidth': 320, 'summaryHeadDisplay': 'grid', 'summaryHeadColumns': '236px', 'detailColumns': '216px', 'dayCount': 7, 'toolCount': 9, 'toolGroups': 4, 'mealCardCount': 1, 'dayHeights': [44, 44, 44, 44, 44, 44, 44], 'activeDay': 'Lunes', 'summaryVisible': True, 'plannedPanelVisible': True, 'consumedPanelVisible': True, 'dayBounds': {'x': 27, 'y': 3239.71875, 'width': 266, 'height': 160, 'left': 27, 'right': 293}, 'summaryBounds': {'x': 27, 'y': 2404.40625, 'width': 266, 'height': 821.3125, 'left': 27, 'right': 293}, 'detailsOpen': True, 'theme': 'light'}"
+    },
+    {
+      "name": "320px light: existing meal cards remain present",
+      "passed": true,
+      "details": "1"
+    },
+    {
+      "name": "320px light: the main summary and both data groups remain visible",
+      "passed": true,
+      "details": "{'viewport': 320, 'scrollWidth': 320, 'summaryHeadDisplay': 'grid', 'summaryHeadColumns': '236px', 'detailColumns': '216px', 'dayCount': 7, 'toolCount': 9, 'toolGroups': 4, 'mealCardCount': 1, 'dayHeights': [44, 44, 44, 44, 44, 44, 44], 'activeDay': 'Lunes', 'summaryVisible': True, 'plannedPanelVisible': True, 'consumedPanelVisible': True, 'dayBounds': {'x': 27, 'y': 3239.71875, 'width': 266, 'height': 160, 'left': 27, 'right': 293}, 'summaryBounds': {'x': 27, 'y': 2404.40625, 'width': 266, 'height': 821.3125, 'left': 27, 'right': 293}, 'detailsOpen': True, 'theme': 'light'}"
+    },
+    {
+      "name": "320px light: day controls have 44px touch targets",
+      "passed": true,
+      "details": "[44, 44, 44, 44, 44, 44, 44]"
+    },
+    {
+      "name": "320px light: summary and nutrient details stack in one column",
+      "passed": true,
+      "details": "{'viewport': 320, 'scrollWidth': 320, 'summaryHeadDisplay': 'grid', 'summaryHeadColumns': '236px', 'detailColumns': '216px', 'dayCount': 7, 'toolCount': 9, 'toolGroups': 4, 'mealCardCount': 1, 'dayHeights': [44, 44, 44, 44, 44, 44, 44], 'activeDay': 'Lunes', 'summaryVisible': True, 'plannedPanelVisible': True, 'consumedPanelVisible': True, 'dayBounds': {'x': 27, 'y': 3239.71875, 'width': 266, 'height': 160, 'left': 27, 'right': 293}, 'summaryBounds': {'x': 27, 'y': 2404.40625, 'width': 266, 'height': 821.3125, 'left': 27, 'right': 293}, 'detailsOpen': True, 'theme': 'light'}"
+    },
+    {
+      "name": "360px dark: no horizontal overflow",
+      "passed": true,
+      "details": "{'viewport': 360, 'scrollWidth': 360, 'summaryHeadDisplay': 'grid', 'summaryHeadColumns': '276px', 'detailColumns': '256px', 'dayCount': 7, 'toolCount': 9, 'toolGroups': 4, 'mealCardCount': 1, 'dayHeights': [44, 44, 44, 44, 44, 44, 44], 'activeDay': 'Lunes', 'summaryVisible': True, 'plannedPanelVisible': True, 'consumedPanelVisible': True, 'dayBounds': {'x': 27, 'y': 3058.125, 'width': 306, 'height': 160, 'left': 27, 'right': 333}, 'summaryBounds': {'x': 27, 'y': 2301.109375, 'width': 306, 'height': 743.015625, 'left': 27, 'right': 333}, 'detailsOpen': True, 'theme': 'dark'}"
+    },
+    {
+      "name": "360px dark: all 7 selectable days are rendered",
+      "passed": true,
+      "details": "7"
+    },
+    {
+      "name": "360px dark: all 9 existing secondary tools remain grouped",
+      "passed": true,
+      "details": "{'viewport': 360, 'scrollWidth': 360, 'summaryHeadDisplay': 'grid', 'summaryHeadColumns': '276px', 'detailColumns': '256px', 'dayCount': 7, 'toolCount': 9, 'toolGroups': 4, 'mealCardCount': 1, 'dayHeights': [44, 44, 44, 44, 44, 44, 44], 'activeDay': 'Lunes', 'summaryVisible': True, 'plannedPanelVisible': True, 'consumedPanelVisible': True, 'dayBounds': {'x': 27, 'y': 3058.125, 'width': 306, 'height': 160, 'left': 27, 'right': 333}, 'summaryBounds': {'x': 27, 'y': 2301.109375, 'width': 306, 'height': 743.015625, 'left': 27, 'right': 333}, 'detailsOpen': True, 'theme': 'dark'}"
+    },
+    {
+      "name": "360px dark: existing meal cards remain present",
+      "passed": true,
+      "details": "1"
+    },
+    {
+      "name": "360px dark: the main summary and both data groups remain visible",
+      "passed": true,
+      "details": "{'viewport': 360, 'scrollWidth': 360, 'summaryHeadDisplay': 'grid', 'summaryHeadColumns': '276px', 'detailColumns': '256px', 'dayCount': 7, 'toolCount': 9, 'toolGroups': 4, 'mealCardCount': 1, 'dayHeights': [44, 44, 44, 44, 44, 44, 44], 'activeDay': 'Lunes', 'summaryVisible': True, 'plannedPanelVisible': True, 'consumedPanelVisible': True, 'dayBounds': {'x': 27, 'y': 3058.125, 'width': 306, 'height': 160, 'left': 27, 'right': 333}, 'summaryBounds': {'x': 27, 'y': 2301.109375, 'width': 306, 'height': 743.015625, 'left': 27, 'right': 333}, 'detailsOpen': True, 'theme': 'dark'}"
+    },
+    {
+      "name": "360px dark: day controls have 44px touch targets",
+      "passed": true,
+      "details": "[44, 44, 44, 44, 44, 44, 44]"
+    },
+    {
+      "name": "360px dark: summary and nutrient details stack in one column",
+      "passed": true,
+      "details": "{'viewport': 360, 'scrollWidth': 360, 'summaryHeadDisplay': 'grid', 'summaryHeadColumns': '276px', 'detailColumns': '256px', 'dayCount': 7, 'toolCount': 9, 'toolGroups': 4, 'mealCardCount': 1, 'dayHeights': [44, 44, 44, 44, 44, 44, 44], 'activeDay': 'Lunes', 'summaryVisible': True, 'plannedPanelVisible': True, 'consumedPanelVisible': True, 'dayBounds': {'x': 27, 'y': 3058.125, 'width': 306, 'height': 160, 'left': 27, 'right': 333}, 'summaryBounds': {'x': 27, 'y': 2301.109375, 'width': 306, 'height': 743.015625, 'left': 27, 'right': 333}, 'detailsOpen': True, 'theme': 'dark'}"
+    },
+    {
+      "name": "390px light: no horizontal overflow",
+      "passed": true,
+      "details": "{'viewport': 390, 'scrollWidth': 390, 'summaryHeadDisplay': 'grid', 'summaryHeadColumns': '300px', 'detailColumns': '280px', 'dayCount': 7, 'toolCount': 9, 'toolGroups': 4, 'mealCardCount': 1, 'dayHeights': [44, 44, 44, 44, 44, 44, 44], 'activeDay': 'Lunes', 'summaryVisible': True, 'plannedPanelVisible': True, 'consumedPanelVisible': True, 'dayBounds': {'x': 30, 'y': 3006.46875, 'width': 330, 'height': 109, 'left': 30, 'right': 360}, 'summaryBounds': {'x': 30, 'y': 2239.03125, 'width': 330, 'height': 753.4375, 'left': 30, 'right': 360}, 'detailsOpen': True, 'theme': 'light'}"
+    },
+    {
+      "name": "390px light: all 7 selectable days are rendered",
+      "passed": true,
+      "details": "7"
+    },
+    {
+      "name": "390px light: all 9 existing secondary tools remain grouped",
+      "passed": true,
+      "details": "{'viewport': 390, 'scrollWidth': 390, 'summaryHeadDisplay': 'grid', 'summaryHeadColumns': '300px', 'detailColumns': '280px', 'dayCount': 7, 'toolCount': 9, 'toolGroups': 4, 'mealCardCount': 1, 'dayHeights': [44, 44, 44, 44, 44, 44, 44], 'activeDay': 'Lunes', 'summaryVisible': True, 'plannedPanelVisible': True, 'consumedPanelVisible': True, 'dayBounds': {'x': 30, 'y': 3006.46875, 'width': 330, 'height': 109, 'left': 30, 'right': 360}, 'summaryBounds': {'x': 30, 'y': 2239.03125, 'width': 330, 'height': 753.4375, 'left': 30, 'right': 360}, 'detailsOpen': True, 'theme': 'light'}"
+    },
+    {
+      "name": "390px light: existing meal cards remain present",
+      "passed": true,
+      "details": "1"
+    },
+    {
+      "name": "390px light: the main summary and both data groups remain visible",
+      "passed": true,
+      "details": "{'viewport': 390, 'scrollWidth': 390, 'summaryHeadDisplay': 'grid', 'summaryHeadColumns': '300px', 'detailColumns': '280px', 'dayCount': 7, 'toolCount': 9, 'toolGroups': 4, 'mealCardCount': 1, 'dayHeights': [44, 44, 44, 44, 44, 44, 44], 'activeDay': 'Lunes', 'summaryVisible': True, 'plannedPanelVisible': True, 'consumedPanelVisible': True, 'dayBounds': {'x': 30, 'y': 3006.46875, 'width': 330, 'height': 109, 'left': 30, 'right': 360}, 'summaryBounds': {'x': 30, 'y': 2239.03125, 'width': 330, 'height': 753.4375, 'left': 30, 'right': 360}, 'detailsOpen': True, 'theme': 'light'}"
+    },
+    {
+      "name": "390px light: day controls have 44px touch targets",
+      "passed": true,
+      "details": "[44, 44, 44, 44, 44, 44, 44]"
+    },
+    {
+      "name": "390px light: summary and nutrient details stack in one column",
+      "passed": true,
+      "details": "{'viewport': 390, 'scrollWidth': 390, 'summaryHeadDisplay': 'grid', 'summaryHeadColumns': '300px', 'detailColumns': '280px', 'dayCount': 7, 'toolCount': 9, 'toolGroups': 4, 'mealCardCount': 1, 'dayHeights': [44, 44, 44, 44, 44, 44, 44], 'activeDay': 'Lunes', 'summaryVisible': True, 'plannedPanelVisible': True, 'consumedPanelVisible': True, 'dayBounds': {'x': 30, 'y': 3006.46875, 'width': 330, 'height': 109, 'left': 30, 'right': 360}, 'summaryBounds': {'x': 30, 'y': 2239.03125, 'width': 330, 'height': 753.4375, 'left': 30, 'right': 360}, 'detailsOpen': True, 'theme': 'light'}"
+    },
+    {
+      "name": "768px light: no horizontal overflow",
+      "passed": true,
+      "details": "{'viewport': 768, 'scrollWidth': 768, 'summaryHeadDisplay': 'grid', 'summaryHeadColumns': '393.688px 260px', 'detailColumns': '668.688px', 'dayCount': 7, 'toolCount': 9, 'toolGroups': 4, 'mealCardCount': 1, 'dayHeights': [46, 46, 46, 46, 46, 46, 46], 'activeDay': 'Lunes', 'summaryVisible': True, 'plannedPanelVisible': True, 'consumedPanelVisible': True, 'dayBounds': {'x': 32.65625, 'y': 2852.984375, 'width': 702.6875, 'height': 120, 'left': 32.65625, 'right': 735.34375}, 'summaryBounds': {'x': 32.65625, 'y': 2265.46875, 'width': 702.6875, 'height': 573.515625, 'left': 32.65625, 'right': 735.34375}, 'detailsOpen': True, 'theme': 'light'}"
+    },
+    {
+      "name": "768px light: all 7 selectable days are rendered",
+      "passed": true,
+      "details": "7"
+    },
+    {
+      "name": "768px light: all 9 existing secondary tools remain grouped",
+      "passed": true,
+      "details": "{'viewport': 768, 'scrollWidth': 768, 'summaryHeadDisplay': 'grid', 'summaryHeadColumns': '393.688px 260px', 'detailColumns': '668.688px', 'dayCount': 7, 'toolCount': 9, 'toolGroups': 4, 'mealCardCount': 1, 'dayHeights': [46, 46, 46, 46, 46, 46, 46], 'activeDay': 'Lunes', 'summaryVisible': True, 'plannedPanelVisible': True, 'consumedPanelVisible': True, 'dayBounds': {'x': 32.65625, 'y': 2852.984375, 'width': 702.6875, 'height': 120, 'left': 32.65625, 'right': 735.34375}, 'summaryBounds': {'x': 32.65625, 'y': 2265.46875, 'width': 702.6875, 'height': 573.515625, 'left': 32.65625, 'right': 735.34375}, 'detailsOpen': True, 'theme': 'light'}"
+    },
+    {
+      "name": "768px light: existing meal cards remain present",
+      "passed": true,
+      "details": "1"
+    },
+    {
+      "name": "768px light: the main summary and both data groups remain visible",
+      "passed": true,
+      "details": "{'viewport': 768, 'scrollWidth': 768, 'summaryHeadDisplay': 'grid', 'summaryHeadColumns': '393.688px 260px', 'detailColumns': '668.688px', 'dayCount': 7, 'toolCount': 9, 'toolGroups': 4, 'mealCardCount': 1, 'dayHeights': [46, 46, 46, 46, 46, 46, 46], 'activeDay': 'Lunes', 'summaryVisible': True, 'plannedPanelVisible': True, 'consumedPanelVisible': True, 'dayBounds': {'x': 32.65625, 'y': 2852.984375, 'width': 702.6875, 'height': 120, 'left': 32.65625, 'right': 735.34375}, 'summaryBounds': {'x': 32.65625, 'y': 2265.46875, 'width': 702.6875, 'height': 573.515625, 'left': 32.65625, 'right': 735.34375}, 'detailsOpen': True, 'theme': 'light'}"
+    },
+    {
+      "name": "768px light: day controls have 44px touch targets",
+      "passed": true,
+      "details": "[46, 46, 46, 46, 46, 46, 46]"
+    },
+    {
+      "name": "768px light: tablet nutrient panels stack cleanly",
+      "passed": true,
+      "details": "{'viewport': 768, 'scrollWidth': 768, 'summaryHeadDisplay': 'grid', 'summaryHeadColumns': '393.688px 260px', 'detailColumns': '668.688px', 'dayCount': 7, 'toolCount': 9, 'toolGroups': 4, 'mealCardCount': 1, 'dayHeights': [46, 46, 46, 46, 46, 46, 46], 'activeDay': 'Lunes', 'summaryVisible': True, 'plannedPanelVisible': True, 'consumedPanelVisible': True, 'dayBounds': {'x': 32.65625, 'y': 2852.984375, 'width': 702.6875, 'height': 120, 'left': 32.65625, 'right': 735.34375}, 'summaryBounds': {'x': 32.65625, 'y': 2265.46875, 'width': 702.6875, 'height': 573.515625, 'left': 32.65625, 'right': 735.34375}, 'detailsOpen': True, 'theme': 'light'}"
+    },
+    {
+      "name": "1024px dark: no horizontal overflow",
+      "passed": true,
+      "details": "{'viewport': 1024, 'scrollWidth': 1024, 'summaryHeadDisplay': 'grid', 'summaryHeadColumns': '549.969px 310px', 'detailColumns': '437.984px 437.984px', 'dayCount': 7, 'toolCount': 9, 'toolGroups': 4, 'mealCardCount': 1, 'dayHeights': [46, 46, 46, 46, 46, 46, 46], 'activeDay': 'Lunes', 'summaryVisible': True, 'plannedPanelVisible': True, 'consumedPanelVisible': True, 'dayBounds': {'x': 46.546875, 'y': 2179.859375, 'width': 930.90625, 'height': 66, 'left': 46.546875, 'right': 977.453125}, 'summaryBounds': {'x': 46.546875, 'y': 1808.359375, 'width': 930.90625, 'height': 357.5, 'left': 46.546875, 'right': 977.453125}, 'detailsOpen': True, 'theme': 'dark'}"
+    },
+    {
+      "name": "1024px dark: all 7 selectable days are rendered",
+      "passed": true,
+      "details": "7"
+    },
+    {
+      "name": "1024px dark: all 9 existing secondary tools remain grouped",
+      "passed": true,
+      "details": "{'viewport': 1024, 'scrollWidth': 1024, 'summaryHeadDisplay': 'grid', 'summaryHeadColumns': '549.969px 310px', 'detailColumns': '437.984px 437.984px', 'dayCount': 7, 'toolCount': 9, 'toolGroups': 4, 'mealCardCount': 1, 'dayHeights': [46, 46, 46, 46, 46, 46, 46], 'activeDay': 'Lunes', 'summaryVisible': True, 'plannedPanelVisible': True, 'consumedPanelVisible': True, 'dayBounds': {'x': 46.546875, 'y': 2179.859375, 'width': 930.90625, 'height': 66, 'left': 46.546875, 'right': 977.453125}, 'summaryBounds': {'x': 46.546875, 'y': 1808.359375, 'width': 930.90625, 'height': 357.5, 'left': 46.546875, 'right': 977.453125}, 'detailsOpen': True, 'theme': 'dark'}"
+    },
+    {
+      "name": "1024px dark: existing meal cards remain present",
+      "passed": true,
+      "details": "1"
+    },
+    {
+      "name": "1024px dark: the main summary and both data groups remain visible",
+      "passed": true,
+      "details": "{'viewport': 1024, 'scrollWidth': 1024, 'summaryHeadDisplay': 'grid', 'summaryHeadColumns': '549.969px 310px', 'detailColumns': '437.984px 437.984px', 'dayCount': 7, 'toolCount': 9, 'toolGroups': 4, 'mealCardCount': 1, 'dayHeights': [46, 46, 46, 46, 46, 46, 46], 'activeDay': 'Lunes', 'summaryVisible': True, 'plannedPanelVisible': True, 'consumedPanelVisible': True, 'dayBounds': {'x': 46.546875, 'y': 2179.859375, 'width': 930.90625, 'height': 66, 'left': 46.546875, 'right': 977.453125}, 'summaryBounds': {'x': 46.546875, 'y': 1808.359375, 'width': 930.90625, 'height': 357.5, 'left': 46.546875, 'right': 977.453125}, 'detailsOpen': True, 'theme': 'dark'}"
+    },
+    {
+      "name": "1024px dark: planned and consumed nutrient panels align in two columns",
+      "passed": true,
+      "details": "{'viewport': 1024, 'scrollWidth': 1024, 'summaryHeadDisplay': 'grid', 'summaryHeadColumns': '549.969px 310px', 'detailColumns': '437.984px 437.984px', 'dayCount': 7, 'toolCount': 9, 'toolGroups': 4, 'mealCardCount': 1, 'dayHeights': [46, 46, 46, 46, 46, 46, 46], 'activeDay': 'Lunes', 'summaryVisible': True, 'plannedPanelVisible': True, 'consumedPanelVisible': True, 'dayBounds': {'x': 46.546875, 'y': 2179.859375, 'width': 930.90625, 'height': 66, 'left': 46.546875, 'right': 977.453125}, 'summaryBounds': {'x': 46.546875, 'y': 1808.359375, 'width': 930.90625, 'height': 357.5, 'left': 46.546875, 'right': 977.453125}, 'detailsOpen': True, 'theme': 'dark'}"
+    },
+    {
+      "name": "1366px light: no horizontal overflow",
+      "passed": true,
+      "details": "{'viewport': 1366, 'scrollWidth': 1366, 'summaryHeadDisplay': 'grid', 'summaryHeadColumns': '780px 310px', 'detailColumns': '553px 553px', 'dayCount': 7, 'toolCount': 9, 'toolGroups': 4, 'mealCardCount': 1, 'dayHeights': [46, 46, 46, 46, 46, 46, 46], 'activeDay': 'Lunes', 'summaryVisible': True, 'plannedPanelVisible': True, 'consumedPanelVisible': True, 'dayBounds': {'x': 100, 'y': 2096.359375, 'width': 1166, 'height': 66, 'left': 100, 'right': 1266}, 'summaryBounds': {'x': 100, 'y': 1711.078125, 'width': 1166, 'height': 371.28125, 'left': 100, 'right': 1266}, 'detailsOpen': True, 'theme': 'light'}"
+    },
+    {
+      "name": "1366px light: all 7 selectable days are rendered",
+      "passed": true,
+      "details": "7"
+    },
+    {
+      "name": "1366px light: all 9 existing secondary tools remain grouped",
+      "passed": true,
+      "details": "{'viewport': 1366, 'scrollWidth': 1366, 'summaryHeadDisplay': 'grid', 'summaryHeadColumns': '780px 310px', 'detailColumns': '553px 553px', 'dayCount': 7, 'toolCount': 9, 'toolGroups': 4, 'mealCardCount': 1, 'dayHeights': [46, 46, 46, 46, 46, 46, 46], 'activeDay': 'Lunes', 'summaryVisible': True, 'plannedPanelVisible': True, 'consumedPanelVisible': True, 'dayBounds': {'x': 100, 'y': 2096.359375, 'width': 1166, 'height': 66, 'left': 100, 'right': 1266}, 'summaryBounds': {'x': 100, 'y': 1711.078125, 'width': 1166, 'height': 371.28125, 'left': 100, 'right': 1266}, 'detailsOpen': True, 'theme': 'light'}"
+    },
+    {
+      "name": "1366px light: existing meal cards remain present",
+      "passed": true,
+      "details": "1"
+    },
+    {
+      "name": "1366px light: the main summary and both data groups remain visible",
+      "passed": true,
+      "details": "{'viewport': 1366, 'scrollWidth': 1366, 'summaryHeadDisplay': 'grid', 'summaryHeadColumns': '780px 310px', 'detailColumns': '553px 553px', 'dayCount': 7, 'toolCount': 9, 'toolGroups': 4, 'mealCardCount': 1, 'dayHeights': [46, 46, 46, 46, 46, 46, 46], 'activeDay': 'Lunes', 'summaryVisible': True, 'plannedPanelVisible': True, 'consumedPanelVisible': True, 'dayBounds': {'x': 100, 'y': 2096.359375, 'width': 1166, 'height': 66, 'left': 100, 'right': 1266}, 'summaryBounds': {'x': 100, 'y': 1711.078125, 'width': 1166, 'height': 371.28125, 'left': 100, 'right': 1266}, 'detailsOpen': True, 'theme': 'light'}"
+    },
+    {
+      "name": "1366px light: planned and consumed nutrient panels align in two columns",
+      "passed": true,
+      "details": "{'viewport': 1366, 'scrollWidth': 1366, 'summaryHeadDisplay': 'grid', 'summaryHeadColumns': '780px 310px', 'detailColumns': '553px 553px', 'dayCount': 7, 'toolCount': 9, 'toolGroups': 4, 'mealCardCount': 1, 'dayHeights': [46, 46, 46, 46, 46, 46, 46], 'activeDay': 'Lunes', 'summaryVisible': True, 'plannedPanelVisible': True, 'consumedPanelVisible': True, 'dayBounds': {'x': 100, 'y': 2096.359375, 'width': 1166, 'height': 66, 'left': 100, 'right': 1266}, 'summaryBounds': {'x': 100, 'y': 1711.078125, 'width': 1166, 'height': 371.28125, 'left': 100, 'right': 1266}, 'detailsOpen': True, 'theme': 'light'}"
+    }
+  ],
+  "passed": 40,
+  "total": 40
+}

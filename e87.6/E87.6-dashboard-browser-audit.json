@@ -1,0 +1,769 @@
+{
+  "stage": "AgendaFICH E87.6 — dashboard visual redesign",
+  "method": "Real HTML and local CSS in Chromium with synthetic UI data; shell navigation hidden; JavaScript and Supabase excluded.",
+  "passed": 152,
+  "total": 152,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "320px light: no page horizontal overflow",
+      "passed": true,
+      "details": "{\"width\": 320, \"scrollWidth\": 320, \"head\": {\"x\": 27, \"y\": 2026.765625, \"width\": 266, \"height\": 254.734375, \"right\": 293, \"bottom\": 2281.5}, \"title\": {\"x\": 41, \"y\": 2059.9375, \"width\": 226.734375, \"height\": 40, \"right\": 267.734375, \"bottom\": 2099.9375}, \"add\": {\"x\": 41, \"y\": 2158.3125, \"width\": 145.0625, \"height\": 48, \"right\": 186.0625, \"bottom\": 2206.3125}, \"headRadius\": 16, \"headBorder\": \"1px\", \"dayCount\": 7, \"dayHeights\": [44, 44, 44, 44, 44, 44, 44], \"tabsDisplay\": \"flex\", \"tabsOverflowX\": \"auto\", \"tabsClientWidth\": 266, \"tabsScrollWidth\": 837, \"tabHeights\": [46, 46, 46, 46, 46, 46], \"tabGap\": \"8px\", \"cardCount\": 1, \"actionSizes\": [{\"width\": 44, \"height\": 44}, {\"width\": 44, \"height\": 44}], \"detailHidden\": true, \"summaryVisible\": true, \"theme\": \"light\"}"
+    },
+    {
+      "name": "320px light: header is a contained, rounded visual group",
+      "passed": true,
+      "details": "{\"x\": 27, \"y\": 2026.765625, \"width\": 266, \"height\": 254.734375, \"right\": 293, \"bottom\": 2281.5}"
+    },
+    {
+      "name": "320px light: header title and primary action do not overlap",
+      "passed": true,
+      "details": "{\"title\": {\"x\": 41, \"y\": 2059.9375, \"width\": 226.734375, \"height\": 40, \"right\": 267.734375, \"bottom\": 2099.9375}, \"add\": {\"x\": 41, \"y\": 2158.3125, \"width\": 145.0625, \"height\": 48, \"right\": 186.0625, \"bottom\": 2206.3125}}"
+    },
+    {
+      "name": "320px light: all seven days remain visible with adequate targets",
+      "passed": true,
+      "details": "[44, 44, 44, 44, 44, 44, 44]"
+    },
+    {
+      "name": "320px light: six meal-type tabs remain available",
+      "passed": true,
+      "details": "[46, 46, 46, 46, 46, 46]"
+    },
+    {
+      "name": "320px light: meal types use a deliberate horizontal scroller",
+      "passed": true,
+      "details": "{\"display\": \"flex\", \"overflow\": \"auto\", \"client\": 266, \"scroll\": 837}"
+    },
+    {
+      "name": "320px light: meal tabs remain touch-friendly",
+      "passed": true,
+      "details": "[46, 46, 46, 46, 46, 46]"
+    },
+    {
+      "name": "320px light: meal card and its edit/delete actions remain usable",
+      "passed": true,
+      "details": "[{\"width\": 44, \"height\": 44}, {\"width\": 44, \"height\": 44}]"
+    },
+    {
+      "name": "320px light: collapsed meal details stay collapsed",
+      "passed": true,
+      "details": "Collapsed details state was changed"
+    },
+    {
+      "name": "320px light: daily summary remains visible",
+      "passed": true,
+      "details": "Daily summary unexpectedly hidden"
+    },
+    {
+      "name": "320px dark: no page horizontal overflow",
+      "passed": true,
+      "details": "{\"width\": 320, \"scrollWidth\": 320, \"head\": {\"x\": 27, \"y\": 2026.765625, \"width\": 266, \"height\": 254.734375, \"right\": 293, \"bottom\": 2281.5}, \"title\": {\"x\": 41, \"y\": 2059.9375, \"width\": 226.734375, \"height\": 40, \"right\": 267.734375, \"bottom\": 2099.9375}, \"add\": {\"x\": 41, \"y\": 2158.3125, \"width\": 145.0625, \"height\": 48, \"right\": 186.0625, \"bottom\": 2206.3125}, \"headRadius\": 16, \"headBorder\": \"1px\", \"dayCount\": 7, \"dayHeights\": [44, 44, 44, 44, 44, 44, 44], \"tabsDisplay\": \"flex\", \"tabsOverflowX\": \"auto\", \"tabsClientWidth\": 266, \"tabsScrollWidth\": 837, \"tabHeights\": [46, 46, 46, 46, 46, 46], \"tabGap\": \"8px\", \"cardCount\": 1, \"actionSizes\": [{\"width\": 44, \"height\": 44}, {\"width\": 44, \"height\": 44}], \"detailHidden\": true, \"summaryVisible\": true, \"theme\": \"dark\"}"
+    },
+    {
+      "name": "320px dark: header is a contained, rounded visual group",
+      "passed": true,
+      "details": "{\"x\": 27, \"y\": 2026.765625, \"width\": 266, \"height\": 254.734375, \"right\": 293, \"bottom\": 2281.5}"
+    },
+    {
+      "name": "320px dark: header title and primary action do not overlap",
+      "passed": true,
+      "details": "{\"title\": {\"x\": 41, \"y\": 2059.9375, \"width\": 226.734375, \"height\": 40, \"right\": 267.734375, \"bottom\": 2099.9375}, \"add\": {\"x\": 41, \"y\": 2158.3125, \"width\": 145.0625, \"height\": 48, \"right\": 186.0625, \"bottom\": 2206.3125}}"
+    },
+    {
+      "name": "320px dark: all seven days remain visible with adequate targets",
+      "passed": true,
+      "details": "[44, 44, 44, 44, 44, 44, 44]"
+    },
+    {
+      "name": "320px dark: six meal-type tabs remain available",
+      "passed": true,
+      "details": "[46, 46, 46, 46, 46, 46]"
+    },
+    {
+      "name": "320px dark: meal types use a deliberate horizontal scroller",
+      "passed": true,
+      "details": "{\"display\": \"flex\", \"overflow\": \"auto\", \"client\": 266, \"scroll\": 837}"
+    },
+    {
+      "name": "320px dark: meal tabs remain touch-friendly",
+      "passed": true,
+      "details": "[46, 46, 46, 46, 46, 46]"
+    },
+    {
+      "name": "320px dark: meal card and its edit/delete actions remain usable",
+      "passed": true,
+      "details": "[{\"width\": 44, \"height\": 44}, {\"width\": 44, \"height\": 44}]"
+    },
+    {
+      "name": "320px dark: collapsed meal details stay collapsed",
+      "passed": true,
+      "details": "Collapsed details state was changed"
+    },
+    {
+      "name": "320px dark: daily summary remains visible",
+      "passed": true,
+      "details": "Daily summary unexpectedly hidden"
+    },
+    {
+      "name": "360px light: no page horizontal overflow",
+      "passed": true,
+      "details": "{\"width\": 360, \"scrollWidth\": 360, \"head\": {\"x\": 27, \"y\": 1955.625, \"width\": 306, \"height\": 245.546875, \"right\": 333, \"bottom\": 2201.171875}, \"title\": {\"x\": 41, \"y\": 1988.796875, \"width\": 226.734375, \"height\": 40, \"right\": 267.734375, \"bottom\": 2028.796875}, \"add\": {\"x\": 41, \"y\": 2087.171875, \"width\": 185.0625, \"height\": 48, \"right\": 226.0625, \"bottom\": 2135.171875}, \"headRadius\": 16, \"headBorder\": \"1px\", \"dayCount\": 7, \"dayHeights\": [44, 44, 44, 44, 44, 44, 44], \"tabsDisplay\": \"flex\", \"tabsOverflowX\": \"auto\", \"tabsClientWidth\": 306, \"tabsScrollWidth\": 837, \"tabHeights\": [46, 46, 46, 46, 46, 46], \"tabGap\": \"8px\", \"cardCount\": 1, \"actionSizes\": [{\"width\": 44, \"height\": 44}, {\"width\": 44, \"height\": 44}], \"detailHidden\": true, \"summaryVisible\": true, \"theme\": \"light\"}"
+    },
+    {
+      "name": "360px light: header is a contained, rounded visual group",
+      "passed": true,
+      "details": "{\"x\": 27, \"y\": 1955.625, \"width\": 306, \"height\": 245.546875, \"right\": 333, \"bottom\": 2201.171875}"
+    },
+    {
+      "name": "360px light: header title and primary action do not overlap",
+      "passed": true,
+      "details": "{\"title\": {\"x\": 41, \"y\": 1988.796875, \"width\": 226.734375, \"height\": 40, \"right\": 267.734375, \"bottom\": 2028.796875}, \"add\": {\"x\": 41, \"y\": 2087.171875, \"width\": 185.0625, \"height\": 48, \"right\": 226.0625, \"bottom\": 2135.171875}}"
+    },
+    {
+      "name": "360px light: all seven days remain visible with adequate targets",
+      "passed": true,
+      "details": "[44, 44, 44, 44, 44, 44, 44]"
+    },
+    {
+      "name": "360px light: six meal-type tabs remain available",
+      "passed": true,
+      "details": "[46, 46, 46, 46, 46, 46]"
+    },
+    {
+      "name": "360px light: meal types use a deliberate horizontal scroller",
+      "passed": true,
+      "details": "{\"display\": \"flex\", \"overflow\": \"auto\", \"client\": 306, \"scroll\": 837}"
+    },
+    {
+      "name": "360px light: meal tabs remain touch-friendly",
+      "passed": true,
+      "details": "[46, 46, 46, 46, 46, 46]"
+    },
+    {
+      "name": "360px light: meal card and its edit/delete actions remain usable",
+      "passed": true,
+      "details": "[{\"width\": 44, \"height\": 44}, {\"width\": 44, \"height\": 44}]"
+    },
+    {
+      "name": "360px light: collapsed meal details stay collapsed",
+      "passed": true,
+      "details": "Collapsed details state was changed"
+    },
+    {
+      "name": "360px light: daily summary remains visible",
+      "passed": true,
+      "details": "Daily summary unexpectedly hidden"
+    },
+    {
+      "name": "360px dark: no page horizontal overflow",
+      "passed": true,
+      "details": "{\"width\": 360, \"scrollWidth\": 360, \"head\": {\"x\": 27, \"y\": 1955.625, \"width\": 306, \"height\": 245.546875, \"right\": 333, \"bottom\": 2201.171875}, \"title\": {\"x\": 41, \"y\": 1988.796875, \"width\": 226.734375, \"height\": 40, \"right\": 267.734375, \"bottom\": 2028.796875}, \"add\": {\"x\": 41, \"y\": 2087.171875, \"width\": 185.0625, \"height\": 48, \"right\": 226.0625, \"bottom\": 2135.171875}, \"headRadius\": 16, \"headBorder\": \"1px\", \"dayCount\": 7, \"dayHeights\": [44, 44, 44, 44, 44, 44, 44], \"tabsDisplay\": \"flex\", \"tabsOverflowX\": \"auto\", \"tabsClientWidth\": 306, \"tabsScrollWidth\": 837, \"tabHeights\": [46, 46, 46, 46, 46, 46], \"tabGap\": \"8px\", \"cardCount\": 1, \"actionSizes\": [{\"width\": 44, \"height\": 44}, {\"width\": 44, \"height\": 44}], \"detailHidden\": true, \"summaryVisible\": true, \"theme\": \"dark\"}"
+    },
+    {
+      "name": "360px dark: header is a contained, rounded visual group",
+      "passed": true,
+      "details": "{\"x\": 27, \"y\": 1955.625, \"width\": 306, \"height\": 245.546875, \"right\": 333, \"bottom\": 2201.171875}"
+    },
+    {
+      "name": "360px dark: header title and primary action do not overlap",
+      "passed": true,
+      "details": "{\"title\": {\"x\": 41, \"y\": 1988.796875, \"width\": 226.734375, \"height\": 40, \"right\": 267.734375, \"bottom\": 2028.796875}, \"add\": {\"x\": 41, \"y\": 2087.171875, \"width\": 185.0625, \"height\": 48, \"right\": 226.0625, \"bottom\": 2135.171875}}"
+    },
+    {
+      "name": "360px dark: all seven days remain visible with adequate targets",
+      "passed": true,
+      "details": "[44, 44, 44, 44, 44, 44, 44]"
+    },
+    {
+      "name": "360px dark: six meal-type tabs remain available",
+      "passed": true,
+      "details": "[46, 46, 46, 46, 46, 46]"
+    },
+    {
+      "name": "360px dark: meal types use a deliberate horizontal scroller",
+      "passed": true,
+      "details": "{\"display\": \"flex\", \"overflow\": \"auto\", \"client\": 306, \"scroll\": 837}"
+    },
+    {
+      "name": "360px dark: meal tabs remain touch-friendly",
+      "passed": true,
+      "details": "[46, 46, 46, 46, 46, 46]"
+    },
+    {
+      "name": "360px dark: meal card and its edit/delete actions remain usable",
+      "passed": true,
+      "details": "[{\"width\": 44, \"height\": 44}, {\"width\": 44, \"height\": 44}]"
+    },
+    {
+      "name": "360px dark: collapsed meal details stay collapsed",
+      "passed": true,
+      "details": "Collapsed details state was changed"
+    },
+    {
+      "name": "360px dark: daily summary remains visible",
+      "passed": true,
+      "details": "Daily summary unexpectedly hidden"
+    },
+    {
+      "name": "390px light: no page horizontal overflow",
+      "passed": true,
+      "details": "{\"width\": 390, \"scrollWidth\": 390, \"head\": {\"x\": 30, \"y\": 1913.234375, \"width\": 330, \"height\": 225.859375, \"right\": 360, \"bottom\": 2139.09375}, \"title\": {\"x\": 44, \"y\": 1946.40625, \"width\": 244.25, \"height\": 40, \"right\": 288.25, \"bottom\": 1986.40625}, \"add\": {\"x\": 44, \"y\": 2025.09375, \"width\": 209.0625, \"height\": 48, \"right\": 253.0625, \"bottom\": 2073.09375}, \"headRadius\": 16, \"headBorder\": \"1px\", \"dayCount\": 7, \"dayHeights\": [44, 44, 44, 44, 44, 44, 44], \"tabsDisplay\": \"flex\", \"tabsOverflowX\": \"auto\", \"tabsClientWidth\": 330, \"tabsScrollWidth\": 837, \"tabHeights\": [46, 46, 46, 46, 46, 46], \"tabGap\": \"8px\", \"cardCount\": 1, \"actionSizes\": [{\"width\": 44, \"height\": 44}, {\"width\": 44, \"height\": 44}], \"detailHidden\": true, \"summaryVisible\": true, \"theme\": \"light\"}"
+    },
+    {
+      "name": "390px light: header is a contained, rounded visual group",
+      "passed": true,
+      "details": "{\"x\": 30, \"y\": 1913.234375, \"width\": 330, \"height\": 225.859375, \"right\": 360, \"bottom\": 2139.09375}"
+    },
+    {
+      "name": "390px light: header title and primary action do not overlap",
+      "passed": true,
+      "details": "{\"title\": {\"x\": 44, \"y\": 1946.40625, \"width\": 244.25, \"height\": 40, \"right\": 288.25, \"bottom\": 1986.40625}, \"add\": {\"x\": 44, \"y\": 2025.09375, \"width\": 209.0625, \"height\": 48, \"right\": 253.0625, \"bottom\": 2073.09375}}"
+    },
+    {
+      "name": "390px light: all seven days remain visible with adequate targets",
+      "passed": true,
+      "details": "[44, 44, 44, 44, 44, 44, 44]"
+    },
+    {
+      "name": "390px light: six meal-type tabs remain available",
+      "passed": true,
+      "details": "[46, 46, 46, 46, 46, 46]"
+    },
+    {
+      "name": "390px light: meal types use a deliberate horizontal scroller",
+      "passed": true,
+      "details": "{\"display\": \"flex\", \"overflow\": \"auto\", \"client\": 330, \"scroll\": 837}"
+    },
+    {
+      "name": "390px light: meal tabs remain touch-friendly",
+      "passed": true,
+      "details": "[46, 46, 46, 46, 46, 46]"
+    },
+    {
+      "name": "390px light: meal card and its edit/delete actions remain usable",
+      "passed": true,
+      "details": "[{\"width\": 44, \"height\": 44}, {\"width\": 44, \"height\": 44}]"
+    },
+    {
+      "name": "390px light: collapsed meal details stay collapsed",
+      "passed": true,
+      "details": "Collapsed details state was changed"
+    },
+    {
+      "name": "390px light: daily summary remains visible",
+      "passed": true,
+      "details": "Daily summary unexpectedly hidden"
+    },
+    {
+      "name": "390px dark: no page horizontal overflow",
+      "passed": true,
+      "details": "{\"width\": 390, \"scrollWidth\": 390, \"head\": {\"x\": 30, \"y\": 1913.234375, \"width\": 330, \"height\": 225.859375, \"right\": 360, \"bottom\": 2139.09375}, \"title\": {\"x\": 44, \"y\": 1946.40625, \"width\": 244.25, \"height\": 40, \"right\": 288.25, \"bottom\": 1986.40625}, \"add\": {\"x\": 44, \"y\": 2025.09375, \"width\": 209.0625, \"height\": 48, \"right\": 253.0625, \"bottom\": 2073.09375}, \"headRadius\": 16, \"headBorder\": \"1px\", \"dayCount\": 7, \"dayHeights\": [44, 44, 44, 44, 44, 44, 44], \"tabsDisplay\": \"flex\", \"tabsOverflowX\": \"auto\", \"tabsClientWidth\": 330, \"tabsScrollWidth\": 837, \"tabHeights\": [46, 46, 46, 46, 46, 46], \"tabGap\": \"8px\", \"cardCount\": 1, \"actionSizes\": [{\"width\": 44, \"height\": 44}, {\"width\": 44, \"height\": 44}], \"detailHidden\": true, \"summaryVisible\": true, \"theme\": \"dark\"}"
+    },
+    {
+      "name": "390px dark: header is a contained, rounded visual group",
+      "passed": true,
+      "details": "{\"x\": 30, \"y\": 1913.234375, \"width\": 330, \"height\": 225.859375, \"right\": 360, \"bottom\": 2139.09375}"
+    },
+    {
+      "name": "390px dark: header title and primary action do not overlap",
+      "passed": true,
+      "details": "{\"title\": {\"x\": 44, \"y\": 1946.40625, \"width\": 244.25, \"height\": 40, \"right\": 288.25, \"bottom\": 1986.40625}, \"add\": {\"x\": 44, \"y\": 2025.09375, \"width\": 209.0625, \"height\": 48, \"right\": 253.0625, \"bottom\": 2073.09375}}"
+    },
+    {
+      "name": "390px dark: all seven days remain visible with adequate targets",
+      "passed": true,
+      "details": "[44, 44, 44, 44, 44, 44, 44]"
+    },
+    {
+      "name": "390px dark: six meal-type tabs remain available",
+      "passed": true,
+      "details": "[46, 46, 46, 46, 46, 46]"
+    },
+    {
+      "name": "390px dark: meal types use a deliberate horizontal scroller",
+      "passed": true,
+      "details": "{\"display\": \"flex\", \"overflow\": \"auto\", \"client\": 330, \"scroll\": 837}"
+    },
+    {
+      "name": "390px dark: meal tabs remain touch-friendly",
+      "passed": true,
+      "details": "[46, 46, 46, 46, 46, 46]"
+    },
+    {
+      "name": "390px dark: meal card and its edit/delete actions remain usable",
+      "passed": true,
+      "details": "[{\"width\": 44, \"height\": 44}, {\"width\": 44, \"height\": 44}]"
+    },
+    {
+      "name": "390px dark: collapsed meal details stay collapsed",
+      "passed": true,
+      "details": "Collapsed details state was changed"
+    },
+    {
+      "name": "390px dark: daily summary remains visible",
+      "passed": true,
+      "details": "Daily summary unexpectedly hidden"
+    },
+    {
+      "name": "600px light: no page horizontal overflow",
+      "passed": true,
+      "details": "{\"width\": 600, \"scrollWidth\": 600, \"head\": {\"x\": 30, \"y\": 1632.546875, \"width\": 540, \"height\": 225.859375, \"right\": 570, \"bottom\": 1858.40625}, \"title\": {\"x\": 44, \"y\": 1665.71875, \"width\": 244.25, \"height\": 40, \"right\": 288.25, \"bottom\": 1705.71875}, \"add\": {\"x\": 44, \"y\": 1744.40625, \"width\": 419.0625, \"height\": 48, \"right\": 463.0625, \"bottom\": 1792.40625}, \"headRadius\": 16, \"headBorder\": \"1px\", \"dayCount\": 7, \"dayHeights\": [44, 44, 44, 44, 44, 44, 44], \"tabsDisplay\": \"flex\", \"tabsOverflowX\": \"auto\", \"tabsClientWidth\": 540, \"tabsScrollWidth\": 837, \"tabHeights\": [46, 46, 46, 46, 46, 46], \"tabGap\": \"8px\", \"cardCount\": 1, \"actionSizes\": [{\"width\": 44, \"height\": 44}, {\"width\": 44, \"height\": 44}], \"detailHidden\": true, \"summaryVisible\": true, \"theme\": \"light\"}"
+    },
+    {
+      "name": "600px light: header is a contained, rounded visual group",
+      "passed": true,
+      "details": "{\"x\": 30, \"y\": 1632.546875, \"width\": 540, \"height\": 225.859375, \"right\": 570, \"bottom\": 1858.40625}"
+    },
+    {
+      "name": "600px light: header title and primary action do not overlap",
+      "passed": true,
+      "details": "{\"title\": {\"x\": 44, \"y\": 1665.71875, \"width\": 244.25, \"height\": 40, \"right\": 288.25, \"bottom\": 1705.71875}, \"add\": {\"x\": 44, \"y\": 1744.40625, \"width\": 419.0625, \"height\": 48, \"right\": 463.0625, \"bottom\": 1792.40625}}"
+    },
+    {
+      "name": "600px light: all seven days remain visible with adequate targets",
+      "passed": true,
+      "details": "[44, 44, 44, 44, 44, 44, 44]"
+    },
+    {
+      "name": "600px light: six meal-type tabs remain available",
+      "passed": true,
+      "details": "[46, 46, 46, 46, 46, 46]"
+    },
+    {
+      "name": "600px light: meal types use a deliberate horizontal scroller",
+      "passed": true,
+      "details": "{\"display\": \"flex\", \"overflow\": \"auto\", \"client\": 540, \"scroll\": 837}"
+    },
+    {
+      "name": "600px light: meal tabs remain touch-friendly",
+      "passed": true,
+      "details": "[46, 46, 46, 46, 46, 46]"
+    },
+    {
+      "name": "600px light: meal card and its edit/delete actions remain usable",
+      "passed": true,
+      "details": "[{\"width\": 44, \"height\": 44}, {\"width\": 44, \"height\": 44}]"
+    },
+    {
+      "name": "600px light: collapsed meal details stay collapsed",
+      "passed": true,
+      "details": "Collapsed details state was changed"
+    },
+    {
+      "name": "600px light: daily summary remains visible",
+      "passed": true,
+      "details": "Daily summary unexpectedly hidden"
+    },
+    {
+      "name": "600px dark: no page horizontal overflow",
+      "passed": true,
+      "details": "{\"width\": 600, \"scrollWidth\": 600, \"head\": {\"x\": 30, \"y\": 1632.546875, \"width\": 540, \"height\": 225.859375, \"right\": 570, \"bottom\": 1858.40625}, \"title\": {\"x\": 44, \"y\": 1665.71875, \"width\": 244.25, \"height\": 40, \"right\": 288.25, \"bottom\": 1705.71875}, \"add\": {\"x\": 44, \"y\": 1744.40625, \"width\": 419.0625, \"height\": 48, \"right\": 463.0625, \"bottom\": 1792.40625}, \"headRadius\": 16, \"headBorder\": \"1px\", \"dayCount\": 7, \"dayHeights\": [44, 44, 44, 44, 44, 44, 44], \"tabsDisplay\": \"flex\", \"tabsOverflowX\": \"auto\", \"tabsClientWidth\": 540, \"tabsScrollWidth\": 837, \"tabHeights\": [46, 46, 46, 46, 46, 46], \"tabGap\": \"8px\", \"cardCount\": 1, \"actionSizes\": [{\"width\": 44, \"height\": 44}, {\"width\": 44, \"height\": 44}], \"detailHidden\": true, \"summaryVisible\": true, \"theme\": \"dark\"}"
+    },
+    {
+      "name": "600px dark: header is a contained, rounded visual group",
+      "passed": true,
+      "details": "{\"x\": 30, \"y\": 1632.546875, \"width\": 540, \"height\": 225.859375, \"right\": 570, \"bottom\": 1858.40625}"
+    },
+    {
+      "name": "600px dark: header title and primary action do not overlap",
+      "passed": true,
+      "details": "{\"title\": {\"x\": 44, \"y\": 1665.71875, \"width\": 244.25, \"height\": 40, \"right\": 288.25, \"bottom\": 1705.71875}, \"add\": {\"x\": 44, \"y\": 1744.40625, \"width\": 419.0625, \"height\": 48, \"right\": 463.0625, \"bottom\": 1792.40625}}"
+    },
+    {
+      "name": "600px dark: all seven days remain visible with adequate targets",
+      "passed": true,
+      "details": "[44, 44, 44, 44, 44, 44, 44]"
+    },
+    {
+      "name": "600px dark: six meal-type tabs remain available",
+      "passed": true,
+      "details": "[46, 46, 46, 46, 46, 46]"
+    },
+    {
+      "name": "600px dark: meal types use a deliberate horizontal scroller",
+      "passed": true,
+      "details": "{\"display\": \"flex\", \"overflow\": \"auto\", \"client\": 540, \"scroll\": 837}"
+    },
+    {
+      "name": "600px dark: meal tabs remain touch-friendly",
+      "passed": true,
+      "details": "[46, 46, 46, 46, 46, 46]"
+    },
+    {
+      "name": "600px dark: meal card and its edit/delete actions remain usable",
+      "passed": true,
+      "details": "[{\"width\": 44, \"height\": 44}, {\"width\": 44, \"height\": 44}]"
+    },
+    {
+      "name": "600px dark: collapsed meal details stay collapsed",
+      "passed": true,
+      "details": "Collapsed details state was changed"
+    },
+    {
+      "name": "600px dark: daily summary remains visible",
+      "passed": true,
+      "details": "Daily summary unexpectedly hidden"
+    },
+    {
+      "name": "768px light: no page horizontal overflow",
+      "passed": true,
+      "details": "{\"width\": 768, \"scrollWidth\": 768, \"head\": {\"x\": 32.65625, \"y\": 1494.703125, \"width\": 702.6875, \"height\": 186.859375, \"right\": 735.34375, \"bottom\": 1681.5625}, \"title\": {\"x\": 47.46875, \"y\": 1531.953125, \"width\": 252.65625, \"height\": 45, \"right\": 300.125, \"bottom\": 1576.953125}, \"add\": {\"x\": 328.984375, \"y\": 1619.5625, \"width\": 154, \"height\": 46, \"right\": 482.984375, \"bottom\": 1665.5625}, \"headRadius\": 18, \"headBorder\": \"1px\", \"dayCount\": 7, \"dayHeights\": [46, 46, 46, 46, 46, 46, 46], \"tabsDisplay\": \"grid\", \"tabsOverflowX\": \"visible\", \"tabsClientWidth\": 703, \"tabsScrollWidth\": 703, \"tabHeights\": [46, 46, 46, 46, 46, 46], \"tabGap\": \"8px\", \"cardCount\": 1, \"actionSizes\": [{\"width\": 44, \"height\": 44}, {\"width\": 44, \"height\": 44}], \"detailHidden\": true, \"summaryVisible\": true, \"theme\": \"light\"}"
+    },
+    {
+      "name": "768px light: header is a contained, rounded visual group",
+      "passed": true,
+      "details": "{\"x\": 32.65625, \"y\": 1494.703125, \"width\": 702.6875, \"height\": 186.859375, \"right\": 735.34375, \"bottom\": 1681.5625}"
+    },
+    {
+      "name": "768px light: header title and primary action do not overlap",
+      "passed": true,
+      "details": "{\"title\": {\"x\": 47.46875, \"y\": 1531.953125, \"width\": 252.65625, \"height\": 45, \"right\": 300.125, \"bottom\": 1576.953125}, \"add\": {\"x\": 328.984375, \"y\": 1619.5625, \"width\": 154, \"height\": 46, \"right\": 482.984375, \"bottom\": 1665.5625}}"
+    },
+    {
+      "name": "768px light: all seven days remain visible with adequate targets",
+      "passed": true,
+      "details": "[46, 46, 46, 46, 46, 46, 46]"
+    },
+    {
+      "name": "768px light: six meal-type tabs remain available",
+      "passed": true,
+      "details": "[46, 46, 46, 46, 46, 46]"
+    },
+    {
+      "name": "768px light: meal types retain a desktop grid",
+      "passed": true,
+      "details": "grid"
+    },
+    {
+      "name": "768px light: meal card and its edit/delete actions remain usable",
+      "passed": true,
+      "details": "[{\"width\": 44, \"height\": 44}, {\"width\": 44, \"height\": 44}]"
+    },
+    {
+      "name": "768px light: collapsed meal details stay collapsed",
+      "passed": true,
+      "details": "Collapsed details state was changed"
+    },
+    {
+      "name": "768px light: daily summary remains visible",
+      "passed": true,
+      "details": "Daily summary unexpectedly hidden"
+    },
+    {
+      "name": "768px dark: no page horizontal overflow",
+      "passed": true,
+      "details": "{\"width\": 768, \"scrollWidth\": 768, \"head\": {\"x\": 32.65625, \"y\": 1494.703125, \"width\": 702.6875, \"height\": 186.859375, \"right\": 735.34375, \"bottom\": 1681.5625}, \"title\": {\"x\": 47.46875, \"y\": 1531.953125, \"width\": 252.65625, \"height\": 45, \"right\": 300.125, \"bottom\": 1576.953125}, \"add\": {\"x\": 328.984375, \"y\": 1619.5625, \"width\": 154, \"height\": 46, \"right\": 482.984375, \"bottom\": 1665.5625}, \"headRadius\": 18, \"headBorder\": \"1px\", \"dayCount\": 7, \"dayHeights\": [46, 46, 46, 46, 46, 46, 46], \"tabsDisplay\": \"grid\", \"tabsOverflowX\": \"visible\", \"tabsClientWidth\": 703, \"tabsScrollWidth\": 703, \"tabHeights\": [46, 46, 46, 46, 46, 46], \"tabGap\": \"8px\", \"cardCount\": 1, \"actionSizes\": [{\"width\": 44, \"height\": 44}, {\"width\": 44, \"height\": 44}], \"detailHidden\": true, \"summaryVisible\": true, \"theme\": \"dark\"}"
+    },
+    {
+      "name": "768px dark: header is a contained, rounded visual group",
+      "passed": true,
+      "details": "{\"x\": 32.65625, \"y\": 1494.703125, \"width\": 702.6875, \"height\": 186.859375, \"right\": 735.34375, \"bottom\": 1681.5625}"
+    },
+    {
+      "name": "768px dark: header title and primary action do not overlap",
+      "passed": true,
+      "details": "{\"title\": {\"x\": 47.46875, \"y\": 1531.953125, \"width\": 252.65625, \"height\": 45, \"right\": 300.125, \"bottom\": 1576.953125}, \"add\": {\"x\": 328.984375, \"y\": 1619.5625, \"width\": 154, \"height\": 46, \"right\": 482.984375, \"bottom\": 1665.5625}}"
+    },
+    {
+      "name": "768px dark: all seven days remain visible with adequate targets",
+      "passed": true,
+      "details": "[46, 46, 46, 46, 46, 46, 46]"
+    },
+    {
+      "name": "768px dark: six meal-type tabs remain available",
+      "passed": true,
+      "details": "[46, 46, 46, 46, 46, 46]"
+    },
+    {
+      "name": "768px dark: meal types retain a desktop grid",
+      "passed": true,
+      "details": "grid"
+    },
+    {
+      "name": "768px dark: meal card and its edit/delete actions remain usable",
+      "passed": true,
+      "details": "[{\"width\": 44, \"height\": 44}, {\"width\": 44, \"height\": 44}]"
+    },
+    {
+      "name": "768px dark: collapsed meal details stay collapsed",
+      "passed": true,
+      "details": "Collapsed details state was changed"
+    },
+    {
+      "name": "768px dark: daily summary remains visible",
+      "passed": true,
+      "details": "Daily summary unexpectedly hidden"
+    },
+    {
+      "name": "1024px light: no page horizontal overflow",
+      "passed": true,
+      "details": "{\"width\": 1024, \"scrollWidth\": 1024, \"head\": {\"x\": 46.546875, \"y\": 1264.59375, \"width\": 930.90625, \"height\": 126.859375, \"right\": 977.453125, \"bottom\": 1391.453125}, \"title\": {\"x\": 65.96875, \"y\": 1301.84375, \"width\": 252.65625, \"height\": 45, \"right\": 318.625, \"bottom\": 1346.84375}, \"add\": {\"x\": 804.03125, \"y\": 1305.015625, \"width\": 154, \"height\": 46, \"right\": 958.03125, \"bottom\": 1351.015625}, \"headRadius\": 18, \"headBorder\": \"1px\", \"dayCount\": 7, \"dayHeights\": [46, 46, 46, 46, 46, 46, 46], \"tabsDisplay\": \"grid\", \"tabsOverflowX\": \"visible\", \"tabsClientWidth\": 931, \"tabsScrollWidth\": 931, \"tabHeights\": [46, 46, 46, 46, 46, 46], \"tabGap\": \"8px\", \"cardCount\": 1, \"actionSizes\": [{\"width\": 44, \"height\": 44}, {\"width\": 44, \"height\": 44}], \"detailHidden\": true, \"summaryVisible\": true, \"theme\": \"light\"}"
+    },
+    {
+      "name": "1024px light: header is a contained, rounded visual group",
+      "passed": true,
+      "details": "{\"x\": 46.546875, \"y\": 1264.59375, \"width\": 930.90625, \"height\": 126.859375, \"right\": 977.453125, \"bottom\": 1391.453125}"
+    },
+    {
+      "name": "1024px light: header title and primary action do not overlap",
+      "passed": true,
+      "details": "{\"title\": {\"x\": 65.96875, \"y\": 1301.84375, \"width\": 252.65625, \"height\": 45, \"right\": 318.625, \"bottom\": 1346.84375}, \"add\": {\"x\": 804.03125, \"y\": 1305.015625, \"width\": 154, \"height\": 46, \"right\": 958.03125, \"bottom\": 1351.015625}}"
+    },
+    {
+      "name": "1024px light: all seven days remain visible with adequate targets",
+      "passed": true,
+      "details": "[46, 46, 46, 46, 46, 46, 46]"
+    },
+    {
+      "name": "1024px light: six meal-type tabs remain available",
+      "passed": true,
+      "details": "[46, 46, 46, 46, 46, 46]"
+    },
+    {
+      "name": "1024px light: meal types retain a desktop grid",
+      "passed": true,
+      "details": "grid"
+    },
+    {
+      "name": "1024px light: meal card and its edit/delete actions remain usable",
+      "passed": true,
+      "details": "[{\"width\": 44, \"height\": 44}, {\"width\": 44, \"height\": 44}]"
+    },
+    {
+      "name": "1024px light: collapsed meal details stay collapsed",
+      "passed": true,
+      "details": "Collapsed details state was changed"
+    },
+    {
+      "name": "1024px light: daily summary remains visible",
+      "passed": true,
+      "details": "Daily summary unexpectedly hidden"
+    },
+    {
+      "name": "1024px dark: no page horizontal overflow",
+      "passed": true,
+      "details": "{\"width\": 1024, \"scrollWidth\": 1024, \"head\": {\"x\": 46.546875, \"y\": 1264.59375, \"width\": 930.90625, \"height\": 126.859375, \"right\": 977.453125, \"bottom\": 1391.453125}, \"title\": {\"x\": 65.96875, \"y\": 1301.84375, \"width\": 252.65625, \"height\": 45, \"right\": 318.625, \"bottom\": 1346.84375}, \"add\": {\"x\": 804.03125, \"y\": 1305.015625, \"width\": 154, \"height\": 46, \"right\": 958.03125, \"bottom\": 1351.015625}, \"headRadius\": 18, \"headBorder\": \"1px\", \"dayCount\": 7, \"dayHeights\": [46, 46, 46, 46, 46, 46, 46], \"tabsDisplay\": \"grid\", \"tabsOverflowX\": \"visible\", \"tabsClientWidth\": 931, \"tabsScrollWidth\": 931, \"tabHeights\": [46, 46, 46, 46, 46, 46], \"tabGap\": \"8px\", \"cardCount\": 1, \"actionSizes\": [{\"width\": 44, \"height\": 44}, {\"width\": 44, \"height\": 44}], \"detailHidden\": true, \"summaryVisible\": true, \"theme\": \"dark\"}"
+    },
+    {
+      "name": "1024px dark: header is a contained, rounded visual group",
+      "passed": true,
+      "details": "{\"x\": 46.546875, \"y\": 1264.59375, \"width\": 930.90625, \"height\": 126.859375, \"right\": 977.453125, \"bottom\": 1391.453125}"
+    },
+    {
+      "name": "1024px dark: header title and primary action do not overlap",
+      "passed": true,
+      "details": "{\"title\": {\"x\": 65.96875, \"y\": 1301.84375, \"width\": 252.65625, \"height\": 45, \"right\": 318.625, \"bottom\": 1346.84375}, \"add\": {\"x\": 804.03125, \"y\": 1305.015625, \"width\": 154, \"height\": 46, \"right\": 958.03125, \"bottom\": 1351.015625}}"
+    },
+    {
+      "name": "1024px dark: all seven days remain visible with adequate targets",
+      "passed": true,
+      "details": "[46, 46, 46, 46, 46, 46, 46]"
+    },
+    {
+      "name": "1024px dark: six meal-type tabs remain available",
+      "passed": true,
+      "details": "[46, 46, 46, 46, 46, 46]"
+    },
+    {
+      "name": "1024px dark: meal types retain a desktop grid",
+      "passed": true,
+      "details": "grid"
+    },
+    {
+      "name": "1024px dark: meal card and its edit/delete actions remain usable",
+      "passed": true,
+      "details": "[{\"width\": 44, \"height\": 44}, {\"width\": 44, \"height\": 44}]"
+    },
+    {
+      "name": "1024px dark: collapsed meal details stay collapsed",
+      "passed": true,
+      "details": "Collapsed details state was changed"
+    },
+    {
+      "name": "1024px dark: daily summary remains visible",
+      "passed": true,
+      "details": "Daily summary unexpectedly hidden"
+    },
+    {
+      "name": "1366px light: no page horizontal overflow",
+      "passed": true,
+      "details": "{\"width\": 1366, \"scrollWidth\": 1366, \"head\": {\"x\": 100, \"y\": 1167.3125, \"width\": 1166, \"height\": 126.859375, \"right\": 1266, \"bottom\": 1294.171875}, \"title\": {\"x\": 120, \"y\": 1204.5625, \"width\": 292.21875, \"height\": 45, \"right\": 412.21875, \"bottom\": 1249.5625}, \"add\": {\"x\": 1092, \"y\": 1207.734375, \"width\": 154, \"height\": 46, \"right\": 1246, \"bottom\": 1253.734375}, \"headRadius\": 18, \"headBorder\": \"1px\", \"dayCount\": 7, \"dayHeights\": [46, 46, 46, 46, 46, 46, 46], \"tabsDisplay\": \"grid\", \"tabsOverflowX\": \"visible\", \"tabsClientWidth\": 1166, \"tabsScrollWidth\": 1166, \"tabHeights\": [46, 46, 46, 46, 46, 46], \"tabGap\": \"8px\", \"cardCount\": 1, \"actionSizes\": [{\"width\": 44, \"height\": 44}, {\"width\": 44, \"height\": 44}], \"detailHidden\": true, \"summaryVisible\": true, \"theme\": \"light\"}"
+    },
+    {
+      "name": "1366px light: header is a contained, rounded visual group",
+      "passed": true,
+      "details": "{\"x\": 100, \"y\": 1167.3125, \"width\": 1166, \"height\": 126.859375, \"right\": 1266, \"bottom\": 1294.171875}"
+    },
+    {
+      "name": "1366px light: header title and primary action do not overlap",
+      "passed": true,
+      "details": "{\"title\": {\"x\": 120, \"y\": 1204.5625, \"width\": 292.21875, \"height\": 45, \"right\": 412.21875, \"bottom\": 1249.5625}, \"add\": {\"x\": 1092, \"y\": 1207.734375, \"width\": 154, \"height\": 46, \"right\": 1246, \"bottom\": 1253.734375}}"
+    },
+    {
+      "name": "1366px light: all seven days remain visible with adequate targets",
+      "passed": true,
+      "details": "[46, 46, 46, 46, 46, 46, 46]"
+    },
+    {
+      "name": "1366px light: six meal-type tabs remain available",
+      "passed": true,
+      "details": "[46, 46, 46, 46, 46, 46]"
+    },
+    {
+      "name": "1366px light: meal types retain a desktop grid",
+      "passed": true,
+      "details": "grid"
+    },
+    {
+      "name": "1366px light: meal card and its edit/delete actions remain usable",
+      "passed": true,
+      "details": "[{\"width\": 44, \"height\": 44}, {\"width\": 44, \"height\": 44}]"
+    },
+    {
+      "name": "1366px light: collapsed meal details stay collapsed",
+      "passed": true,
+      "details": "Collapsed details state was changed"
+    },
+    {
+      "name": "1366px light: daily summary remains visible",
+      "passed": true,
+      "details": "Daily summary unexpectedly hidden"
+    },
+    {
+      "name": "1366px dark: no page horizontal overflow",
+      "passed": true,
+      "details": "{\"width\": 1366, \"scrollWidth\": 1366, \"head\": {\"x\": 100, \"y\": 1167.3125, \"width\": 1166, \"height\": 126.859375, \"right\": 1266, \"bottom\": 1294.171875}, \"title\": {\"x\": 120, \"y\": 1204.5625, \"width\": 292.21875, \"height\": 45, \"right\": 412.21875, \"bottom\": 1249.5625}, \"add\": {\"x\": 1092, \"y\": 1207.734375, \"width\": 154, \"height\": 46, \"right\": 1246, \"bottom\": 1253.734375}, \"headRadius\": 18, \"headBorder\": \"1px\", \"dayCount\": 7, \"dayHeights\": [46, 46, 46, 46, 46, 46, 46], \"tabsDisplay\": \"grid\", \"tabsOverflowX\": \"visible\", \"tabsClientWidth\": 1166, \"tabsScrollWidth\": 1166, \"tabHeights\": [46, 46, 46, 46, 46, 46], \"tabGap\": \"8px\", \"cardCount\": 1, \"actionSizes\": [{\"width\": 44, \"height\": 44}, {\"width\": 44, \"height\": 44}], \"detailHidden\": true, \"summaryVisible\": true, \"theme\": \"dark\"}"
+    },
+    {
+      "name": "1366px dark: header is a contained, rounded visual group",
+      "passed": true,
+      "details": "{\"x\": 100, \"y\": 1167.3125, \"width\": 1166, \"height\": 126.859375, \"right\": 1266, \"bottom\": 1294.171875}"
+    },
+    {
+      "name": "1366px dark: header title and primary action do not overlap",
+      "passed": true,
+      "details": "{\"title\": {\"x\": 120, \"y\": 1204.5625, \"width\": 292.21875, \"height\": 45, \"right\": 412.21875, \"bottom\": 1249.5625}, \"add\": {\"x\": 1092, \"y\": 1207.734375, \"width\": 154, \"height\": 46, \"right\": 1246, \"bottom\": 1253.734375}}"
+    },
+    {
+      "name": "1366px dark: all seven days remain visible with adequate targets",
+      "passed": true,
+      "details": "[46, 46, 46, 46, 46, 46, 46]"
+    },
+    {
+      "name": "1366px dark: six meal-type tabs remain available",
+      "passed": true,
+      "details": "[46, 46, 46, 46, 46, 46]"
+    },
+    {
+      "name": "1366px dark: meal types retain a desktop grid",
+      "passed": true,
+      "details": "grid"
+    },
+    {
+      "name": "1366px dark: meal card and its edit/delete actions remain usable",
+      "passed": true,
+      "details": "[{\"width\": 44, \"height\": 44}, {\"width\": 44, \"height\": 44}]"
+    },
+    {
+      "name": "1366px dark: collapsed meal details stay collapsed",
+      "passed": true,
+      "details": "Collapsed details state was changed"
+    },
+    {
+      "name": "1366px dark: daily summary remains visible",
+      "passed": true,
+      "details": "Daily summary unexpectedly hidden"
+    },
+    {
+      "name": "1920px light: no page horizontal overflow",
+      "passed": true,
+      "details": "{\"width\": 1920, \"scrollWidth\": 1920, \"head\": {\"x\": 377, \"y\": 1167.3125, \"width\": 1166, \"height\": 126.859375, \"right\": 1543, \"bottom\": 1294.171875}, \"title\": {\"x\": 397, \"y\": 1204.5625, \"width\": 325.515625, \"height\": 45, \"right\": 722.515625, \"bottom\": 1249.5625}, \"add\": {\"x\": 1369, \"y\": 1207.734375, \"width\": 154, \"height\": 46, \"right\": 1523, \"bottom\": 1253.734375}, \"headRadius\": 18, \"headBorder\": \"1px\", \"dayCount\": 7, \"dayHeights\": [46, 46, 46, 46, 46, 46, 46], \"tabsDisplay\": \"grid\", \"tabsOverflowX\": \"visible\", \"tabsClientWidth\": 1166, \"tabsScrollWidth\": 1166, \"tabHeights\": [46, 46, 46, 46, 46, 46], \"tabGap\": \"8px\", \"cardCount\": 1, \"actionSizes\": [{\"width\": 44, \"height\": 44}, {\"width\": 44, \"height\": 44}], \"detailHidden\": true, \"summaryVisible\": true, \"theme\": \"light\"}"
+    },
+    {
+      "name": "1920px light: header is a contained, rounded visual group",
+      "passed": true,
+      "details": "{\"x\": 377, \"y\": 1167.3125, \"width\": 1166, \"height\": 126.859375, \"right\": 1543, \"bottom\": 1294.171875}"
+    },
+    {
+      "name": "1920px light: header title and primary action do not overlap",
+      "passed": true,
+      "details": "{\"title\": {\"x\": 397, \"y\": 1204.5625, \"width\": 325.515625, \"height\": 45, \"right\": 722.515625, \"bottom\": 1249.5625}, \"add\": {\"x\": 1369, \"y\": 1207.734375, \"width\": 154, \"height\": 46, \"right\": 1523, \"bottom\": 1253.734375}}"
+    },
+    {
+      "name": "1920px light: all seven days remain visible with adequate targets",
+      "passed": true,
+      "details": "[46, 46, 46, 46, 46, 46, 46]"
+    },
+    {
+      "name": "1920px light: six meal-type tabs remain available",
+      "passed": true,
+      "details": "[46, 46, 46, 46, 46, 46]"
+    },
+    {
+      "name": "1920px light: meal types retain a desktop grid",
+      "passed": true,
+      "details": "grid"
+    },
+    {
+      "name": "1920px light: meal card and its edit/delete actions remain usable",
+      "passed": true,
+      "details": "[{\"width\": 44, \"height\": 44}, {\"width\": 44, \"height\": 44}]"
+    },
+    {
+      "name": "1920px light: collapsed meal details stay collapsed",
+      "passed": true,
+      "details": "Collapsed details state was changed"
+    },
+    {
+      "name": "1920px light: daily summary remains visible",
+      "passed": true,
+      "details": "Daily summary unexpectedly hidden"
+    },
+    {
+      "name": "1920px dark: no page horizontal overflow",
+      "passed": true,
+      "details": "{\"width\": 1920, \"scrollWidth\": 1920, \"head\": {\"x\": 377, \"y\": 1167.3125, \"width\": 1166, \"height\": 126.859375, \"right\": 1543, \"bottom\": 1294.171875}, \"title\": {\"x\": 397, \"y\": 1204.5625, \"width\": 325.515625, \"height\": 45, \"right\": 722.515625, \"bottom\": 1249.5625}, \"add\": {\"x\": 1369, \"y\": 1207.734375, \"width\": 154, \"height\": 46, \"right\": 1523, \"bottom\": 1253.734375}, \"headRadius\": 18, \"headBorder\": \"1px\", \"dayCount\": 7, \"dayHeights\": [46, 46, 46, 46, 46, 46, 46], \"tabsDisplay\": \"grid\", \"tabsOverflowX\": \"visible\", \"tabsClientWidth\": 1166, \"tabsScrollWidth\": 1166, \"tabHeights\": [46, 46, 46, 46, 46, 46], \"tabGap\": \"8px\", \"cardCount\": 1, \"actionSizes\": [{\"width\": 44, \"height\": 44}, {\"width\": 44, \"height\": 44}], \"detailHidden\": true, \"summaryVisible\": true, \"theme\": \"dark\"}"
+    },
+    {
+      "name": "1920px dark: header is a contained, rounded visual group",
+      "passed": true,
+      "details": "{\"x\": 377, \"y\": 1167.3125, \"width\": 1166, \"height\": 126.859375, \"right\": 1543, \"bottom\": 1294.171875}"
+    },
+    {
+      "name": "1920px dark: header title and primary action do not overlap",
+      "passed": true,
+      "details": "{\"title\": {\"x\": 397, \"y\": 1204.5625, \"width\": 325.515625, \"height\": 45, \"right\": 722.515625, \"bottom\": 1249.5625}, \"add\": {\"x\": 1369, \"y\": 1207.734375, \"width\": 154, \"height\": 46, \"right\": 1523, \"bottom\": 1253.734375}}"
+    },
+    {
+      "name": "1920px dark: all seven days remain visible with adequate targets",
+      "passed": true,
+      "details": "[46, 46, 46, 46, 46, 46, 46]"
+    },
+    {
+      "name": "1920px dark: six meal-type tabs remain available",
+      "passed": true,
+      "details": "[46, 46, 46, 46, 46, 46]"
+    },
+    {
+      "name": "1920px dark: meal types retain a desktop grid",
+      "passed": true,
+      "details": "grid"
+    },
+    {
+      "name": "1920px dark: meal card and its edit/delete actions remain usable",
+      "passed": true,
+      "details": "[{\"width\": 44, \"height\": 44}, {\"width\": 44, \"height\": 44}]"
+    },
+    {
+      "name": "1920px dark: collapsed meal details stay collapsed",
+      "passed": true,
+      "details": "Collapsed details state was changed"
+    },
+    {
+      "name": "1920px dark: daily summary remains visible",
+      "passed": true,
+      "details": "Daily summary unexpectedly hidden"
+    }
+  ]
+}

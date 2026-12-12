@@ -1,0 +1,147 @@
+{
+  "checks": [
+    {
+      "name": "complete item offers an explicit review action",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "negative values are blocked from verification",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "nutrients declared missing block verification",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "review dialog shows source and nutrient values",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "confirmation is disabled until the user checks the acknowledgement",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "explicit acknowledgement enables the final action",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "cancel closes the review without changing the food",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "nutritional inconsistency is visible before verification",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "stale report is rejected and does not mark the record verified",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "account switch before submit blocks the write",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "fresh explicit confirmation is stored and report refreshes",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "review dialog avoids horizontal document overflow at six widths",
+      "passed": true,
+      "result": [
+        {
+          "width": 320,
+          "document": 320,
+          "dialog": 302,
+          "client": 302
+        },
+        {
+          "width": 360,
+          "document": 360,
+          "dialog": 342,
+          "client": 342
+        },
+        {
+          "width": 390,
+          "document": 390,
+          "dialog": 372,
+          "client": 372
+        },
+        {
+          "width": 768,
+          "document": 768,
+          "dialog": 678,
+          "client": 678
+        },
+        {
+          "width": 1024,
+          "document": 1024,
+          "dialog": 678,
+          "client": 678
+        },
+        {
+          "width": 1440,
+          "document": 1440,
+          "dialog": 678,
+          "client": 678
+        }
+      ]
+    },
+    {
+      "name": "dialog has named accessible semantics",
+      "passed": true,
+      "result": null
+    }
+  ],
+  "passed": 13,
+  "total": 13,
+  "failures": [],
+  "widths": [
+    {
+      "width": 320,
+      "document": 320,
+      "dialog": 302,
+      "client": 302
+    },
+    {
+      "width": 360,
+      "document": 360,
+      "dialog": 342,
+      "client": 342
+    },
+    {
+      "width": 390,
+      "document": 390,
+      "dialog": 372,
+      "client": 372
+    },
+    {
+      "width": 768,
+      "document": 768,
+      "dialog": 678,
+      "client": 678
+    },
+    {
+      "width": 1024,
+      "document": 1024,
+      "dialog": 678,
+      "client": 678
+    },
+    {
+      "width": 1440,
+      "document": 1440,
+      "dialog": 678,
+      "client": 678
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "stage": "E70 pantry keyboard focus",
+  "passed": 7,
+  "total": 7,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "Despensa abre con inventario y conserva el foco en el disparador del diálogo",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "El foco vuelve a la pestaña activa después de cambiar a Faltantes de compras",
+      "passed": true,
+      "detail": "{\"active\": \"Faltantes de compras\", \"focused\": \"Faltantes de compras\", \"focusedClass\": \"nutrition-pantry-tab\", \"inside\": true}"
+    },
+    {
+      "name": "El foco vuelve a la pestaña activa después de cambiar a Uso de comidas",
+      "passed": true,
+      "detail": "{\"active\": \"Uso de comidas\", \"focused\": \"Uso de comidas\", \"focusedClass\": \"nutrition-pantry-tab\", \"inside\": true}"
+    },
+    {
+      "name": "El foco vuelve a la pestaña activa después de cambiar a Movimientos",
+      "passed": true,
+      "detail": "{\"active\": \"Movimientos\", \"focused\": \"Movimientos\", \"focusedClass\": \"nutrition-pantry-tab\", \"inside\": true}"
+    },
+    {
+      "name": "El foco vuelve a la pestaña activa después de cambiar a Inventario",
+      "passed": true,
+      "detail": "{\"active\": \"Inventario\", \"focused\": \"Inventario\", \"focusedClass\": \"nutrition-pantry-tab\", \"inside\": true}"
+    },
+    {
+      "name": "La activación con Enter conserva el foco después del redibujado",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Al cerrar la despensa el foco vuelve al botón que la abrió",
+      "passed": true,
+      "detail": ""
+    }
+  ]
+}

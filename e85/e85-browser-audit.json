@@ -1,0 +1,128 @@
+{
+  "stage": "E85",
+  "passed": 20,
+  "total": 20,
+  "failures": [],
+  "checks": [
+    {
+      "name": "recipe editor loads account-owned quick picks from Mis alimentos",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "quick pick exposes quality state without claiming source-only data is verified",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "quick pick reuses the existing local-first recipe search",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "temporary quick-pick status clears after search results arrive",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "recipe search results receive source badges",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "source filter toolbar exposes personal foods and catalog results",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "personal-food filter hides catalog and external results without modifying the search response",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "catalog filter exposes only the locally shared catalog result",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "same-name ingredient requires confirmation before duplicate insertion",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "second explicit activation permits intentional repeated ingredient",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "library food cards receive a per-food history shortcut",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "duplicate candidates also receive individual history shortcuts",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "history shortcut delegates to E58 with food ID and expected account",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "library closes before history opens to avoid competing modal handlers",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "account switch during personal-food loading never renders stale account items",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "quick food panel fits 320px viewport",
+      "passed": true,
+      "result": {
+        "viewport": 320,
+        "doc": 320,
+        "quick": 258
+      }
+    },
+    {
+      "name": "quick food panel fits 360px viewport",
+      "passed": true,
+      "result": {
+        "viewport": 360,
+        "doc": 360,
+        "quick": 298
+      }
+    },
+    {
+      "name": "quick food panel fits 390px viewport",
+      "passed": true,
+      "result": {
+        "viewport": 390,
+        "doc": 390,
+        "quick": 328
+      }
+    },
+    {
+      "name": "quick food panel fits 768px viewport",
+      "passed": true,
+      "result": {
+        "viewport": 768,
+        "doc": 768,
+        "quick": 690
+      }
+    },
+    {
+      "name": "quick food panel fits 1366px viewport",
+      "passed": true,
+      "result": {
+        "viewport": 1366,
+        "doc": 1366,
+        "quick": 690
+      }
+    }
+  ]
+}

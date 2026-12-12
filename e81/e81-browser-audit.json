@@ -1,0 +1,203 @@
+{
+  "audit": "E81 goal-summary compaction and label portion converter",
+  "passed": true,
+  "checks": 29,
+  "failures": [],
+  "results": [
+    {
+      "name": "redundant daily-goals strip is visually removed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "four consumption cards remain visible",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "goal disclosure and controls remain available",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rendering may still update the hidden summary node without an exception",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "goal cards no longer reserve the old summary margin",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "portion converter is integrated once and starts collapsed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "existing per-100-g fields and values remain unchanged before conversion",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "preview converts a 45 g label serving to 100 g without changing the main form",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unreported fiber is not fabricated and preservation is explained",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "apply action becomes enabled only after valid values are complete",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "apply copies only converted required values and preserves existing fiber when unreported",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "apply clearly says values are not stored until the normal save action",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "E68 advisory receives input events from converted values",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "reported fiber is converted and applied",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "zero-gram portion is rejected and apply is disabled",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "invalid conversion cannot alter the existing form values",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "clear resets only helper inputs and leaves already applied form values intact",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "conversion helper has labelled fields, live status and keyboard focus",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "conversion does not use persistence or alter the save handler",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "light theme layout has no horizontal overflow at 320px",
+      "passed": true,
+      "detail": {
+        "width": 320,
+        "doc": 320,
+        "helper": 276,
+        "form": 304
+      }
+    },
+    {
+      "name": "light theme layout has no horizontal overflow at 360px",
+      "passed": true,
+      "detail": {
+        "width": 360,
+        "doc": 360,
+        "helper": 316,
+        "form": 344
+      }
+    },
+    {
+      "name": "light theme layout has no horizontal overflow at 390px",
+      "passed": true,
+      "detail": {
+        "width": 390,
+        "doc": 390,
+        "helper": 346,
+        "form": 374
+      }
+    },
+    {
+      "name": "light theme layout has no horizontal overflow at 768px",
+      "passed": true,
+      "detail": {
+        "width": 768,
+        "doc": 768,
+        "helper": 704,
+        "form": 740
+      }
+    },
+    {
+      "name": "light theme layout has no horizontal overflow at 1366px",
+      "passed": true,
+      "detail": {
+        "width": 1366,
+        "doc": 1366,
+        "helper": 724,
+        "form": 760
+      }
+    },
+    {
+      "name": "dark theme layout has no horizontal overflow at 320px",
+      "passed": true,
+      "detail": {
+        "width": 320,
+        "doc": 320,
+        "helper": 276,
+        "form": 304
+      }
+    },
+    {
+      "name": "dark theme layout has no horizontal overflow at 360px",
+      "passed": true,
+      "detail": {
+        "width": 360,
+        "doc": 360,
+        "helper": 316,
+        "form": 344
+      }
+    },
+    {
+      "name": "dark theme layout has no horizontal overflow at 390px",
+      "passed": true,
+      "detail": {
+        "width": 390,
+        "doc": 390,
+        "helper": 346,
+        "form": 374
+      }
+    },
+    {
+      "name": "dark theme layout has no horizontal overflow at 768px",
+      "passed": true,
+      "detail": {
+        "width": 768,
+        "doc": 768,
+        "helper": 704,
+        "form": 740
+      }
+    },
+    {
+      "name": "dark theme layout has no horizontal overflow at 1366px",
+      "passed": true,
+      "detail": {
+        "width": 1366,
+        "doc": 1366,
+        "helper": 724,
+        "form": 760
+      }
+    }
+  ]
+}

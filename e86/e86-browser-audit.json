@@ -1,0 +1,145 @@
+{
+  "stage": "E86",
+  "passed": 11,
+  "total": 11,
+  "failures": [],
+  "checks": [
+    {
+      "name": "per-ingredient quality summary includes source and review counts",
+      "passed": true,
+      "details": "Detalle de calidad por ingrediente\n2 ingredientes · 1 verificado · 1 por revisar\n⌄"
+    },
+    {
+      "name": "personal food origin is clearly distinguished",
+      "passed": true,
+      "details": "Detalle de calidad por ingrediente\n2 ingredientes · 1 verificado · 1 por revisar\n⌄\n1 propios\n1 con datos nutricionales pendientes\n1 sin equivalencia confirmada\nAvena casera\nMis alimentos\nVerificado\nEquivalencia: 100 g\nMi cocina · Crudo · Unidad: g\nHarina de ejemplo\nCatálogo\nDatos por revisar\nEquivalencia pendiente\nSin especificar · Unidad: portion · No informados: fibra\n\nEstos indicadores describen la información disponible en cada ficha. “Verificado” significa revisado por vos; no es una certificación independiente."
+    },
+    {
+      "name": "incomplete metric and missing equivalence are exposed",
+      "passed": true,
+      "details": "Detalle de calidad por ingrediente\n2 ingredientes · 1 verificado · 1 por revisar\n⌄\n1 propios\n1 con datos nutricionales pendientes\n1 sin equivalencia confirmada\nAvena casera\nMis alimentos\nVerificado\nEquivalencia: 100 g\nMi cocina · Crudo · Unidad: g\nHarina de ejemplo\nCatálogo\nDatos por revisar\nEquivalencia pendiente\nSin especificar · Unidad: portion · No informados: fibra\n\nEstos indicadores describen la información disponible en cada ficha. “Verificado” significa revisado por vos; no es una certificación independiente."
+    },
+    {
+      "name": "ingredient details are progressively disclosed",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "save failure explains that remote confirmation is uncertain",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "existing E53 recipe-quality container follows the actual body.light theme contract",
+      "passed": true,
+      "details": {
+        "dark": "rgb(30, 41, 59)",
+        "light": "rgb(244, 248, 245)"
+      }
+    },
+    {
+      "name": "draft recovery download contains the current editable recipe snapshot",
+      "passed": true,
+      "details": {
+        "format": "agenda-fich-recipe-draft",
+        "version": 1,
+        "exportedAt": "2026-12-10T20:28:10.503Z",
+        "purpose": "Copia local de recuperación. No confirma que la receta se haya guardado en Supabase.",
+        "recipe": {
+          "name": "Avena y fruta",
+          "servings": 2,
+          "ingredients": [
+            {
+              "name": "Avena casera",
+              "brand": "Mi cocina",
+              "user_food_id": "food-1",
+              "source": "user_food",
+              "nutrition_quality_status": "user_verified",
+              "nutrition_missing_fields": [],
+              "quantity": 100,
+              "unit": "g",
+              "quantity_in_grams": 100,
+              "preparation_state": "raw"
+            },
+            {
+              "name": "Harina de ejemplo",
+              "catalog_id": "catalog-2",
+              "source": "catalog",
+              "nutrition_quality_status": "incomplete",
+              "nutrition_missing_fields": [
+                "fiber"
+              ],
+              "quantity": 1,
+              "unit": "portion",
+              "quantity_in_grams": null,
+              "preparation_state": "unspecified"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "download explicitly does not claim remote persistence",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "ingredient search retry delegates to the existing read-only search button",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "search recovery action disappears after a successful result state",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "no horizontal overflow across six responsive widths",
+      "passed": true,
+      "details": [
+        {
+          "viewport": 320,
+          "document": 320,
+          "modal": 320,
+          "recovery": 272,
+          "summary": 244
+        },
+        {
+          "viewport": 360,
+          "document": 360,
+          "modal": 360,
+          "recovery": 312,
+          "summary": 284
+        },
+        {
+          "viewport": 390,
+          "document": 390,
+          "modal": 390,
+          "recovery": 342,
+          "summary": 314
+        },
+        {
+          "viewport": 768,
+          "document": 768,
+          "modal": 768,
+          "recovery": 682,
+          "summary": 648
+        },
+        {
+          "viewport": 1024,
+          "document": 1024,
+          "modal": 1024,
+          "recovery": 682,
+          "summary": 648
+        },
+        {
+          "viewport": 1366,
+          "document": 1366,
+          "modal": 1366,
+          "recovery": 682,
+          "summary": 648
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,169 @@
+{
+  "audit": "E64 meal details disclosure",
+  "passed": true,
+  "checks": 24,
+  "viewThemeCases": 8,
+  "failures": [],
+  "results": [
+    {
+      "viewport": "320-mobile",
+      "theme": "light",
+      "initialOpen": false,
+      "firstToggle": {
+        "open": true,
+        "display": "grid",
+        "height": 116,
+        "bodyText": "Avena 50 g, yogur natural 150 g y banana 80 gDesayuno de pruebaCal: 350Prot: 19 gHora: 08:00",
+        "label": "Ocultar detalles"
+      },
+      "secondToggle": {
+        "open": false,
+        "display": "none",
+        "height": 0,
+        "bodyText": "Avena 50 g, yogur natural 150 g y banana 80 gDesayuno de pruebaCal: 350Prot: 19 gHora: 08:00",
+        "label": "Ver detalles"
+      },
+      "passes": true
+    },
+    {
+      "viewport": "320-mobile",
+      "theme": "dark",
+      "initialOpen": false,
+      "firstToggle": {
+        "open": true,
+        "display": "grid",
+        "height": 116,
+        "bodyText": "Avena 50 g, yogur natural 150 g y banana 80 gDesayuno de pruebaCal: 350Prot: 19 gHora: 08:00",
+        "label": "Ocultar detalles"
+      },
+      "secondToggle": {
+        "open": false,
+        "display": "none",
+        "height": 0,
+        "bodyText": "Avena 50 g, yogur natural 150 g y banana 80 gDesayuno de pruebaCal: 350Prot: 19 gHora: 08:00",
+        "label": "Ocultar detalles"
+      },
+      "passes": true
+    },
+    {
+      "viewport": "390-mobile",
+      "theme": "light",
+      "initialOpen": false,
+      "firstToggle": {
+        "open": true,
+        "display": "grid",
+        "height": 97,
+        "bodyText": "Avena 50 g, yogur natural 150 g y banana 80 gDesayuno de pruebaCal: 350Prot: 19 gHora: 08:00",
+        "label": "Ocultar detalles"
+      },
+      "secondToggle": {
+        "open": false,
+        "display": "none",
+        "height": 0,
+        "bodyText": "Avena 50 g, yogur natural 150 g y banana 80 gDesayuno de pruebaCal: 350Prot: 19 gHora: 08:00",
+        "label": "Ocultar detalles"
+      },
+      "passes": true
+    },
+    {
+      "viewport": "390-mobile",
+      "theme": "dark",
+      "initialOpen": false,
+      "firstToggle": {
+        "open": true,
+        "display": "grid",
+        "height": 97,
+        "bodyText": "Avena 50 g, yogur natural 150 g y banana 80 gDesayuno de pruebaCal: 350Prot: 19 gHora: 08:00",
+        "label": "Ocultar detalles"
+      },
+      "secondToggle": {
+        "open": false,
+        "display": "none",
+        "height": 0,
+        "bodyText": "Avena 50 g, yogur natural 150 g y banana 80 gDesayuno de pruebaCal: 350Prot: 19 gHora: 08:00",
+        "label": "Ocultar detalles"
+      },
+      "passes": true
+    },
+    {
+      "viewport": "768-tablet",
+      "theme": "light",
+      "initialOpen": false,
+      "firstToggle": {
+        "open": true,
+        "display": "grid",
+        "height": 97,
+        "bodyText": "Avena 50 g, yogur natural 150 g y banana 80 gDesayuno de pruebaCal: 350Prot: 19 gHora: 08:00",
+        "label": "Ocultar detalles"
+      },
+      "secondToggle": {
+        "open": false,
+        "display": "none",
+        "height": 0,
+        "bodyText": "Avena 50 g, yogur natural 150 g y banana 80 gDesayuno de pruebaCal: 350Prot: 19 gHora: 08:00",
+        "label": "Ingredientes, notas y nutrientes"
+      },
+      "passes": true
+    },
+    {
+      "viewport": "768-tablet",
+      "theme": "dark",
+      "initialOpen": false,
+      "firstToggle": {
+        "open": true,
+        "display": "grid",
+        "height": 97,
+        "bodyText": "Avena 50 g, yogur natural 150 g y banana 80 gDesayuno de pruebaCal: 350Prot: 19 gHora: 08:00",
+        "label": "Ocultar detalles"
+      },
+      "secondToggle": {
+        "open": false,
+        "display": "none",
+        "height": 0,
+        "bodyText": "Avena 50 g, yogur natural 150 g y banana 80 gDesayuno de pruebaCal: 350Prot: 19 gHora: 08:00",
+        "label": "Ingredientes, notas y nutrientes"
+      },
+      "passes": true
+    },
+    {
+      "viewport": "1366-desktop",
+      "theme": "light",
+      "initialOpen": false,
+      "firstToggle": {
+        "open": true,
+        "display": "grid",
+        "height": 97,
+        "bodyText": "Avena 50 g, yogur natural 150 g y banana 80 gDesayuno de pruebaCal: 350Prot: 19 gHora: 08:00",
+        "label": "Ocultar detalles"
+      },
+      "secondToggle": {
+        "open": false,
+        "display": "none",
+        "height": 0,
+        "bodyText": "Avena 50 g, yogur natural 150 g y banana 80 gDesayuno de pruebaCal: 350Prot: 19 gHora: 08:00",
+        "label": "Ocultar detalles"
+      },
+      "passes": true
+    },
+    {
+      "viewport": "1366-desktop",
+      "theme": "dark",
+      "initialOpen": false,
+      "firstToggle": {
+        "open": true,
+        "display": "grid",
+        "height": 97,
+        "bodyText": "Avena 50 g, yogur natural 150 g y banana 80 gDesayuno de pruebaCal: 350Prot: 19 gHora: 08:00",
+        "label": "Ocultar detalles"
+      },
+      "secondToggle": {
+        "open": false,
+        "display": "none",
+        "height": 0,
+        "bodyText": "Avena 50 g, yogur natural 150 g y banana 80 gDesayuno de pruebaCal: 350Prot: 19 gHora: 08:00",
+        "label": "Ocultar detalles"
+      },
+      "passes": true
+    }
+  ]
+}

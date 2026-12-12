@@ -1,0 +1,813 @@
+{
+  "stage": "E90 — Búsqueda en herramientas de Alimentación",
+  "scope": "DOM de herramientas con botones simulados; sin llamadas a Supabase ni operaciones de datos.",
+  "passed": 128,
+  "total": 128,
+  "failed": 0,
+  "screenshots": [
+    "tests/artifacts/e90/e90-tool-search-mobile-light.png",
+    "tests/artifacts/e90/e90-tool-search-desktop-light.png"
+  ],
+  "checks": [
+    {
+      "check": "dark 320px: search component mounts inside existing tool hub",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "dark 320px: search remains hidden while disclosure is closed",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "dark 320px: search appears after opening tools",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "dark 320px: field reaches 44px touch target",
+      "passed": true,
+      "details": {
+        "height": 46,
+        "left": 31,
+        "right": 291,
+        "focus": "none"
+      }
+    },
+    {
+      "check": "dark 320px: no horizontal overflow",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "dark 320px: search by tool name filters to pantry action",
+      "passed": true,
+      "details": [
+        "nutritionPantryBtn"
+      ]
+    },
+    {
+      "check": "dark 320px: result count is announced",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "dark 320px: unrelated groups are hidden",
+      "passed": true,
+      "details": [
+        "organize"
+      ]
+    },
+    {
+      "check": "dark 320px: category search returns all Planificar tools",
+      "passed": true,
+      "details": [
+        "nutritionGoalBtn",
+        "nutritionWeeklyPlannerBtn",
+        "nutritionCopyDayBtn"
+      ]
+    },
+    {
+      "check": "dark 320px: category search returns all Consultar tools",
+      "passed": true,
+      "details": [
+        "nutritionHistoryBtn",
+        "nutritionStatsBtn",
+        "nutritionQualityOpen"
+      ]
+    },
+    {
+      "check": "dark 320px: no-match feedback is clear",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "dark 320px: clearing restores all original tools",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "dark 320px: dynamically added tools join the live search",
+      "passed": true,
+      "details": [
+        "nutritionPantryBtn",
+        "nutritionE90DynamicBtn"
+      ]
+    },
+    {
+      "check": "dark 320px: existing button node and handler remain active",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "dark 320px: Escape clears the query without closing the hub",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "dark 320px: keyboard focus remains available on existing disclosure",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "light 320px: search component mounts inside existing tool hub",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "light 320px: search remains hidden while disclosure is closed",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "light 320px: search appears after opening tools",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "light 320px: field reaches 44px touch target",
+      "passed": true,
+      "details": {
+        "height": 46,
+        "left": 31,
+        "right": 291,
+        "focus": "none"
+      }
+    },
+    {
+      "check": "light 320px: no horizontal overflow",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "light 320px: search by tool name filters to pantry action",
+      "passed": true,
+      "details": [
+        "nutritionPantryBtn"
+      ]
+    },
+    {
+      "check": "light 320px: result count is announced",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "light 320px: unrelated groups are hidden",
+      "passed": true,
+      "details": [
+        "organize"
+      ]
+    },
+    {
+      "check": "light 320px: category search returns all Planificar tools",
+      "passed": true,
+      "details": [
+        "nutritionGoalBtn",
+        "nutritionWeeklyPlannerBtn",
+        "nutritionCopyDayBtn"
+      ]
+    },
+    {
+      "check": "light 320px: category search returns all Consultar tools",
+      "passed": true,
+      "details": [
+        "nutritionHistoryBtn",
+        "nutritionStatsBtn",
+        "nutritionQualityOpen"
+      ]
+    },
+    {
+      "check": "light 320px: no-match feedback is clear",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "light 320px: clearing restores all original tools",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "light 320px: dynamically added tools join the live search",
+      "passed": true,
+      "details": [
+        "nutritionPantryBtn",
+        "nutritionE90DynamicBtn"
+      ]
+    },
+    {
+      "check": "light 320px: existing button node and handler remain active",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "light 320px: Escape clears the query without closing the hub",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "light 320px: keyboard focus remains available on existing disclosure",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "dark 390px: search component mounts inside existing tool hub",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "dark 390px: search remains hidden while disclosure is closed",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "dark 390px: search appears after opening tools",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "dark 390px: field reaches 44px touch target",
+      "passed": true,
+      "details": {
+        "height": 46,
+        "left": 31,
+        "right": 361,
+        "focus": "none"
+      }
+    },
+    {
+      "check": "dark 390px: no horizontal overflow",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "dark 390px: search by tool name filters to pantry action",
+      "passed": true,
+      "details": [
+        "nutritionPantryBtn"
+      ]
+    },
+    {
+      "check": "dark 390px: result count is announced",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "dark 390px: unrelated groups are hidden",
+      "passed": true,
+      "details": [
+        "organize"
+      ]
+    },
+    {
+      "check": "dark 390px: category search returns all Planificar tools",
+      "passed": true,
+      "details": [
+        "nutritionGoalBtn",
+        "nutritionWeeklyPlannerBtn",
+        "nutritionCopyDayBtn"
+      ]
+    },
+    {
+      "check": "dark 390px: category search returns all Consultar tools",
+      "passed": true,
+      "details": [
+        "nutritionHistoryBtn",
+        "nutritionStatsBtn",
+        "nutritionQualityOpen"
+      ]
+    },
+    {
+      "check": "dark 390px: no-match feedback is clear",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "dark 390px: clearing restores all original tools",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "dark 390px: dynamically added tools join the live search",
+      "passed": true,
+      "details": [
+        "nutritionPantryBtn",
+        "nutritionE90DynamicBtn"
+      ]
+    },
+    {
+      "check": "dark 390px: existing button node and handler remain active",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "dark 390px: Escape clears the query without closing the hub",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "dark 390px: keyboard focus remains available on existing disclosure",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "light 390px: search component mounts inside existing tool hub",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "light 390px: search remains hidden while disclosure is closed",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "light 390px: search appears after opening tools",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "light 390px: field reaches 44px touch target",
+      "passed": true,
+      "details": {
+        "height": 46,
+        "left": 31,
+        "right": 361,
+        "focus": "none"
+      }
+    },
+    {
+      "check": "light 390px: no horizontal overflow",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "light 390px: search by tool name filters to pantry action",
+      "passed": true,
+      "details": [
+        "nutritionPantryBtn"
+      ]
+    },
+    {
+      "check": "light 390px: result count is announced",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "light 390px: unrelated groups are hidden",
+      "passed": true,
+      "details": [
+        "organize"
+      ]
+    },
+    {
+      "check": "light 390px: category search returns all Planificar tools",
+      "passed": true,
+      "details": [
+        "nutritionGoalBtn",
+        "nutritionWeeklyPlannerBtn",
+        "nutritionCopyDayBtn"
+      ]
+    },
+    {
+      "check": "light 390px: category search returns all Consultar tools",
+      "passed": true,
+      "details": [
+        "nutritionHistoryBtn",
+        "nutritionStatsBtn",
+        "nutritionQualityOpen"
+      ]
+    },
+    {
+      "check": "light 390px: no-match feedback is clear",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "light 390px: clearing restores all original tools",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "light 390px: dynamically added tools join the live search",
+      "passed": true,
+      "details": [
+        "nutritionPantryBtn",
+        "nutritionE90DynamicBtn"
+      ]
+    },
+    {
+      "check": "light 390px: existing button node and handler remain active",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "light 390px: Escape clears the query without closing the hub",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "light 390px: keyboard focus remains available on existing disclosure",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "dark 768px: search component mounts inside existing tool hub",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "dark 768px: search remains hidden while disclosure is closed",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "dark 768px: search appears after opening tools",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "dark 768px: field reaches 44px touch target",
+      "passed": true,
+      "details": {
+        "height": 44,
+        "left": 33,
+        "right": 737,
+        "focus": "none"
+      }
+    },
+    {
+      "check": "dark 768px: no horizontal overflow",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "dark 768px: search by tool name filters to pantry action",
+      "passed": true,
+      "details": [
+        "nutritionPantryBtn"
+      ]
+    },
+    {
+      "check": "dark 768px: result count is announced",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "dark 768px: unrelated groups are hidden",
+      "passed": true,
+      "details": [
+        "organize"
+      ]
+    },
+    {
+      "check": "dark 768px: category search returns all Planificar tools",
+      "passed": true,
+      "details": [
+        "nutritionGoalBtn",
+        "nutritionWeeklyPlannerBtn",
+        "nutritionCopyDayBtn"
+      ]
+    },
+    {
+      "check": "dark 768px: category search returns all Consultar tools",
+      "passed": true,
+      "details": [
+        "nutritionHistoryBtn",
+        "nutritionStatsBtn",
+        "nutritionQualityOpen"
+      ]
+    },
+    {
+      "check": "dark 768px: no-match feedback is clear",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "dark 768px: clearing restores all original tools",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "dark 768px: dynamically added tools join the live search",
+      "passed": true,
+      "details": [
+        "nutritionPantryBtn",
+        "nutritionE90DynamicBtn"
+      ]
+    },
+    {
+      "check": "dark 768px: existing button node and handler remain active",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "dark 768px: Escape clears the query without closing the hub",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "dark 768px: keyboard focus remains available on existing disclosure",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "light 768px: search component mounts inside existing tool hub",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "light 768px: search remains hidden while disclosure is closed",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "light 768px: search appears after opening tools",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "light 768px: field reaches 44px touch target",
+      "passed": true,
+      "details": {
+        "height": 44,
+        "left": 33,
+        "right": 737,
+        "focus": "none"
+      }
+    },
+    {
+      "check": "light 768px: no horizontal overflow",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "light 768px: search by tool name filters to pantry action",
+      "passed": true,
+      "details": [
+        "nutritionPantryBtn"
+      ]
+    },
+    {
+      "check": "light 768px: result count is announced",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "light 768px: unrelated groups are hidden",
+      "passed": true,
+      "details": [
+        "organize"
+      ]
+    },
+    {
+      "check": "light 768px: category search returns all Planificar tools",
+      "passed": true,
+      "details": [
+        "nutritionGoalBtn",
+        "nutritionWeeklyPlannerBtn",
+        "nutritionCopyDayBtn"
+      ]
+    },
+    {
+      "check": "light 768px: category search returns all Consultar tools",
+      "passed": true,
+      "details": [
+        "nutritionHistoryBtn",
+        "nutritionStatsBtn",
+        "nutritionQualityOpen"
+      ]
+    },
+    {
+      "check": "light 768px: no-match feedback is clear",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "light 768px: clearing restores all original tools",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "light 768px: dynamically added tools join the live search",
+      "passed": true,
+      "details": [
+        "nutritionPantryBtn",
+        "nutritionE90DynamicBtn"
+      ]
+    },
+    {
+      "check": "light 768px: existing button node and handler remain active",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "light 768px: Escape clears the query without closing the hub",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "light 768px: keyboard focus remains available on existing disclosure",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "dark 1366px: search component mounts inside existing tool hub",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "dark 1366px: search remains hidden while disclosure is closed",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "dark 1366px: search appears after opening tools",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "dark 1366px: field reaches 44px touch target",
+      "passed": true,
+      "details": {
+        "height": 44,
+        "left": 146,
+        "right": 1222,
+        "focus": "none"
+      }
+    },
+    {
+      "check": "dark 1366px: no horizontal overflow",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "dark 1366px: search by tool name filters to pantry action",
+      "passed": true,
+      "details": [
+        "nutritionPantryBtn"
+      ]
+    },
+    {
+      "check": "dark 1366px: result count is announced",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "dark 1366px: unrelated groups are hidden",
+      "passed": true,
+      "details": [
+        "organize"
+      ]
+    },
+    {
+      "check": "dark 1366px: category search returns all Planificar tools",
+      "passed": true,
+      "details": [
+        "nutritionGoalBtn",
+        "nutritionWeeklyPlannerBtn",
+        "nutritionCopyDayBtn"
+      ]
+    },
+    {
+      "check": "dark 1366px: category search returns all Consultar tools",
+      "passed": true,
+      "details": [
+        "nutritionHistoryBtn",
+        "nutritionStatsBtn",
+        "nutritionQualityOpen"
+      ]
+    },
+    {
+      "check": "dark 1366px: no-match feedback is clear",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "dark 1366px: clearing restores all original tools",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "dark 1366px: dynamically added tools join the live search",
+      "passed": true,
+      "details": [
+        "nutritionPantryBtn",
+        "nutritionE90DynamicBtn"
+      ]
+    },
+    {
+      "check": "dark 1366px: existing button node and handler remain active",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "dark 1366px: Escape clears the query without closing the hub",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "dark 1366px: keyboard focus remains available on existing disclosure",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "light 1366px: search component mounts inside existing tool hub",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "light 1366px: search remains hidden while disclosure is closed",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "light 1366px: search appears after opening tools",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "light 1366px: field reaches 44px touch target",
+      "passed": true,
+      "details": {
+        "height": 44,
+        "left": 146,
+        "right": 1222,
+        "focus": "none"
+      }
+    },
+    {
+      "check": "light 1366px: no horizontal overflow",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "light 1366px: search by tool name filters to pantry action",
+      "passed": true,
+      "details": [
+        "nutritionPantryBtn"
+      ]
+    },
+    {
+      "check": "light 1366px: result count is announced",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "light 1366px: unrelated groups are hidden",
+      "passed": true,
+      "details": [
+        "organize"
+      ]
+    },
+    {
+      "check": "light 1366px: category search returns all Planificar tools",
+      "passed": true,
+      "details": [
+        "nutritionGoalBtn",
+        "nutritionWeeklyPlannerBtn",
+        "nutritionCopyDayBtn"
+      ]
+    },
+    {
+      "check": "light 1366px: category search returns all Consultar tools",
+      "passed": true,
+      "details": [
+        "nutritionHistoryBtn",
+        "nutritionStatsBtn",
+        "nutritionQualityOpen"
+      ]
+    },
+    {
+      "check": "light 1366px: no-match feedback is clear",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "light 1366px: clearing restores all original tools",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "light 1366px: dynamically added tools join the live search",
+      "passed": true,
+      "details": [
+        "nutritionPantryBtn",
+        "nutritionE90DynamicBtn"
+      ]
+    },
+    {
+      "check": "light 1366px: existing button node and handler remain active",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "light 1366px: Escape clears the query without closing the hub",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "light 1366px: keyboard focus remains available on existing disclosure",
+      "passed": true,
+      "details": null
+    }
+  ]
+}

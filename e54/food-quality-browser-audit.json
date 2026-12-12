@@ -1,0 +1,116 @@
+{
+  "stage": "E54",
+  "checks": [
+    {
+      "name": "exact duplicate pauses save and shows provenance/nutrition context",
+      "passed": true,
+      "result": "?\nEncontramos alimentos con nombres iguales o parecidos\n\nNo se fusionará ni modificará ningún alimento automáticamente. Revisá las coincidencias antes de continuar.\n\nCoincidencia de nombre\nMis alimentos\nHarina integral\nMolino Norte · Sin especificar · Unidad: g\n340 kcal · P 12 g · C 70 g · G 2 g por 100 g\nVerificado por vos\nYa existe un alimento con el mismo nombre y una marca compatible.\nUsar alimento existente\nSeguir editando\nCrear igualmente como alimento separado\n\nSi confirmás, se conservará un registro independiente para evitar sobrescribir la coincidencia encontrada."
+    },
+    {
+      "name": "explicit create-anyway stores a separate identity instead of upserting over candidate",
+      "passed": true,
+      "result": "custom-variant-mxhttvhv6wvtlrl8"
+    },
+    {
+      "name": "no-match creation continues normal path without duplicate panel",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "lookup failure blocks silent save and offers explicit retry/override",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "explicit unverified override uses independent external identity",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "account switch during duplicate query cannot authorize save",
+      "passed": true,
+      "result": "save count unchanged"
+    },
+    {
+      "name": "quality badges correctly distinguish verified, incomplete and sourced-but-unverified data",
+      "passed": true,
+      "result": {
+        "verified": {
+          "key": "verified",
+          "label": "Verificado por vos",
+          "detail": "Marcado como revisado por vos contra la etiqueta."
+        },
+        "incomplete": {
+          "key": "incomplete",
+          "label": "Datos incompletos",
+          "detail": "Faltan: proteínas"
+        },
+        "source": {
+          "key": "source",
+          "label": "Fuente con datos · sin revisar",
+          "detail": "Hay nutrientes declarados, pero todavía no están verificados contra el envase."
+        }
+      }
+    },
+    {
+      "name": "modal fits six viewport widths without horizontal overflow",
+      "passed": true,
+      "result": [
+        {
+          "viewport": 320,
+          "doc": 320,
+          "modal": 320,
+          "form": 272
+        },
+        {
+          "viewport": 360,
+          "doc": 360,
+          "modal": 360,
+          "form": 312
+        },
+        {
+          "viewport": 390,
+          "doc": 390,
+          "modal": 390,
+          "form": 342
+        },
+        {
+          "viewport": 768,
+          "doc": 768,
+          "modal": 768,
+          "form": 682
+        },
+        {
+          "viewport": 1024,
+          "doc": 1024,
+          "modal": 1024,
+          "form": 682
+        },
+        {
+          "viewport": 1440,
+          "doc": 1440,
+          "modal": 1440,
+          "form": 682
+        }
+      ]
+    },
+    {
+      "name": "autocomplete shows sourced-but-unverified data without claiming it was checked",
+      "passed": true,
+      "result": {
+        "label": "Fuente con datos · sin revisar",
+        "detail": "Hay nutrientes declarados, pero todavía no están verificados contra el envase."
+      }
+    },
+    {
+      "name": "incomplete data is reported once and never promoted to a trusted badge",
+      "passed": true,
+      "result": "Datos incompletos: faltan proteínas"
+    }
+  ],
+  "passed": 10,
+  "total": 10,
+  "failures": [],
+  "screenshot": "tests/artifacts/e54-food-quality-mobile.png",
+  "panelScreenshot": "tests/artifacts/e54-duplicate-review-panel.png"
+}

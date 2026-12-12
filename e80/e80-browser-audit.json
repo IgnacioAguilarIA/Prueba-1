@@ -1,0 +1,261 @@
+{
+  "audit": "E80 library density and custom food editor",
+  "passed": true,
+  "checks": 36,
+  "failures": [],
+  "results": [
+    {
+      "name": "food and recipe cards progressively collapse secondary metadata",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "food names, quality states and nutrients remain visible in compact cards",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "secondary origin/ingredient/recipe details open on demand",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "details disclosure exposes the original metadata nodes",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "core fields remain visible and required after editor compaction",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "optional metadata fields move together into a collapsed/expanded section",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "existing optional values auto-expand when editing a food",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "field values and original IDs are preserved after DOM reorganization",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "editing reorganization keeps optional values in the form and does not write data",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "existing nutrition quality advisory remains attached after compaction",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "nutrition quality advisory still reacts to edited macro values",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "library light theme fits 320px without horizontal overflow",
+      "passed": true,
+      "detail": {
+        "width": 320,
+        "doc": 320,
+        "lib": 310
+      }
+    },
+    {
+      "name": "library light theme fits 360px without horizontal overflow",
+      "passed": true,
+      "detail": {
+        "width": 360,
+        "doc": 360,
+        "lib": 350
+      }
+    },
+    {
+      "name": "library light theme fits 390px without horizontal overflow",
+      "passed": true,
+      "detail": {
+        "width": 390,
+        "doc": 390,
+        "lib": 380
+      }
+    },
+    {
+      "name": "library light theme fits 768px without horizontal overflow",
+      "passed": true,
+      "detail": {
+        "width": 768,
+        "doc": 768,
+        "lib": 746
+      }
+    },
+    {
+      "name": "library light theme fits 1366px without horizontal overflow",
+      "passed": true,
+      "detail": {
+        "width": 1366,
+        "doc": 1366,
+        "lib": 1082
+      }
+    },
+    {
+      "name": "library dark theme fits 320px without horizontal overflow",
+      "passed": true,
+      "detail": {
+        "width": 320,
+        "doc": 320
+      }
+    },
+    {
+      "name": "library dark theme fits 360px without horizontal overflow",
+      "passed": true,
+      "detail": {
+        "width": 360,
+        "doc": 360
+      }
+    },
+    {
+      "name": "library dark theme fits 390px without horizontal overflow",
+      "passed": true,
+      "detail": {
+        "width": 390,
+        "doc": 390
+      }
+    },
+    {
+      "name": "library dark theme fits 768px without horizontal overflow",
+      "passed": true,
+      "detail": {
+        "width": 768,
+        "doc": 768
+      }
+    },
+    {
+      "name": "library dark theme fits 1366px without horizontal overflow",
+      "passed": true,
+      "detail": {
+        "width": 1366,
+        "doc": 1366
+      }
+    },
+    {
+      "name": "library dialog closes cleanly before testing the existing editor",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "new-food form starts with optional data collapsed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "new-food form keeps all nutritional core fields visible",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "new-food editor light theme fits 320px without horizontal overflow",
+      "passed": true,
+      "detail": {
+        "width": 320,
+        "doc": 320,
+        "form": 304
+      }
+    },
+    {
+      "name": "new-food editor light theme fits 360px without horizontal overflow",
+      "passed": true,
+      "detail": {
+        "width": 360,
+        "doc": 360,
+        "form": 344
+      }
+    },
+    {
+      "name": "new-food editor light theme fits 390px without horizontal overflow",
+      "passed": true,
+      "detail": {
+        "width": 390,
+        "doc": 390,
+        "form": 374
+      }
+    },
+    {
+      "name": "new-food editor light theme fits 768px without horizontal overflow",
+      "passed": true,
+      "detail": {
+        "width": 768,
+        "doc": 768,
+        "form": 740
+      }
+    },
+    {
+      "name": "new-food editor light theme fits 1366px without horizontal overflow",
+      "passed": true,
+      "detail": {
+        "width": 1366,
+        "doc": 1366,
+        "form": 762
+      }
+    },
+    {
+      "name": "new-food editor dark theme fits 320px without horizontal overflow",
+      "passed": true,
+      "detail": {
+        "width": 320,
+        "doc": 320
+      }
+    },
+    {
+      "name": "new-food editor dark theme fits 360px without horizontal overflow",
+      "passed": true,
+      "detail": {
+        "width": 360,
+        "doc": 360
+      }
+    },
+    {
+      "name": "new-food editor dark theme fits 390px without horizontal overflow",
+      "passed": true,
+      "detail": {
+        "width": 390,
+        "doc": 390
+      }
+    },
+    {
+      "name": "new-food editor dark theme fits 768px without horizontal overflow",
+      "passed": true,
+      "detail": {
+        "width": 768,
+        "doc": 768
+      }
+    },
+    {
+      "name": "new-food editor dark theme fits 1366px without horizontal overflow",
+      "passed": true,
+      "detail": {
+        "width": 1366,
+        "doc": 1366
+      }
+    },
+    {
+      "name": "save action retains a minimum 40px touch target",
+      "passed": true,
+      "detail": {
+        "h": 42,
+        "w": 169
+      }
+    },
+    {
+      "name": "E80 observer does not create duplicate disclosure sections",
+      "passed": true,
+      "detail": null
+    }
+  ]
+}

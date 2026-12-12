@@ -1,0 +1,1471 @@
+{
+  "stage": "E87.7 — simplificación móvil del alta de alimentos",
+  "method": "Chromium con HTML y datos ficticios, hojas locales y handlers del lector de códigos y simplificación E67.",
+  "passed": 80,
+  "total": 80,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "320px dark: long intro, step guide and helper do not consume mobile space",
+      "passed": true,
+      "details": {
+        "viewport": 320,
+        "documentWidth": 320,
+        "introCompact": true,
+        "stepsCompact": true,
+        "searchHintCompact": true,
+        "barcodeTitleCompact": true,
+        "searchVisible": true,
+        "inputHeight": 48,
+        "findHeight": 35,
+        "findWidth": 157.75,
+        "barcodeHeight": 36,
+        "barcodeButtonHeight": 36,
+        "quickSummaryHeight": 39,
+        "customSummaryHeight": 39,
+        "quickClosed": true,
+        "customClosed": true,
+        "barcodeInitiallyClosed": true,
+        "helpStillInDom": true,
+        "theme": "dark"
+      }
+    },
+    {
+      "name": "320px dark: search stays primary with comfortable 48px input",
+      "passed": true,
+      "details": {
+        "viewport": 320,
+        "documentWidth": 320,
+        "introCompact": true,
+        "stepsCompact": true,
+        "searchHintCompact": true,
+        "barcodeTitleCompact": true,
+        "searchVisible": true,
+        "inputHeight": 48,
+        "findHeight": 35,
+        "findWidth": 157.75,
+        "barcodeHeight": 36,
+        "barcodeButtonHeight": 36,
+        "quickSummaryHeight": 39,
+        "customSummaryHeight": 39,
+        "quickClosed": true,
+        "customClosed": true,
+        "barcodeInitiallyClosed": true,
+        "helpStillInDom": true,
+        "theme": "dark"
+      }
+    },
+    {
+      "name": "320px dark: full catalog search becomes a compact secondary action",
+      "passed": true,
+      "details": {
+        "viewport": 320,
+        "documentWidth": 320,
+        "introCompact": true,
+        "stepsCompact": true,
+        "searchHintCompact": true,
+        "barcodeTitleCompact": true,
+        "searchVisible": true,
+        "inputHeight": 48,
+        "findHeight": 35,
+        "findWidth": 157.75,
+        "barcodeHeight": 36,
+        "barcodeButtonHeight": 36,
+        "quickSummaryHeight": 39,
+        "customSummaryHeight": 39,
+        "quickClosed": true,
+        "customClosed": true,
+        "barcodeInitiallyClosed": true,
+        "helpStillInDom": true,
+        "theme": "dark"
+      }
+    },
+    {
+      "name": "320px dark: barcode is an accessible compact optional action",
+      "passed": true,
+      "details": {
+        "viewport": 320,
+        "documentWidth": 320,
+        "introCompact": true,
+        "stepsCompact": true,
+        "searchHintCompact": true,
+        "barcodeTitleCompact": true,
+        "searchVisible": true,
+        "inputHeight": 48,
+        "findHeight": 35,
+        "findWidth": 157.75,
+        "barcodeHeight": 36,
+        "barcodeButtonHeight": 36,
+        "quickSummaryHeight": 39,
+        "customSummaryHeight": 39,
+        "quickClosed": true,
+        "customClosed": true,
+        "barcodeInitiallyClosed": true,
+        "helpStillInDom": true,
+        "theme": "dark"
+      }
+    },
+    {
+      "name": "320px dark: recent/favorite and custom-food options stay collapsed and compact",
+      "passed": true,
+      "details": {
+        "viewport": 320,
+        "documentWidth": 320,
+        "introCompact": true,
+        "stepsCompact": true,
+        "searchHintCompact": true,
+        "barcodeTitleCompact": true,
+        "searchVisible": true,
+        "inputHeight": 48,
+        "findHeight": 35,
+        "findWidth": 157.75,
+        "barcodeHeight": 36,
+        "barcodeButtonHeight": 36,
+        "quickSummaryHeight": 39,
+        "customSummaryHeight": 39,
+        "quickClosed": true,
+        "customClosed": true,
+        "barcodeInitiallyClosed": true,
+        "helpStillInDom": true,
+        "theme": "dark"
+      }
+    },
+    {
+      "name": "320px dark: no horizontal overflow and helper remains available to assistive tech",
+      "passed": true,
+      "details": {
+        "viewport": 320,
+        "documentWidth": 320,
+        "introCompact": true,
+        "stepsCompact": true,
+        "searchHintCompact": true,
+        "barcodeTitleCompact": true,
+        "searchVisible": true,
+        "inputHeight": 48,
+        "findHeight": 35,
+        "findWidth": 157.75,
+        "barcodeHeight": 36,
+        "barcodeButtonHeight": 36,
+        "quickSummaryHeight": 39,
+        "customSummaryHeight": 39,
+        "quickClosed": true,
+        "customClosed": true,
+        "barcodeInitiallyClosed": true,
+        "helpStillInDom": true,
+        "theme": "dark"
+      }
+    },
+    {
+      "name": "320px dark: barcode panel still opens on demand",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "320px dark: recent foods remain manually accessible",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "320px light: long intro, step guide and helper do not consume mobile space",
+      "passed": true,
+      "details": {
+        "viewport": 320,
+        "documentWidth": 320,
+        "introCompact": true,
+        "stepsCompact": true,
+        "searchHintCompact": true,
+        "barcodeTitleCompact": true,
+        "searchVisible": true,
+        "inputHeight": 48,
+        "findHeight": 35,
+        "findWidth": 157.75,
+        "barcodeHeight": 36,
+        "barcodeButtonHeight": 36,
+        "quickSummaryHeight": 39,
+        "customSummaryHeight": 39,
+        "quickClosed": true,
+        "customClosed": true,
+        "barcodeInitiallyClosed": true,
+        "helpStillInDom": true,
+        "theme": "light"
+      }
+    },
+    {
+      "name": "320px light: search stays primary with comfortable 48px input",
+      "passed": true,
+      "details": {
+        "viewport": 320,
+        "documentWidth": 320,
+        "introCompact": true,
+        "stepsCompact": true,
+        "searchHintCompact": true,
+        "barcodeTitleCompact": true,
+        "searchVisible": true,
+        "inputHeight": 48,
+        "findHeight": 35,
+        "findWidth": 157.75,
+        "barcodeHeight": 36,
+        "barcodeButtonHeight": 36,
+        "quickSummaryHeight": 39,
+        "customSummaryHeight": 39,
+        "quickClosed": true,
+        "customClosed": true,
+        "barcodeInitiallyClosed": true,
+        "helpStillInDom": true,
+        "theme": "light"
+      }
+    },
+    {
+      "name": "320px light: full catalog search becomes a compact secondary action",
+      "passed": true,
+      "details": {
+        "viewport": 320,
+        "documentWidth": 320,
+        "introCompact": true,
+        "stepsCompact": true,
+        "searchHintCompact": true,
+        "barcodeTitleCompact": true,
+        "searchVisible": true,
+        "inputHeight": 48,
+        "findHeight": 35,
+        "findWidth": 157.75,
+        "barcodeHeight": 36,
+        "barcodeButtonHeight": 36,
+        "quickSummaryHeight": 39,
+        "customSummaryHeight": 39,
+        "quickClosed": true,
+        "customClosed": true,
+        "barcodeInitiallyClosed": true,
+        "helpStillInDom": true,
+        "theme": "light"
+      }
+    },
+    {
+      "name": "320px light: barcode is an accessible compact optional action",
+      "passed": true,
+      "details": {
+        "viewport": 320,
+        "documentWidth": 320,
+        "introCompact": true,
+        "stepsCompact": true,
+        "searchHintCompact": true,
+        "barcodeTitleCompact": true,
+        "searchVisible": true,
+        "inputHeight": 48,
+        "findHeight": 35,
+        "findWidth": 157.75,
+        "barcodeHeight": 36,
+        "barcodeButtonHeight": 36,
+        "quickSummaryHeight": 39,
+        "customSummaryHeight": 39,
+        "quickClosed": true,
+        "customClosed": true,
+        "barcodeInitiallyClosed": true,
+        "helpStillInDom": true,
+        "theme": "light"
+      }
+    },
+    {
+      "name": "320px light: recent/favorite and custom-food options stay collapsed and compact",
+      "passed": true,
+      "details": {
+        "viewport": 320,
+        "documentWidth": 320,
+        "introCompact": true,
+        "stepsCompact": true,
+        "searchHintCompact": true,
+        "barcodeTitleCompact": true,
+        "searchVisible": true,
+        "inputHeight": 48,
+        "findHeight": 35,
+        "findWidth": 157.75,
+        "barcodeHeight": 36,
+        "barcodeButtonHeight": 36,
+        "quickSummaryHeight": 39,
+        "customSummaryHeight": 39,
+        "quickClosed": true,
+        "customClosed": true,
+        "barcodeInitiallyClosed": true,
+        "helpStillInDom": true,
+        "theme": "light"
+      }
+    },
+    {
+      "name": "320px light: no horizontal overflow and helper remains available to assistive tech",
+      "passed": true,
+      "details": {
+        "viewport": 320,
+        "documentWidth": 320,
+        "introCompact": true,
+        "stepsCompact": true,
+        "searchHintCompact": true,
+        "barcodeTitleCompact": true,
+        "searchVisible": true,
+        "inputHeight": 48,
+        "findHeight": 35,
+        "findWidth": 157.75,
+        "barcodeHeight": 36,
+        "barcodeButtonHeight": 36,
+        "quickSummaryHeight": 39,
+        "customSummaryHeight": 39,
+        "quickClosed": true,
+        "customClosed": true,
+        "barcodeInitiallyClosed": true,
+        "helpStillInDom": true,
+        "theme": "light"
+      }
+    },
+    {
+      "name": "320px light: barcode panel still opens on demand",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "320px light: recent foods remain manually accessible",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "360px dark: long intro, step guide and helper do not consume mobile space",
+      "passed": true,
+      "details": {
+        "viewport": 360,
+        "documentWidth": 360,
+        "introCompact": true,
+        "stepsCompact": true,
+        "searchHintCompact": true,
+        "barcodeTitleCompact": true,
+        "searchVisible": true,
+        "inputHeight": 48,
+        "findHeight": 35,
+        "findWidth": 157.75,
+        "barcodeHeight": 36,
+        "barcodeButtonHeight": 36,
+        "quickSummaryHeight": 39,
+        "customSummaryHeight": 39,
+        "quickClosed": true,
+        "customClosed": true,
+        "barcodeInitiallyClosed": true,
+        "helpStillInDom": true,
+        "theme": "dark"
+      }
+    },
+    {
+      "name": "360px dark: search stays primary with comfortable 48px input",
+      "passed": true,
+      "details": {
+        "viewport": 360,
+        "documentWidth": 360,
+        "introCompact": true,
+        "stepsCompact": true,
+        "searchHintCompact": true,
+        "barcodeTitleCompact": true,
+        "searchVisible": true,
+        "inputHeight": 48,
+        "findHeight": 35,
+        "findWidth": 157.75,
+        "barcodeHeight": 36,
+        "barcodeButtonHeight": 36,
+        "quickSummaryHeight": 39,
+        "customSummaryHeight": 39,
+        "quickClosed": true,
+        "customClosed": true,
+        "barcodeInitiallyClosed": true,
+        "helpStillInDom": true,
+        "theme": "dark"
+      }
+    },
+    {
+      "name": "360px dark: full catalog search becomes a compact secondary action",
+      "passed": true,
+      "details": {
+        "viewport": 360,
+        "documentWidth": 360,
+        "introCompact": true,
+        "stepsCompact": true,
+        "searchHintCompact": true,
+        "barcodeTitleCompact": true,
+        "searchVisible": true,
+        "inputHeight": 48,
+        "findHeight": 35,
+        "findWidth": 157.75,
+        "barcodeHeight": 36,
+        "barcodeButtonHeight": 36,
+        "quickSummaryHeight": 39,
+        "customSummaryHeight": 39,
+        "quickClosed": true,
+        "customClosed": true,
+        "barcodeInitiallyClosed": true,
+        "helpStillInDom": true,
+        "theme": "dark"
+      }
+    },
+    {
+      "name": "360px dark: barcode is an accessible compact optional action",
+      "passed": true,
+      "details": {
+        "viewport": 360,
+        "documentWidth": 360,
+        "introCompact": true,
+        "stepsCompact": true,
+        "searchHintCompact": true,
+        "barcodeTitleCompact": true,
+        "searchVisible": true,
+        "inputHeight": 48,
+        "findHeight": 35,
+        "findWidth": 157.75,
+        "barcodeHeight": 36,
+        "barcodeButtonHeight": 36,
+        "quickSummaryHeight": 39,
+        "customSummaryHeight": 39,
+        "quickClosed": true,
+        "customClosed": true,
+        "barcodeInitiallyClosed": true,
+        "helpStillInDom": true,
+        "theme": "dark"
+      }
+    },
+    {
+      "name": "360px dark: recent/favorite and custom-food options stay collapsed and compact",
+      "passed": true,
+      "details": {
+        "viewport": 360,
+        "documentWidth": 360,
+        "introCompact": true,
+        "stepsCompact": true,
+        "searchHintCompact": true,
+        "barcodeTitleCompact": true,
+        "searchVisible": true,
+        "inputHeight": 48,
+        "findHeight": 35,
+        "findWidth": 157.75,
+        "barcodeHeight": 36,
+        "barcodeButtonHeight": 36,
+        "quickSummaryHeight": 39,
+        "customSummaryHeight": 39,
+        "quickClosed": true,
+        "customClosed": true,
+        "barcodeInitiallyClosed": true,
+        "helpStillInDom": true,
+        "theme": "dark"
+      }
+    },
+    {
+      "name": "360px dark: no horizontal overflow and helper remains available to assistive tech",
+      "passed": true,
+      "details": {
+        "viewport": 360,
+        "documentWidth": 360,
+        "introCompact": true,
+        "stepsCompact": true,
+        "searchHintCompact": true,
+        "barcodeTitleCompact": true,
+        "searchVisible": true,
+        "inputHeight": 48,
+        "findHeight": 35,
+        "findWidth": 157.75,
+        "barcodeHeight": 36,
+        "barcodeButtonHeight": 36,
+        "quickSummaryHeight": 39,
+        "customSummaryHeight": 39,
+        "quickClosed": true,
+        "customClosed": true,
+        "barcodeInitiallyClosed": true,
+        "helpStillInDom": true,
+        "theme": "dark"
+      }
+    },
+    {
+      "name": "360px dark: barcode panel still opens on demand",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "360px dark: recent foods remain manually accessible",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "360px light: long intro, step guide and helper do not consume mobile space",
+      "passed": true,
+      "details": {
+        "viewport": 360,
+        "documentWidth": 360,
+        "introCompact": true,
+        "stepsCompact": true,
+        "searchHintCompact": true,
+        "barcodeTitleCompact": true,
+        "searchVisible": true,
+        "inputHeight": 48,
+        "findHeight": 35,
+        "findWidth": 157.75,
+        "barcodeHeight": 36,
+        "barcodeButtonHeight": 36,
+        "quickSummaryHeight": 39,
+        "customSummaryHeight": 39,
+        "quickClosed": true,
+        "customClosed": true,
+        "barcodeInitiallyClosed": true,
+        "helpStillInDom": true,
+        "theme": "light"
+      }
+    },
+    {
+      "name": "360px light: search stays primary with comfortable 48px input",
+      "passed": true,
+      "details": {
+        "viewport": 360,
+        "documentWidth": 360,
+        "introCompact": true,
+        "stepsCompact": true,
+        "searchHintCompact": true,
+        "barcodeTitleCompact": true,
+        "searchVisible": true,
+        "inputHeight": 48,
+        "findHeight": 35,
+        "findWidth": 157.75,
+        "barcodeHeight": 36,
+        "barcodeButtonHeight": 36,
+        "quickSummaryHeight": 39,
+        "customSummaryHeight": 39,
+        "quickClosed": true,
+        "customClosed": true,
+        "barcodeInitiallyClosed": true,
+        "helpStillInDom": true,
+        "theme": "light"
+      }
+    },
+    {
+      "name": "360px light: full catalog search becomes a compact secondary action",
+      "passed": true,
+      "details": {
+        "viewport": 360,
+        "documentWidth": 360,
+        "introCompact": true,
+        "stepsCompact": true,
+        "searchHintCompact": true,
+        "barcodeTitleCompact": true,
+        "searchVisible": true,
+        "inputHeight": 48,
+        "findHeight": 35,
+        "findWidth": 157.75,
+        "barcodeHeight": 36,
+        "barcodeButtonHeight": 36,
+        "quickSummaryHeight": 39,
+        "customSummaryHeight": 39,
+        "quickClosed": true,
+        "customClosed": true,
+        "barcodeInitiallyClosed": true,
+        "helpStillInDom": true,
+        "theme": "light"
+      }
+    },
+    {
+      "name": "360px light: barcode is an accessible compact optional action",
+      "passed": true,
+      "details": {
+        "viewport": 360,
+        "documentWidth": 360,
+        "introCompact": true,
+        "stepsCompact": true,
+        "searchHintCompact": true,
+        "barcodeTitleCompact": true,
+        "searchVisible": true,
+        "inputHeight": 48,
+        "findHeight": 35,
+        "findWidth": 157.75,
+        "barcodeHeight": 36,
+        "barcodeButtonHeight": 36,
+        "quickSummaryHeight": 39,
+        "customSummaryHeight": 39,
+        "quickClosed": true,
+        "customClosed": true,
+        "barcodeInitiallyClosed": true,
+        "helpStillInDom": true,
+        "theme": "light"
+      }
+    },
+    {
+      "name": "360px light: recent/favorite and custom-food options stay collapsed and compact",
+      "passed": true,
+      "details": {
+        "viewport": 360,
+        "documentWidth": 360,
+        "introCompact": true,
+        "stepsCompact": true,
+        "searchHintCompact": true,
+        "barcodeTitleCompact": true,
+        "searchVisible": true,
+        "inputHeight": 48,
+        "findHeight": 35,
+        "findWidth": 157.75,
+        "barcodeHeight": 36,
+        "barcodeButtonHeight": 36,
+        "quickSummaryHeight": 39,
+        "customSummaryHeight": 39,
+        "quickClosed": true,
+        "customClosed": true,
+        "barcodeInitiallyClosed": true,
+        "helpStillInDom": true,
+        "theme": "light"
+      }
+    },
+    {
+      "name": "360px light: no horizontal overflow and helper remains available to assistive tech",
+      "passed": true,
+      "details": {
+        "viewport": 360,
+        "documentWidth": 360,
+        "introCompact": true,
+        "stepsCompact": true,
+        "searchHintCompact": true,
+        "barcodeTitleCompact": true,
+        "searchVisible": true,
+        "inputHeight": 48,
+        "findHeight": 35,
+        "findWidth": 157.75,
+        "barcodeHeight": 36,
+        "barcodeButtonHeight": 36,
+        "quickSummaryHeight": 39,
+        "customSummaryHeight": 39,
+        "quickClosed": true,
+        "customClosed": true,
+        "barcodeInitiallyClosed": true,
+        "helpStillInDom": true,
+        "theme": "light"
+      }
+    },
+    {
+      "name": "360px light: barcode panel still opens on demand",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "360px light: recent foods remain manually accessible",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "390px dark: long intro, step guide and helper do not consume mobile space",
+      "passed": true,
+      "details": {
+        "viewport": 390,
+        "documentWidth": 390,
+        "introCompact": true,
+        "stepsCompact": true,
+        "searchHintCompact": true,
+        "barcodeTitleCompact": true,
+        "searchVisible": true,
+        "inputHeight": 48,
+        "findHeight": 35,
+        "findWidth": 157.75,
+        "barcodeHeight": 36,
+        "barcodeButtonHeight": 36,
+        "quickSummaryHeight": 39,
+        "customSummaryHeight": 39,
+        "quickClosed": true,
+        "customClosed": true,
+        "barcodeInitiallyClosed": true,
+        "helpStillInDom": true,
+        "theme": "dark"
+      }
+    },
+    {
+      "name": "390px dark: search stays primary with comfortable 48px input",
+      "passed": true,
+      "details": {
+        "viewport": 390,
+        "documentWidth": 390,
+        "introCompact": true,
+        "stepsCompact": true,
+        "searchHintCompact": true,
+        "barcodeTitleCompact": true,
+        "searchVisible": true,
+        "inputHeight": 48,
+        "findHeight": 35,
+        "findWidth": 157.75,
+        "barcodeHeight": 36,
+        "barcodeButtonHeight": 36,
+        "quickSummaryHeight": 39,
+        "customSummaryHeight": 39,
+        "quickClosed": true,
+        "customClosed": true,
+        "barcodeInitiallyClosed": true,
+        "helpStillInDom": true,
+        "theme": "dark"
+      }
+    },
+    {
+      "name": "390px dark: full catalog search becomes a compact secondary action",
+      "passed": true,
+      "details": {
+        "viewport": 390,
+        "documentWidth": 390,
+        "introCompact": true,
+        "stepsCompact": true,
+        "searchHintCompact": true,
+        "barcodeTitleCompact": true,
+        "searchVisible": true,
+        "inputHeight": 48,
+        "findHeight": 35,
+        "findWidth": 157.75,
+        "barcodeHeight": 36,
+        "barcodeButtonHeight": 36,
+        "quickSummaryHeight": 39,
+        "customSummaryHeight": 39,
+        "quickClosed": true,
+        "customClosed": true,
+        "barcodeInitiallyClosed": true,
+        "helpStillInDom": true,
+        "theme": "dark"
+      }
+    },
+    {
+      "name": "390px dark: barcode is an accessible compact optional action",
+      "passed": true,
+      "details": {
+        "viewport": 390,
+        "documentWidth": 390,
+        "introCompact": true,
+        "stepsCompact": true,
+        "searchHintCompact": true,
+        "barcodeTitleCompact": true,
+        "searchVisible": true,
+        "inputHeight": 48,
+        "findHeight": 35,
+        "findWidth": 157.75,
+        "barcodeHeight": 36,
+        "barcodeButtonHeight": 36,
+        "quickSummaryHeight": 39,
+        "customSummaryHeight": 39,
+        "quickClosed": true,
+        "customClosed": true,
+        "barcodeInitiallyClosed": true,
+        "helpStillInDom": true,
+        "theme": "dark"
+      }
+    },
+    {
+      "name": "390px dark: recent/favorite and custom-food options stay collapsed and compact",
+      "passed": true,
+      "details": {
+        "viewport": 390,
+        "documentWidth": 390,
+        "introCompact": true,
+        "stepsCompact": true,
+        "searchHintCompact": true,
+        "barcodeTitleCompact": true,
+        "searchVisible": true,
+        "inputHeight": 48,
+        "findHeight": 35,
+        "findWidth": 157.75,
+        "barcodeHeight": 36,
+        "barcodeButtonHeight": 36,
+        "quickSummaryHeight": 39,
+        "customSummaryHeight": 39,
+        "quickClosed": true,
+        "customClosed": true,
+        "barcodeInitiallyClosed": true,
+        "helpStillInDom": true,
+        "theme": "dark"
+      }
+    },
+    {
+      "name": "390px dark: no horizontal overflow and helper remains available to assistive tech",
+      "passed": true,
+      "details": {
+        "viewport": 390,
+        "documentWidth": 390,
+        "introCompact": true,
+        "stepsCompact": true,
+        "searchHintCompact": true,
+        "barcodeTitleCompact": true,
+        "searchVisible": true,
+        "inputHeight": 48,
+        "findHeight": 35,
+        "findWidth": 157.75,
+        "barcodeHeight": 36,
+        "barcodeButtonHeight": 36,
+        "quickSummaryHeight": 39,
+        "customSummaryHeight": 39,
+        "quickClosed": true,
+        "customClosed": true,
+        "barcodeInitiallyClosed": true,
+        "helpStillInDom": true,
+        "theme": "dark"
+      }
+    },
+    {
+      "name": "390px dark: barcode panel still opens on demand",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "390px dark: recent foods remain manually accessible",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "390px light: long intro, step guide and helper do not consume mobile space",
+      "passed": true,
+      "details": {
+        "viewport": 390,
+        "documentWidth": 390,
+        "introCompact": true,
+        "stepsCompact": true,
+        "searchHintCompact": true,
+        "barcodeTitleCompact": true,
+        "searchVisible": true,
+        "inputHeight": 48,
+        "findHeight": 35,
+        "findWidth": 157.75,
+        "barcodeHeight": 36,
+        "barcodeButtonHeight": 36,
+        "quickSummaryHeight": 39,
+        "customSummaryHeight": 39,
+        "quickClosed": true,
+        "customClosed": true,
+        "barcodeInitiallyClosed": true,
+        "helpStillInDom": true,
+        "theme": "light"
+      }
+    },
+    {
+      "name": "390px light: search stays primary with comfortable 48px input",
+      "passed": true,
+      "details": {
+        "viewport": 390,
+        "documentWidth": 390,
+        "introCompact": true,
+        "stepsCompact": true,
+        "searchHintCompact": true,
+        "barcodeTitleCompact": true,
+        "searchVisible": true,
+        "inputHeight": 48,
+        "findHeight": 35,
+        "findWidth": 157.75,
+        "barcodeHeight": 36,
+        "barcodeButtonHeight": 36,
+        "quickSummaryHeight": 39,
+        "customSummaryHeight": 39,
+        "quickClosed": true,
+        "customClosed": true,
+        "barcodeInitiallyClosed": true,
+        "helpStillInDom": true,
+        "theme": "light"
+      }
+    },
+    {
+      "name": "390px light: full catalog search becomes a compact secondary action",
+      "passed": true,
+      "details": {
+        "viewport": 390,
+        "documentWidth": 390,
+        "introCompact": true,
+        "stepsCompact": true,
+        "searchHintCompact": true,
+        "barcodeTitleCompact": true,
+        "searchVisible": true,
+        "inputHeight": 48,
+        "findHeight": 35,
+        "findWidth": 157.75,
+        "barcodeHeight": 36,
+        "barcodeButtonHeight": 36,
+        "quickSummaryHeight": 39,
+        "customSummaryHeight": 39,
+        "quickClosed": true,
+        "customClosed": true,
+        "barcodeInitiallyClosed": true,
+        "helpStillInDom": true,
+        "theme": "light"
+      }
+    },
+    {
+      "name": "390px light: barcode is an accessible compact optional action",
+      "passed": true,
+      "details": {
+        "viewport": 390,
+        "documentWidth": 390,
+        "introCompact": true,
+        "stepsCompact": true,
+        "searchHintCompact": true,
+        "barcodeTitleCompact": true,
+        "searchVisible": true,
+        "inputHeight": 48,
+        "findHeight": 35,
+        "findWidth": 157.75,
+        "barcodeHeight": 36,
+        "barcodeButtonHeight": 36,
+        "quickSummaryHeight": 39,
+        "customSummaryHeight": 39,
+        "quickClosed": true,
+        "customClosed": true,
+        "barcodeInitiallyClosed": true,
+        "helpStillInDom": true,
+        "theme": "light"
+      }
+    },
+    {
+      "name": "390px light: recent/favorite and custom-food options stay collapsed and compact",
+      "passed": true,
+      "details": {
+        "viewport": 390,
+        "documentWidth": 390,
+        "introCompact": true,
+        "stepsCompact": true,
+        "searchHintCompact": true,
+        "barcodeTitleCompact": true,
+        "searchVisible": true,
+        "inputHeight": 48,
+        "findHeight": 35,
+        "findWidth": 157.75,
+        "barcodeHeight": 36,
+        "barcodeButtonHeight": 36,
+        "quickSummaryHeight": 39,
+        "customSummaryHeight": 39,
+        "quickClosed": true,
+        "customClosed": true,
+        "barcodeInitiallyClosed": true,
+        "helpStillInDom": true,
+        "theme": "light"
+      }
+    },
+    {
+      "name": "390px light: no horizontal overflow and helper remains available to assistive tech",
+      "passed": true,
+      "details": {
+        "viewport": 390,
+        "documentWidth": 390,
+        "introCompact": true,
+        "stepsCompact": true,
+        "searchHintCompact": true,
+        "barcodeTitleCompact": true,
+        "searchVisible": true,
+        "inputHeight": 48,
+        "findHeight": 35,
+        "findWidth": 157.75,
+        "barcodeHeight": 36,
+        "barcodeButtonHeight": 36,
+        "quickSummaryHeight": 39,
+        "customSummaryHeight": 39,
+        "quickClosed": true,
+        "customClosed": true,
+        "barcodeInitiallyClosed": true,
+        "helpStillInDom": true,
+        "theme": "light"
+      }
+    },
+    {
+      "name": "390px light: barcode panel still opens on demand",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "390px light: recent foods remain manually accessible",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "600px dark: long intro, step guide and helper do not consume mobile space",
+      "passed": true,
+      "details": {
+        "viewport": 600,
+        "documentWidth": 600,
+        "introCompact": true,
+        "stepsCompact": true,
+        "searchHintCompact": true,
+        "barcodeTitleCompact": true,
+        "searchVisible": true,
+        "inputHeight": 48,
+        "findHeight": 35,
+        "findWidth": 157.75,
+        "barcodeHeight": 36,
+        "barcodeButtonHeight": 36,
+        "quickSummaryHeight": 39,
+        "customSummaryHeight": 39,
+        "quickClosed": true,
+        "customClosed": true,
+        "barcodeInitiallyClosed": true,
+        "helpStillInDom": true,
+        "theme": "dark"
+      }
+    },
+    {
+      "name": "600px dark: search stays primary with comfortable 48px input",
+      "passed": true,
+      "details": {
+        "viewport": 600,
+        "documentWidth": 600,
+        "introCompact": true,
+        "stepsCompact": true,
+        "searchHintCompact": true,
+        "barcodeTitleCompact": true,
+        "searchVisible": true,
+        "inputHeight": 48,
+        "findHeight": 35,
+        "findWidth": 157.75,
+        "barcodeHeight": 36,
+        "barcodeButtonHeight": 36,
+        "quickSummaryHeight": 39,
+        "customSummaryHeight": 39,
+        "quickClosed": true,
+        "customClosed": true,
+        "barcodeInitiallyClosed": true,
+        "helpStillInDom": true,
+        "theme": "dark"
+      }
+    },
+    {
+      "name": "600px dark: full catalog search becomes a compact secondary action",
+      "passed": true,
+      "details": {
+        "viewport": 600,
+        "documentWidth": 600,
+        "introCompact": true,
+        "stepsCompact": true,
+        "searchHintCompact": true,
+        "barcodeTitleCompact": true,
+        "searchVisible": true,
+        "inputHeight": 48,
+        "findHeight": 35,
+        "findWidth": 157.75,
+        "barcodeHeight": 36,
+        "barcodeButtonHeight": 36,
+        "quickSummaryHeight": 39,
+        "customSummaryHeight": 39,
+        "quickClosed": true,
+        "customClosed": true,
+        "barcodeInitiallyClosed": true,
+        "helpStillInDom": true,
+        "theme": "dark"
+      }
+    },
+    {
+      "name": "600px dark: barcode is an accessible compact optional action",
+      "passed": true,
+      "details": {
+        "viewport": 600,
+        "documentWidth": 600,
+        "introCompact": true,
+        "stepsCompact": true,
+        "searchHintCompact": true,
+        "barcodeTitleCompact": true,
+        "searchVisible": true,
+        "inputHeight": 48,
+        "findHeight": 35,
+        "findWidth": 157.75,
+        "barcodeHeight": 36,
+        "barcodeButtonHeight": 36,
+        "quickSummaryHeight": 39,
+        "customSummaryHeight": 39,
+        "quickClosed": true,
+        "customClosed": true,
+        "barcodeInitiallyClosed": true,
+        "helpStillInDom": true,
+        "theme": "dark"
+      }
+    },
+    {
+      "name": "600px dark: recent/favorite and custom-food options stay collapsed and compact",
+      "passed": true,
+      "details": {
+        "viewport": 600,
+        "documentWidth": 600,
+        "introCompact": true,
+        "stepsCompact": true,
+        "searchHintCompact": true,
+        "barcodeTitleCompact": true,
+        "searchVisible": true,
+        "inputHeight": 48,
+        "findHeight": 35,
+        "findWidth": 157.75,
+        "barcodeHeight": 36,
+        "barcodeButtonHeight": 36,
+        "quickSummaryHeight": 39,
+        "customSummaryHeight": 39,
+        "quickClosed": true,
+        "customClosed": true,
+        "barcodeInitiallyClosed": true,
+        "helpStillInDom": true,
+        "theme": "dark"
+      }
+    },
+    {
+      "name": "600px dark: no horizontal overflow and helper remains available to assistive tech",
+      "passed": true,
+      "details": {
+        "viewport": 600,
+        "documentWidth": 600,
+        "introCompact": true,
+        "stepsCompact": true,
+        "searchHintCompact": true,
+        "barcodeTitleCompact": true,
+        "searchVisible": true,
+        "inputHeight": 48,
+        "findHeight": 35,
+        "findWidth": 157.75,
+        "barcodeHeight": 36,
+        "barcodeButtonHeight": 36,
+        "quickSummaryHeight": 39,
+        "customSummaryHeight": 39,
+        "quickClosed": true,
+        "customClosed": true,
+        "barcodeInitiallyClosed": true,
+        "helpStillInDom": true,
+        "theme": "dark"
+      }
+    },
+    {
+      "name": "600px dark: barcode panel still opens on demand",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "600px dark: recent foods remain manually accessible",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "600px light: long intro, step guide and helper do not consume mobile space",
+      "passed": true,
+      "details": {
+        "viewport": 600,
+        "documentWidth": 600,
+        "introCompact": true,
+        "stepsCompact": true,
+        "searchHintCompact": true,
+        "barcodeTitleCompact": true,
+        "searchVisible": true,
+        "inputHeight": 48,
+        "findHeight": 35,
+        "findWidth": 157.75,
+        "barcodeHeight": 36,
+        "barcodeButtonHeight": 36,
+        "quickSummaryHeight": 39,
+        "customSummaryHeight": 39,
+        "quickClosed": true,
+        "customClosed": true,
+        "barcodeInitiallyClosed": true,
+        "helpStillInDom": true,
+        "theme": "light"
+      }
+    },
+    {
+      "name": "600px light: search stays primary with comfortable 48px input",
+      "passed": true,
+      "details": {
+        "viewport": 600,
+        "documentWidth": 600,
+        "introCompact": true,
+        "stepsCompact": true,
+        "searchHintCompact": true,
+        "barcodeTitleCompact": true,
+        "searchVisible": true,
+        "inputHeight": 48,
+        "findHeight": 35,
+        "findWidth": 157.75,
+        "barcodeHeight": 36,
+        "barcodeButtonHeight": 36,
+        "quickSummaryHeight": 39,
+        "customSummaryHeight": 39,
+        "quickClosed": true,
+        "customClosed": true,
+        "barcodeInitiallyClosed": true,
+        "helpStillInDom": true,
+        "theme": "light"
+      }
+    },
+    {
+      "name": "600px light: full catalog search becomes a compact secondary action",
+      "passed": true,
+      "details": {
+        "viewport": 600,
+        "documentWidth": 600,
+        "introCompact": true,
+        "stepsCompact": true,
+        "searchHintCompact": true,
+        "barcodeTitleCompact": true,
+        "searchVisible": true,
+        "inputHeight": 48,
+        "findHeight": 35,
+        "findWidth": 157.75,
+        "barcodeHeight": 36,
+        "barcodeButtonHeight": 36,
+        "quickSummaryHeight": 39,
+        "customSummaryHeight": 39,
+        "quickClosed": true,
+        "customClosed": true,
+        "barcodeInitiallyClosed": true,
+        "helpStillInDom": true,
+        "theme": "light"
+      }
+    },
+    {
+      "name": "600px light: barcode is an accessible compact optional action",
+      "passed": true,
+      "details": {
+        "viewport": 600,
+        "documentWidth": 600,
+        "introCompact": true,
+        "stepsCompact": true,
+        "searchHintCompact": true,
+        "barcodeTitleCompact": true,
+        "searchVisible": true,
+        "inputHeight": 48,
+        "findHeight": 35,
+        "findWidth": 157.75,
+        "barcodeHeight": 36,
+        "barcodeButtonHeight": 36,
+        "quickSummaryHeight": 39,
+        "customSummaryHeight": 39,
+        "quickClosed": true,
+        "customClosed": true,
+        "barcodeInitiallyClosed": true,
+        "helpStillInDom": true,
+        "theme": "light"
+      }
+    },
+    {
+      "name": "600px light: recent/favorite and custom-food options stay collapsed and compact",
+      "passed": true,
+      "details": {
+        "viewport": 600,
+        "documentWidth": 600,
+        "introCompact": true,
+        "stepsCompact": true,
+        "searchHintCompact": true,
+        "barcodeTitleCompact": true,
+        "searchVisible": true,
+        "inputHeight": 48,
+        "findHeight": 35,
+        "findWidth": 157.75,
+        "barcodeHeight": 36,
+        "barcodeButtonHeight": 36,
+        "quickSummaryHeight": 39,
+        "customSummaryHeight": 39,
+        "quickClosed": true,
+        "customClosed": true,
+        "barcodeInitiallyClosed": true,
+        "helpStillInDom": true,
+        "theme": "light"
+      }
+    },
+    {
+      "name": "600px light: no horizontal overflow and helper remains available to assistive tech",
+      "passed": true,
+      "details": {
+        "viewport": 600,
+        "documentWidth": 600,
+        "introCompact": true,
+        "stepsCompact": true,
+        "searchHintCompact": true,
+        "barcodeTitleCompact": true,
+        "searchVisible": true,
+        "inputHeight": 48,
+        "findHeight": 35,
+        "findWidth": 157.75,
+        "barcodeHeight": 36,
+        "barcodeButtonHeight": 36,
+        "quickSummaryHeight": 39,
+        "customSummaryHeight": 39,
+        "quickClosed": true,
+        "customClosed": true,
+        "barcodeInitiallyClosed": true,
+        "helpStillInDom": true,
+        "theme": "light"
+      }
+    },
+    {
+      "name": "600px light: barcode panel still opens on demand",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "600px light: recent foods remain manually accessible",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "768px dark: desktop retains the full instructions and barcode description",
+      "passed": true,
+      "details": {
+        "viewport": 768,
+        "introVisible": true,
+        "stepsVisible": true,
+        "searchHintVisible": true,
+        "barcodeTitleVisible": true,
+        "searchVisible": true,
+        "barcodePanelHidden": true,
+        "documentWidth": 768
+      }
+    },
+    {
+      "name": "768px dark: desktop search and barcode keep working structure",
+      "passed": true,
+      "details": {
+        "viewport": 768,
+        "introVisible": true,
+        "stepsVisible": true,
+        "searchHintVisible": true,
+        "barcodeTitleVisible": true,
+        "searchVisible": true,
+        "barcodePanelHidden": true,
+        "documentWidth": 768
+      }
+    },
+    {
+      "name": "768px dark: barcode panel still opens on demand",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "768px dark: recent foods remain manually accessible",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "768px light: desktop retains the full instructions and barcode description",
+      "passed": true,
+      "details": {
+        "viewport": 768,
+        "introVisible": true,
+        "stepsVisible": true,
+        "searchHintVisible": true,
+        "barcodeTitleVisible": true,
+        "searchVisible": true,
+        "barcodePanelHidden": true,
+        "documentWidth": 768
+      }
+    },
+    {
+      "name": "768px light: desktop search and barcode keep working structure",
+      "passed": true,
+      "details": {
+        "viewport": 768,
+        "introVisible": true,
+        "stepsVisible": true,
+        "searchHintVisible": true,
+        "barcodeTitleVisible": true,
+        "searchVisible": true,
+        "barcodePanelHidden": true,
+        "documentWidth": 768
+      }
+    },
+    {
+      "name": "768px light: barcode panel still opens on demand",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "768px light: recent foods remain manually accessible",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "1366px dark: desktop retains the full instructions and barcode description",
+      "passed": true,
+      "details": {
+        "viewport": 1366,
+        "introVisible": true,
+        "stepsVisible": true,
+        "searchHintVisible": true,
+        "barcodeTitleVisible": true,
+        "searchVisible": true,
+        "barcodePanelHidden": true,
+        "documentWidth": 1366
+      }
+    },
+    {
+      "name": "1366px dark: desktop search and barcode keep working structure",
+      "passed": true,
+      "details": {
+        "viewport": 1366,
+        "introVisible": true,
+        "stepsVisible": true,
+        "searchHintVisible": true,
+        "barcodeTitleVisible": true,
+        "searchVisible": true,
+        "barcodePanelHidden": true,
+        "documentWidth": 1366
+      }
+    },
+    {
+      "name": "1366px dark: barcode panel still opens on demand",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "1366px dark: recent foods remain manually accessible",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "1366px light: desktop retains the full instructions and barcode description",
+      "passed": true,
+      "details": {
+        "viewport": 1366,
+        "introVisible": true,
+        "stepsVisible": true,
+        "searchHintVisible": true,
+        "barcodeTitleVisible": true,
+        "searchVisible": true,
+        "barcodePanelHidden": true,
+        "documentWidth": 1366
+      }
+    },
+    {
+      "name": "1366px light: desktop search and barcode keep working structure",
+      "passed": true,
+      "details": {
+        "viewport": 1366,
+        "introVisible": true,
+        "stepsVisible": true,
+        "searchHintVisible": true,
+        "barcodeTitleVisible": true,
+        "searchVisible": true,
+        "barcodePanelHidden": true,
+        "documentWidth": 1366
+      }
+    },
+    {
+      "name": "1366px light: barcode panel still opens on demand",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "1366px light: recent foods remain manually accessible",
+      "passed": true,
+      "details": null
+    }
+  ],
+  "viewports": [
+    [
+      320,
+      740
+    ],
+    [
+      360,
+      800
+    ],
+    [
+      390,
+      844
+    ],
+    [
+      600,
+      900
+    ],
+    [
+      768,
+      1024
+    ],
+    [
+      1366,
+      900
+    ]
+  ],
+  "themes": [
+    "dark",
+    "light"
+  ]
+}

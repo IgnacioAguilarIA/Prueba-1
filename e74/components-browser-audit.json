@@ -1,0 +1,335 @@
+{
+  "stage": "E74 general components",
+  "mode": "static Chromium fixture with E72 base styles, E73 tokens and E74 components",
+  "passed": 65,
+  "total": 65,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "dark 320px: tema y tarjeta de acceso válidos",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 320px: tarjetas generales usan superficies del tema",
+      "passed": true,
+      "detail": "{\"stat\": \"rgb(17, 24, 39)\", \"calendar\": \"rgb(17, 24, 39)\"}"
+    },
+    {
+      "name": "dark 320px: campos y modales tienen superficie legible",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 320px: pestaña activa conserva contraste AA",
+      "passed": true,
+      "detail": "{\"background\": \"linear-gradient(135deg, rgb(37, 99, 235), rgb(29, 78, 216))\", \"color\": \"rgb(255, 255, 255)\", \"minimumContrast\": 5.168555560022562}"
+    },
+    {
+      "name": "dark 320px: botón principal conserva contraste AA",
+      "passed": true,
+      "detail": "{\"background\": \"linear-gradient(135deg, rgb(37, 99, 235), rgb(29, 78, 216))\", \"minimumContrast\": 5.168555560022562}"
+    },
+    {
+      "name": "dark 320px: estados destructivo y advertencia visibles",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 320px: controles no desbordan ni desaparecen",
+      "passed": true,
+      "detail": "{\"mode\": \"dark\", \"authBackground\": \"rgb(17, 24, 39)\", \"authColor\": \"rgb(255, 255, 255)\", \"statBackground\": \"rgb(17, 24, 39)\", \"calendarBackground\": \"rgb(17, 24, 39)\", \"inputBackground\": \"rgb(15, 23, 42)\", \"inputColor\": \"rgb(255, 255, 255)\", \"inputRadius\": \"12px\", \"activeTabBackground\": \"linear-gradient(135deg, rgb(37, 99, 235), rgb(29, 78, 216))\", \"activeTabColor\": \"rgb(255, 255, 255)\", \"activeTabContrast\": 5.168555560022562, \"primaryBackground\": \"linear-gradient(135deg, rgb(37, 99, 235), rgb(29, 78, 216))\", \"primaryContrast\": 5.168555560022562, \"modalBackground\": \"rgb(17, 24, 39)\", \"modalShadow\": \"rgba(0, 0, 0, 0.42) 0px 24px 64px 0px\", \"dangerColor\": \"rgb(254, 202, 202)\", \"noticeBackground\": \"rgba(245, 158, 11, 0.13)\", \"focusOutline\": \"solid\", \"focusWidth\": \"3px\", \"motion\": \"1ms\", \"horizontalOverflow\": false, \"controlsVisible\": true}"
+    },
+    {
+      "name": "dark 320px: movimiento reducido se respeta",
+      "passed": true,
+      "detail": "1ms"
+    },
+    {
+      "name": "dark 390px: tema y tarjeta de acceso válidos",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 390px: tarjetas generales usan superficies del tema",
+      "passed": true,
+      "detail": "{\"stat\": \"rgb(17, 24, 39)\", \"calendar\": \"rgb(17, 24, 39)\"}"
+    },
+    {
+      "name": "dark 390px: campos y modales tienen superficie legible",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 390px: pestaña activa conserva contraste AA",
+      "passed": true,
+      "detail": "{\"background\": \"linear-gradient(135deg, rgb(37, 99, 235), rgb(29, 78, 216))\", \"color\": \"rgb(255, 255, 255)\", \"minimumContrast\": 5.168555560022562}"
+    },
+    {
+      "name": "dark 390px: botón principal conserva contraste AA",
+      "passed": true,
+      "detail": "{\"background\": \"linear-gradient(135deg, rgb(37, 99, 235), rgb(29, 78, 216))\", \"minimumContrast\": 5.168555560022562}"
+    },
+    {
+      "name": "dark 390px: estados destructivo y advertencia visibles",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 390px: controles no desbordan ni desaparecen",
+      "passed": true,
+      "detail": "{\"mode\": \"dark\", \"authBackground\": \"rgb(17, 24, 39)\", \"authColor\": \"rgb(255, 255, 255)\", \"statBackground\": \"rgb(17, 24, 39)\", \"calendarBackground\": \"rgb(17, 24, 39)\", \"inputBackground\": \"rgb(15, 23, 42)\", \"inputColor\": \"rgb(255, 255, 255)\", \"inputRadius\": \"12px\", \"activeTabBackground\": \"linear-gradient(135deg, rgb(37, 99, 235), rgb(29, 78, 216))\", \"activeTabColor\": \"rgb(255, 255, 255)\", \"activeTabContrast\": 5.168555560022562, \"primaryBackground\": \"linear-gradient(135deg, rgb(37, 99, 235), rgb(29, 78, 216))\", \"primaryContrast\": 5.168555560022562, \"modalBackground\": \"rgb(17, 24, 39)\", \"modalShadow\": \"rgba(0, 0, 0, 0.42) 0px 24px 64px 0px\", \"dangerColor\": \"rgb(254, 202, 202)\", \"noticeBackground\": \"rgba(245, 158, 11, 0.13)\", \"focusOutline\": \"solid\", \"focusWidth\": \"3px\", \"motion\": \"1ms\", \"horizontalOverflow\": false, \"controlsVisible\": true}"
+    },
+    {
+      "name": "dark 390px: movimiento reducido se respeta",
+      "passed": true,
+      "detail": "1ms"
+    },
+    {
+      "name": "dark 768px: tema y tarjeta de acceso válidos",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 768px: tarjetas generales usan superficies del tema",
+      "passed": true,
+      "detail": "{\"stat\": \"rgb(17, 24, 39)\", \"calendar\": \"rgb(17, 24, 39)\"}"
+    },
+    {
+      "name": "dark 768px: campos y modales tienen superficie legible",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 768px: pestaña activa conserva contraste AA",
+      "passed": true,
+      "detail": "{\"background\": \"linear-gradient(135deg, rgb(37, 99, 235), rgb(29, 78, 216))\", \"color\": \"rgb(255, 255, 255)\", \"minimumContrast\": 5.168555560022562}"
+    },
+    {
+      "name": "dark 768px: botón principal conserva contraste AA",
+      "passed": true,
+      "detail": "{\"background\": \"linear-gradient(135deg, rgb(37, 99, 235), rgb(29, 78, 216))\", \"minimumContrast\": 5.168555560022562}"
+    },
+    {
+      "name": "dark 768px: estados destructivo y advertencia visibles",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 768px: controles no desbordan ni desaparecen",
+      "passed": true,
+      "detail": "{\"mode\": \"dark\", \"authBackground\": \"rgb(17, 24, 39)\", \"authColor\": \"rgb(255, 255, 255)\", \"statBackground\": \"rgb(17, 24, 39)\", \"calendarBackground\": \"rgb(17, 24, 39)\", \"inputBackground\": \"rgb(15, 23, 42)\", \"inputColor\": \"rgb(255, 255, 255)\", \"inputRadius\": \"12px\", \"activeTabBackground\": \"linear-gradient(135deg, rgb(37, 99, 235), rgb(29, 78, 216))\", \"activeTabColor\": \"rgb(255, 255, 255)\", \"activeTabContrast\": 5.168555560022562, \"primaryBackground\": \"linear-gradient(135deg, rgb(37, 99, 235), rgb(29, 78, 216))\", \"primaryContrast\": 5.168555560022562, \"modalBackground\": \"rgb(17, 24, 39)\", \"modalShadow\": \"rgba(0, 0, 0, 0.42) 0px 24px 64px 0px\", \"dangerColor\": \"rgb(254, 202, 202)\", \"noticeBackground\": \"rgba(245, 158, 11, 0.13)\", \"focusOutline\": \"solid\", \"focusWidth\": \"3px\", \"motion\": \"1ms\", \"horizontalOverflow\": false, \"controlsVisible\": true}"
+    },
+    {
+      "name": "dark 768px: movimiento reducido se respeta",
+      "passed": true,
+      "detail": "1ms"
+    },
+    {
+      "name": "dark 1366px: tema y tarjeta de acceso válidos",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 1366px: tarjetas generales usan superficies del tema",
+      "passed": true,
+      "detail": "{\"stat\": \"rgb(17, 24, 39)\", \"calendar\": \"rgb(17, 24, 39)\"}"
+    },
+    {
+      "name": "dark 1366px: campos y modales tienen superficie legible",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 1366px: pestaña activa conserva contraste AA",
+      "passed": true,
+      "detail": "{\"background\": \"linear-gradient(135deg, rgb(37, 99, 235), rgb(29, 78, 216))\", \"color\": \"rgb(255, 255, 255)\", \"minimumContrast\": 5.168555560022562}"
+    },
+    {
+      "name": "dark 1366px: botón principal conserva contraste AA",
+      "passed": true,
+      "detail": "{\"background\": \"linear-gradient(135deg, rgb(37, 99, 235), rgb(29, 78, 216))\", \"minimumContrast\": 5.168555560022562}"
+    },
+    {
+      "name": "dark 1366px: estados destructivo y advertencia visibles",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 1366px: controles no desbordan ni desaparecen",
+      "passed": true,
+      "detail": "{\"mode\": \"dark\", \"authBackground\": \"rgb(17, 24, 39)\", \"authColor\": \"rgb(255, 255, 255)\", \"statBackground\": \"rgb(17, 24, 39)\", \"calendarBackground\": \"rgb(17, 24, 39)\", \"inputBackground\": \"rgb(15, 23, 42)\", \"inputColor\": \"rgb(255, 255, 255)\", \"inputRadius\": \"12px\", \"activeTabBackground\": \"linear-gradient(135deg, rgb(37, 99, 235), rgb(29, 78, 216))\", \"activeTabColor\": \"rgb(255, 255, 255)\", \"activeTabContrast\": 5.168555560022562, \"primaryBackground\": \"linear-gradient(135deg, rgb(37, 99, 235), rgb(29, 78, 216))\", \"primaryContrast\": 5.168555560022562, \"modalBackground\": \"rgb(17, 24, 39)\", \"modalShadow\": \"rgba(0, 0, 0, 0.42) 0px 24px 64px 0px\", \"dangerColor\": \"rgb(254, 202, 202)\", \"noticeBackground\": \"rgba(245, 158, 11, 0.13)\", \"focusOutline\": \"solid\", \"focusWidth\": \"3px\", \"motion\": \"1ms\", \"horizontalOverflow\": false, \"controlsVisible\": true}"
+    },
+    {
+      "name": "dark 1366px: movimiento reducido se respeta",
+      "passed": true,
+      "detail": "1ms"
+    },
+    {
+      "name": "light 320px: tema y tarjeta de acceso válidos",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "light 320px: tarjetas generales usan superficies del tema",
+      "passed": true,
+      "detail": "{\"stat\": \"rgba(255, 255, 255, 0.94)\", \"calendar\": \"rgba(255, 255, 255, 0.94)\"}"
+    },
+    {
+      "name": "light 320px: campos y modales tienen superficie legible",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "light 320px: pestaña activa conserva contraste AA",
+      "passed": true,
+      "detail": "{\"background\": \"linear-gradient(135deg, rgb(37, 99, 235), rgb(29, 78, 216))\", \"color\": \"rgb(255, 255, 255)\", \"minimumContrast\": 5.168555560022562}"
+    },
+    {
+      "name": "light 320px: botón principal conserva contraste AA",
+      "passed": true,
+      "detail": "{\"background\": \"linear-gradient(135deg, rgb(37, 99, 235), rgb(29, 78, 216))\", \"minimumContrast\": 5.168555560022562}"
+    },
+    {
+      "name": "light 320px: estados destructivo y advertencia visibles",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "light 320px: controles no desbordan ni desaparecen",
+      "passed": true,
+      "detail": "{\"mode\": \"light\", \"authBackground\": \"rgb(255, 255, 255)\", \"authColor\": \"rgb(15, 23, 42)\", \"statBackground\": \"rgba(255, 255, 255, 0.94)\", \"calendarBackground\": \"rgba(255, 255, 255, 0.94)\", \"inputBackground\": \"rgb(255, 255, 255)\", \"inputColor\": \"rgb(15, 23, 42)\", \"inputRadius\": \"12px\", \"activeTabBackground\": \"linear-gradient(135deg, rgb(37, 99, 235), rgb(29, 78, 216))\", \"activeTabColor\": \"rgb(255, 255, 255)\", \"activeTabContrast\": 5.168555560022562, \"primaryBackground\": \"linear-gradient(135deg, rgb(37, 99, 235), rgb(29, 78, 216))\", \"primaryContrast\": 5.168555560022562, \"modalBackground\": \"rgb(255, 255, 255)\", \"modalShadow\": \"rgba(15, 23, 42, 0.18) 0px 24px 64px 0px\", \"dangerColor\": \"rgb(153, 27, 27)\", \"noticeBackground\": \"rgb(255, 247, 237)\", \"focusOutline\": \"solid\", \"focusWidth\": \"3px\", \"motion\": \"1ms\", \"horizontalOverflow\": false, \"controlsVisible\": true}"
+    },
+    {
+      "name": "light 320px: movimiento reducido se respeta",
+      "passed": true,
+      "detail": "1ms"
+    },
+    {
+      "name": "light 390px: tema y tarjeta de acceso válidos",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "light 390px: tarjetas generales usan superficies del tema",
+      "passed": true,
+      "detail": "{\"stat\": \"rgba(255, 255, 255, 0.94)\", \"calendar\": \"rgba(255, 255, 255, 0.94)\"}"
+    },
+    {
+      "name": "light 390px: campos y modales tienen superficie legible",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "light 390px: pestaña activa conserva contraste AA",
+      "passed": true,
+      "detail": "{\"background\": \"linear-gradient(135deg, rgb(37, 99, 235), rgb(29, 78, 216))\", \"color\": \"rgb(255, 255, 255)\", \"minimumContrast\": 5.168555560022562}"
+    },
+    {
+      "name": "light 390px: botón principal conserva contraste AA",
+      "passed": true,
+      "detail": "{\"background\": \"linear-gradient(135deg, rgb(37, 99, 235), rgb(29, 78, 216))\", \"minimumContrast\": 5.168555560022562}"
+    },
+    {
+      "name": "light 390px: estados destructivo y advertencia visibles",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "light 390px: controles no desbordan ni desaparecen",
+      "passed": true,
+      "detail": "{\"mode\": \"light\", \"authBackground\": \"rgb(255, 255, 255)\", \"authColor\": \"rgb(15, 23, 42)\", \"statBackground\": \"rgba(255, 255, 255, 0.94)\", \"calendarBackground\": \"rgba(255, 255, 255, 0.94)\", \"inputBackground\": \"rgb(255, 255, 255)\", \"inputColor\": \"rgb(15, 23, 42)\", \"inputRadius\": \"12px\", \"activeTabBackground\": \"linear-gradient(135deg, rgb(37, 99, 235), rgb(29, 78, 216))\", \"activeTabColor\": \"rgb(255, 255, 255)\", \"activeTabContrast\": 5.168555560022562, \"primaryBackground\": \"linear-gradient(135deg, rgb(37, 99, 235), rgb(29, 78, 216))\", \"primaryContrast\": 5.168555560022562, \"modalBackground\": \"rgb(255, 255, 255)\", \"modalShadow\": \"rgba(15, 23, 42, 0.18) 0px 24px 64px 0px\", \"dangerColor\": \"rgb(153, 27, 27)\", \"noticeBackground\": \"rgb(255, 247, 237)\", \"focusOutline\": \"solid\", \"focusWidth\": \"3px\", \"motion\": \"1ms\", \"horizontalOverflow\": false, \"controlsVisible\": true}"
+    },
+    {
+      "name": "light 390px: movimiento reducido se respeta",
+      "passed": true,
+      "detail": "1ms"
+    },
+    {
+      "name": "light 768px: tema y tarjeta de acceso válidos",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "light 768px: tarjetas generales usan superficies del tema",
+      "passed": true,
+      "detail": "{\"stat\": \"rgba(255, 255, 255, 0.94)\", \"calendar\": \"rgba(255, 255, 255, 0.94)\"}"
+    },
+    {
+      "name": "light 768px: campos y modales tienen superficie legible",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "light 768px: pestaña activa conserva contraste AA",
+      "passed": true,
+      "detail": "{\"background\": \"linear-gradient(135deg, rgb(37, 99, 235), rgb(29, 78, 216))\", \"color\": \"rgb(255, 255, 255)\", \"minimumContrast\": 5.168555560022562}"
+    },
+    {
+      "name": "light 768px: botón principal conserva contraste AA",
+      "passed": true,
+      "detail": "{\"background\": \"linear-gradient(135deg, rgb(37, 99, 235), rgb(29, 78, 216))\", \"minimumContrast\": 5.168555560022562}"
+    },
+    {
+      "name": "light 768px: estados destructivo y advertencia visibles",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "light 768px: controles no desbordan ni desaparecen",
+      "passed": true,
+      "detail": "{\"mode\": \"light\", \"authBackground\": \"rgb(255, 255, 255)\", \"authColor\": \"rgb(15, 23, 42)\", \"statBackground\": \"rgba(255, 255, 255, 0.94)\", \"calendarBackground\": \"rgba(255, 255, 255, 0.94)\", \"inputBackground\": \"rgb(255, 255, 255)\", \"inputColor\": \"rgb(15, 23, 42)\", \"inputRadius\": \"12px\", \"activeTabBackground\": \"linear-gradient(135deg, rgb(37, 99, 235), rgb(29, 78, 216))\", \"activeTabColor\": \"rgb(255, 255, 255)\", \"activeTabContrast\": 5.168555560022562, \"primaryBackground\": \"linear-gradient(135deg, rgb(37, 99, 235), rgb(29, 78, 216))\", \"primaryContrast\": 5.168555560022562, \"modalBackground\": \"rgb(255, 255, 255)\", \"modalShadow\": \"rgba(15, 23, 42, 0.18) 0px 24px 64px 0px\", \"dangerColor\": \"rgb(153, 27, 27)\", \"noticeBackground\": \"rgb(255, 247, 237)\", \"focusOutline\": \"solid\", \"focusWidth\": \"3px\", \"motion\": \"1ms\", \"horizontalOverflow\": false, \"controlsVisible\": true}"
+    },
+    {
+      "name": "light 768px: movimiento reducido se respeta",
+      "passed": true,
+      "detail": "1ms"
+    },
+    {
+      "name": "light 1366px: tema y tarjeta de acceso válidos",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "light 1366px: tarjetas generales usan superficies del tema",
+      "passed": true,
+      "detail": "{\"stat\": \"rgba(255, 255, 255, 0.94)\", \"calendar\": \"rgba(255, 255, 255, 0.94)\"}"
+    },
+    {
+      "name": "light 1366px: campos y modales tienen superficie legible",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "light 1366px: pestaña activa conserva contraste AA",
+      "passed": true,
+      "detail": "{\"background\": \"linear-gradient(135deg, rgb(37, 99, 235), rgb(29, 78, 216))\", \"color\": \"rgb(255, 255, 255)\", \"minimumContrast\": 5.168555560022562}"
+    },
+    {
+      "name": "light 1366px: botón principal conserva contraste AA",
+      "passed": true,
+      "detail": "{\"background\": \"linear-gradient(135deg, rgb(37, 99, 235), rgb(29, 78, 216))\", \"minimumContrast\": 5.168555560022562}"
+    },
+    {
+      "name": "light 1366px: estados destructivo y advertencia visibles",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "light 1366px: controles no desbordan ni desaparecen",
+      "passed": true,
+      "detail": "{\"mode\": \"light\", \"authBackground\": \"rgb(255, 255, 255)\", \"authColor\": \"rgb(15, 23, 42)\", \"statBackground\": \"rgba(255, 255, 255, 0.94)\", \"calendarBackground\": \"rgba(255, 255, 255, 0.94)\", \"inputBackground\": \"rgb(255, 255, 255)\", \"inputColor\": \"rgb(15, 23, 42)\", \"inputRadius\": \"12px\", \"activeTabBackground\": \"linear-gradient(135deg, rgb(37, 99, 235), rgb(29, 78, 216))\", \"activeTabColor\": \"rgb(255, 255, 255)\", \"activeTabContrast\": 5.168555560022562, \"primaryBackground\": \"linear-gradient(135deg, rgb(37, 99, 235), rgb(29, 78, 216))\", \"primaryContrast\": 5.168555560022562, \"modalBackground\": \"rgb(255, 255, 255)\", \"modalShadow\": \"rgba(15, 23, 42, 0.18) 0px 24px 64px 0px\", \"dangerColor\": \"rgb(153, 27, 27)\", \"noticeBackground\": \"rgb(255, 247, 237)\", \"focusOutline\": \"solid\", \"focusWidth\": \"3px\", \"motion\": \"1ms\", \"horizontalOverflow\": false, \"controlsVisible\": true}"
+    },
+    {
+      "name": "light 1366px: movimiento reducido se respeta",
+      "passed": true,
+      "detail": "1ms"
+    },
+    {
+      "name": "teclado: primer control recibe un foco visible",
+      "passed": true,
+      "detail": "{\"tag\": \"BUTTON\", \"outline\": \"solid\", \"width\": \"3px\"}"
+    }
+  ],
+  "limitations": "No authentication, real application data, Supabase or production synchronization was exercised."
+}

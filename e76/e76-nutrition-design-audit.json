@@ -1,0 +1,265 @@
+{
+  "stage": "E76 — Integración visual de Alimentación",
+  "scope": "HTML real + CSS inyectado; scripts desactivados; datos de comida ficticios; sin acceso a Supabase.",
+  "passed": 50,
+  "total": 50,
+  "failed": 0,
+  "screenshots": [
+    "tests/artifacts/e76/e76-panel-dark-390px.png",
+    "tests/artifacts/e76/e76-editor-dark-390px.png",
+    "tests/artifacts/e76/e76-panel-light-390px.png",
+    "tests/artifacts/e76/e76-editor-light-390px.png"
+  ],
+  "checks": [
+    {
+      "name": "dark 320px: tokens globales conectados al contrato nutricional",
+      "passed": true,
+      "detail": "{\"afSurface\": \"#111827\", \"n11Surface\": \"#111827\", \"afText\": \"#fff\", \"n11Text\": \"#fff\", \"afBorder\": \"#334155\", \"n11Border\": \"#334155\", \"afPrimary\": \"#3b82f6\", \"n11Blue\": \"#3b82f6\"}"
+    },
+    {
+      "name": "dark 320px: tarjeta utiliza superficie y borde del sistema",
+      "passed": true,
+      "detail": "{\"background\": \"rgb(17, 24, 39)\", \"border\": \"rgb(51, 65, 85)\", \"expectedBackground\": \"rgb(17, 24, 39)\", \"expectedBorder\": \"rgb(51, 65, 85)\"}"
+    },
+    {
+      "name": "dark 320px: día activo usa color primario con buen tamaño táctil",
+      "passed": true,
+      "detail": "{\"background\": \"rgb(59, 130, 246)\", \"expectedBackground\": \"rgb(59, 130, 246)\", \"height\": 44}"
+    },
+    {
+      "name": "dark 320px: pestaña activa mantiene contraste y área suficiente",
+      "passed": true,
+      "detail": "{\"background\": \"rgba(59, 130, 246, 0.12)\", \"color\": \"rgb(59, 130, 246)\", \"expectedColor\": \"rgb(59, 130, 246)\", \"height\": 46}"
+    },
+    {
+      "name": "dark 320px: modal y campo conservan superficie/borde",
+      "passed": true,
+      "detail": "{\"background\": \"rgb(17, 24, 39)\", \"expectedBackground\": \"rgb(17, 24, 39)\", \"border\": \"rgb(51, 65, 85)\", \"expectedBorder\": \"rgb(51, 65, 85)\", \"overflow\": \"auto\", \"rect\": {\"left\": 8, \"right\": 312, \"top\": 8, \"bottom\": 732, \"width\": 304, \"height\": 724}, \"inputBorder\": \"rgb(43, 59, 83)\", \"inputBackground\": \"rgb(16, 26, 43)\", \"inputText\": \"rgb(237, 243, 252)\", \"inputContrast\": 15.628135925302297}"
+    },
+    {
+      "name": "dark 320px: navegación, estructura y anchura correctas",
+      "passed": true,
+      "detail": "{\"documentWidth\": 320, \"panelWidth\": 292, \"viewportWidth\": 320, \"mealCardPresent\": true, \"visibleTabs\": 4, \"visibleDays\": 7, \"navActive\": true}"
+    },
+    {
+      "name": "dark 390px: tokens globales conectados al contrato nutricional",
+      "passed": true,
+      "detail": "{\"afSurface\": \"#111827\", \"n11Surface\": \"#111827\", \"afText\": \"#fff\", \"n11Text\": \"#fff\", \"afBorder\": \"#334155\", \"n11Border\": \"#334155\", \"afPrimary\": \"#3b82f6\", \"n11Blue\": \"#3b82f6\"}"
+    },
+    {
+      "name": "dark 390px: tarjeta utiliza superficie y borde del sistema",
+      "passed": true,
+      "detail": "{\"background\": \"rgb(17, 24, 39)\", \"border\": \"rgb(51, 65, 85)\", \"expectedBackground\": \"rgb(17, 24, 39)\", \"expectedBorder\": \"rgb(51, 65, 85)\"}"
+    },
+    {
+      "name": "dark 390px: día activo usa color primario con buen tamaño táctil",
+      "passed": true,
+      "detail": "{\"background\": \"rgb(59, 130, 246)\", \"expectedBackground\": \"rgb(59, 130, 246)\", \"height\": 44}"
+    },
+    {
+      "name": "dark 390px: pestaña activa mantiene contraste y área suficiente",
+      "passed": true,
+      "detail": "{\"background\": \"rgba(59, 130, 246, 0.12)\", \"color\": \"rgb(59, 130, 246)\", \"expectedColor\": \"rgb(59, 130, 246)\", \"height\": 46}"
+    },
+    {
+      "name": "dark 390px: modal y campo conservan superficie/borde",
+      "passed": true,
+      "detail": "{\"background\": \"rgb(17, 24, 39)\", \"expectedBackground\": \"rgb(17, 24, 39)\", \"border\": \"rgb(51, 65, 85)\", \"expectedBorder\": \"rgb(51, 65, 85)\", \"overflow\": \"auto\", \"rect\": {\"left\": 8, \"right\": 382, \"top\": 8, \"bottom\": 836, \"width\": 374, \"height\": 828}, \"inputBorder\": \"rgb(43, 59, 83)\", \"inputBackground\": \"rgb(16, 26, 43)\", \"inputText\": \"rgb(237, 243, 252)\", \"inputContrast\": 15.628135925302297}"
+    },
+    {
+      "name": "dark 390px: navegación, estructura y anchura correctas",
+      "passed": true,
+      "detail": "{\"documentWidth\": 390, \"panelWidth\": 362, \"viewportWidth\": 390, \"mealCardPresent\": true, \"visibleTabs\": 4, \"visibleDays\": 7, \"navActive\": true}"
+    },
+    {
+      "name": "dark 768px: tokens globales conectados al contrato nutricional",
+      "passed": true,
+      "detail": "{\"afSurface\": \"#111827\", \"n11Surface\": \"#111827\", \"afText\": \"#fff\", \"n11Text\": \"#fff\", \"afBorder\": \"#334155\", \"n11Border\": \"#334155\", \"afPrimary\": \"#3b82f6\", \"n11Blue\": \"#3b82f6\"}"
+    },
+    {
+      "name": "dark 768px: tarjeta utiliza superficie y borde del sistema",
+      "passed": true,
+      "detail": "{\"background\": \"rgb(17, 24, 39)\", \"border\": \"rgb(51, 65, 85)\", \"expectedBackground\": \"rgb(17, 24, 39)\", \"expectedBorder\": \"rgb(51, 65, 85)\"}"
+    },
+    {
+      "name": "dark 768px: día activo usa color primario con buen tamaño táctil",
+      "passed": true,
+      "detail": "{\"background\": \"rgb(59, 130, 246)\", \"expectedBackground\": \"rgb(59, 130, 246)\", \"height\": 46}"
+    },
+    {
+      "name": "dark 768px: pestaña activa mantiene contraste y área suficiente",
+      "passed": true,
+      "detail": "{\"background\": \"rgba(59, 130, 246, 0.12)\", \"color\": \"rgb(59, 130, 246)\", \"expectedColor\": \"rgb(59, 130, 246)\", \"height\": 46}"
+    },
+    {
+      "name": "dark 768px: modal y campo conservan superficie/borde",
+      "passed": true,
+      "detail": "{\"background\": \"rgb(17, 24, 39)\", \"expectedBackground\": \"rgb(17, 24, 39)\", \"border\": \"rgb(51, 65, 85)\", \"expectedBorder\": \"rgb(51, 65, 85)\", \"overflow\": \"auto\", \"rect\": {\"left\": 16, \"right\": 752, \"top\": 172, \"bottom\": 852, \"width\": 736, \"height\": 680}, \"inputBorder\": \"rgb(43, 59, 83)\", \"inputBackground\": \"rgb(16, 26, 43)\", \"inputText\": \"rgb(237, 243, 252)\", \"inputContrast\": 15.628135925302297}"
+    },
+    {
+      "name": "dark 768px: navegación, estructura y anchura correctas",
+      "passed": true,
+      "detail": "{\"documentWidth\": 768, \"panelWidth\": 740, \"viewportWidth\": 768, \"mealCardPresent\": true, \"visibleTabs\": 4, \"visibleDays\": 7, \"navActive\": true}"
+    },
+    {
+      "name": "dark 1366px: tokens globales conectados al contrato nutricional",
+      "passed": true,
+      "detail": "{\"afSurface\": \"#111827\", \"n11Surface\": \"#111827\", \"afText\": \"#fff\", \"n11Text\": \"#fff\", \"afBorder\": \"#334155\", \"n11Border\": \"#334155\", \"afPrimary\": \"#3b82f6\", \"n11Blue\": \"#3b82f6\"}"
+    },
+    {
+      "name": "dark 1366px: tarjeta utiliza superficie y borde del sistema",
+      "passed": true,
+      "detail": "{\"background\": \"rgb(17, 24, 39)\", \"border\": \"rgb(51, 65, 85)\", \"expectedBackground\": \"rgb(17, 24, 39)\", \"expectedBorder\": \"rgb(51, 65, 85)\"}"
+    },
+    {
+      "name": "dark 1366px: día activo usa color primario con buen tamaño táctil",
+      "passed": true,
+      "detail": "{\"background\": \"rgb(59, 130, 246)\", \"expectedBackground\": \"rgb(59, 130, 246)\", \"height\": 46}"
+    },
+    {
+      "name": "dark 1366px: pestaña activa mantiene contraste y área suficiente",
+      "passed": true,
+      "detail": "{\"background\": \"rgba(59, 130, 246, 0.12)\", \"color\": \"rgb(59, 130, 246)\", \"expectedColor\": \"rgb(59, 130, 246)\", \"height\": 46}"
+    },
+    {
+      "name": "dark 1366px: modal y campo conservan superficie/borde",
+      "passed": true,
+      "detail": "{\"background\": \"rgb(17, 24, 39)\", \"expectedBackground\": \"rgb(17, 24, 39)\", \"border\": \"rgb(51, 65, 85)\", \"expectedBorder\": \"rgb(51, 65, 85)\", \"overflow\": \"auto\", \"rect\": {\"left\": 273, \"right\": 1093, \"top\": 69.125, \"bottom\": 698.875, \"width\": 820, \"height\": 629.75}, \"inputBorder\": \"rgb(43, 59, 83)\", \"inputBackground\": \"rgb(16, 26, 43)\", \"inputText\": \"rgb(237, 243, 252)\", \"inputContrast\": 15.628135925302297}"
+    },
+    {
+      "name": "dark 1366px: navegación, estructura y anchura correctas",
+      "passed": true,
+      "detail": "{\"documentWidth\": 1366, \"panelWidth\": 1224, \"viewportWidth\": 1366, \"mealCardPresent\": true, \"visibleTabs\": 4, \"visibleDays\": 7, \"navActive\": true}"
+    },
+    {
+      "name": "light 320px: tokens globales conectados al contrato nutricional",
+      "passed": true,
+      "detail": "{\"afSurface\": \"#fff\", \"n11Surface\": \"#fff\", \"afText\": \"#0f172a\", \"n11Text\": \"#0f172a\", \"afBorder\": \"#d1d9e5\", \"n11Border\": \"#d1d9e5\", \"afPrimary\": \"#3b82f6\", \"n11Blue\": \"#3b82f6\"}"
+    },
+    {
+      "name": "light 320px: tarjeta utiliza superficie y borde del sistema",
+      "passed": true,
+      "detail": "{\"background\": \"rgb(255, 255, 255)\", \"border\": \"rgb(209, 217, 229)\", \"expectedBackground\": \"rgb(255, 255, 255)\", \"expectedBorder\": \"rgb(209, 217, 229)\"}"
+    },
+    {
+      "name": "light 320px: día activo usa color primario con buen tamaño táctil",
+      "passed": true,
+      "detail": "{\"background\": \"rgb(59, 130, 246)\", \"expectedBackground\": \"rgb(59, 130, 246)\", \"height\": 44}"
+    },
+    {
+      "name": "light 320px: pestaña activa mantiene contraste y área suficiente",
+      "passed": true,
+      "detail": "{\"background\": \"rgb(239, 246, 255)\", \"color\": \"rgb(59, 130, 246)\", \"expectedColor\": \"rgb(59, 130, 246)\", \"height\": 46}"
+    },
+    {
+      "name": "light 320px: modal y campo conservan superficie/borde",
+      "passed": true,
+      "detail": "{\"background\": \"rgb(255, 255, 255)\", \"expectedBackground\": \"rgb(255, 255, 255)\", \"border\": \"rgb(209, 217, 229)\", \"expectedBorder\": \"rgb(209, 217, 229)\", \"overflow\": \"auto\", \"rect\": {\"left\": 8, \"right\": 312, \"top\": 8, \"bottom\": 732, \"width\": 304, \"height\": 724}, \"inputBorder\": \"rgb(215, 225, 237)\", \"inputBackground\": \"rgb(248, 250, 252)\", \"inputText\": \"rgb(23, 35, 56)\", \"inputContrast\": 15.04644293426226}"
+    },
+    {
+      "name": "light 320px: navegación, estructura y anchura correctas",
+      "passed": true,
+      "detail": "{\"documentWidth\": 320, \"panelWidth\": 292, \"viewportWidth\": 320, \"mealCardPresent\": true, \"visibleTabs\": 4, \"visibleDays\": 7, \"navActive\": true}"
+    },
+    {
+      "name": "light 390px: tokens globales conectados al contrato nutricional",
+      "passed": true,
+      "detail": "{\"afSurface\": \"#fff\", \"n11Surface\": \"#fff\", \"afText\": \"#0f172a\", \"n11Text\": \"#0f172a\", \"afBorder\": \"#d1d9e5\", \"n11Border\": \"#d1d9e5\", \"afPrimary\": \"#3b82f6\", \"n11Blue\": \"#3b82f6\"}"
+    },
+    {
+      "name": "light 390px: tarjeta utiliza superficie y borde del sistema",
+      "passed": true,
+      "detail": "{\"background\": \"rgb(255, 255, 255)\", \"border\": \"rgb(209, 217, 229)\", \"expectedBackground\": \"rgb(255, 255, 255)\", \"expectedBorder\": \"rgb(209, 217, 229)\"}"
+    },
+    {
+      "name": "light 390px: día activo usa color primario con buen tamaño táctil",
+      "passed": true,
+      "detail": "{\"background\": \"rgb(59, 130, 246)\", \"expectedBackground\": \"rgb(59, 130, 246)\", \"height\": 44}"
+    },
+    {
+      "name": "light 390px: pestaña activa mantiene contraste y área suficiente",
+      "passed": true,
+      "detail": "{\"background\": \"rgb(239, 246, 255)\", \"color\": \"rgb(59, 130, 246)\", \"expectedColor\": \"rgb(59, 130, 246)\", \"height\": 46}"
+    },
+    {
+      "name": "light 390px: modal y campo conservan superficie/borde",
+      "passed": true,
+      "detail": "{\"background\": \"rgb(255, 255, 255)\", \"expectedBackground\": \"rgb(255, 255, 255)\", \"border\": \"rgb(209, 217, 229)\", \"expectedBorder\": \"rgb(209, 217, 229)\", \"overflow\": \"auto\", \"rect\": {\"left\": 8, \"right\": 382, \"top\": 8, \"bottom\": 836, \"width\": 374, \"height\": 828}, \"inputBorder\": \"rgb(215, 225, 237)\", \"inputBackground\": \"rgb(248, 250, 252)\", \"inputText\": \"rgb(23, 35, 56)\", \"inputContrast\": 15.04644293426226}"
+    },
+    {
+      "name": "light 390px: navegación, estructura y anchura correctas",
+      "passed": true,
+      "detail": "{\"documentWidth\": 390, \"panelWidth\": 362, \"viewportWidth\": 390, \"mealCardPresent\": true, \"visibleTabs\": 4, \"visibleDays\": 7, \"navActive\": true}"
+    },
+    {
+      "name": "light 768px: tokens globales conectados al contrato nutricional",
+      "passed": true,
+      "detail": "{\"afSurface\": \"#fff\", \"n11Surface\": \"#fff\", \"afText\": \"#0f172a\", \"n11Text\": \"#0f172a\", \"afBorder\": \"#d1d9e5\", \"n11Border\": \"#d1d9e5\", \"afPrimary\": \"#3b82f6\", \"n11Blue\": \"#3b82f6\"}"
+    },
+    {
+      "name": "light 768px: tarjeta utiliza superficie y borde del sistema",
+      "passed": true,
+      "detail": "{\"background\": \"rgb(255, 255, 255)\", \"border\": \"rgb(209, 217, 229)\", \"expectedBackground\": \"rgb(255, 255, 255)\", \"expectedBorder\": \"rgb(209, 217, 229)\"}"
+    },
+    {
+      "name": "light 768px: día activo usa color primario con buen tamaño táctil",
+      "passed": true,
+      "detail": "{\"background\": \"rgb(59, 130, 246)\", \"expectedBackground\": \"rgb(59, 130, 246)\", \"height\": 46}"
+    },
+    {
+      "name": "light 768px: pestaña activa mantiene contraste y área suficiente",
+      "passed": true,
+      "detail": "{\"background\": \"rgb(239, 246, 255)\", \"color\": \"rgb(59, 130, 246)\", \"expectedColor\": \"rgb(59, 130, 246)\", \"height\": 46}"
+    },
+    {
+      "name": "light 768px: modal y campo conservan superficie/borde",
+      "passed": true,
+      "detail": "{\"background\": \"rgb(255, 255, 255)\", \"expectedBackground\": \"rgb(255, 255, 255)\", \"border\": \"rgb(209, 217, 229)\", \"expectedBorder\": \"rgb(209, 217, 229)\", \"overflow\": \"auto\", \"rect\": {\"left\": 16, \"right\": 752, \"top\": 172, \"bottom\": 852, \"width\": 736, \"height\": 680}, \"inputBorder\": \"rgb(215, 225, 237)\", \"inputBackground\": \"rgb(248, 250, 252)\", \"inputText\": \"rgb(23, 35, 56)\", \"inputContrast\": 15.04644293426226}"
+    },
+    {
+      "name": "light 768px: navegación, estructura y anchura correctas",
+      "passed": true,
+      "detail": "{\"documentWidth\": 768, \"panelWidth\": 740, \"viewportWidth\": 768, \"mealCardPresent\": true, \"visibleTabs\": 4, \"visibleDays\": 7, \"navActive\": true}"
+    },
+    {
+      "name": "light 1366px: tokens globales conectados al contrato nutricional",
+      "passed": true,
+      "detail": "{\"afSurface\": \"#fff\", \"n11Surface\": \"#fff\", \"afText\": \"#0f172a\", \"n11Text\": \"#0f172a\", \"afBorder\": \"#d1d9e5\", \"n11Border\": \"#d1d9e5\", \"afPrimary\": \"#3b82f6\", \"n11Blue\": \"#3b82f6\"}"
+    },
+    {
+      "name": "light 1366px: tarjeta utiliza superficie y borde del sistema",
+      "passed": true,
+      "detail": "{\"background\": \"rgb(255, 255, 255)\", \"border\": \"rgb(209, 217, 229)\", \"expectedBackground\": \"rgb(255, 255, 255)\", \"expectedBorder\": \"rgb(209, 217, 229)\"}"
+    },
+    {
+      "name": "light 1366px: día activo usa color primario con buen tamaño táctil",
+      "passed": true,
+      "detail": "{\"background\": \"rgb(59, 130, 246)\", \"expectedBackground\": \"rgb(59, 130, 246)\", \"height\": 46}"
+    },
+    {
+      "name": "light 1366px: pestaña activa mantiene contraste y área suficiente",
+      "passed": true,
+      "detail": "{\"background\": \"rgb(239, 246, 255)\", \"color\": \"rgb(59, 130, 246)\", \"expectedColor\": \"rgb(59, 130, 246)\", \"height\": 46}"
+    },
+    {
+      "name": "light 1366px: modal y campo conservan superficie/borde",
+      "passed": true,
+      "detail": "{\"background\": \"rgb(255, 255, 255)\", \"expectedBackground\": \"rgb(255, 255, 255)\", \"border\": \"rgb(209, 217, 229)\", \"expectedBorder\": \"rgb(209, 217, 229)\", \"overflow\": \"auto\", \"rect\": {\"left\": 273, \"right\": 1093, \"top\": 69.125, \"bottom\": 698.875, \"width\": 820, \"height\": 629.75}, \"inputBorder\": \"rgb(215, 225, 237)\", \"inputBackground\": \"rgb(248, 250, 252)\", \"inputText\": \"rgb(23, 35, 56)\", \"inputContrast\": 15.04644293426226}"
+    },
+    {
+      "name": "light 1366px: navegación, estructura y anchura correctas",
+      "passed": true,
+      "detail": "{\"documentWidth\": 1366, \"panelWidth\": 1224, \"viewportWidth\": 1366, \"mealCardPresent\": true, \"visibleTabs\": 4, \"visibleDays\": 7, \"navActive\": true}"
+    },
+    {
+      "name": "teclado: el foco visible se distingue en los controles de comida",
+      "passed": true,
+      "detail": "{\"style\": \"solid\", \"width\": \"3px\"}"
+    },
+    {
+      "name": "movimiento reducido: las transiciones no superan 1 ms",
+      "passed": true,
+      "detail": "0.001s"
+    }
+  ]
+}

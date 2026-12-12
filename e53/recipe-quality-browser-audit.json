@@ -1,0 +1,101 @@
+{
+  "stage": "E53",
+  "checks": [
+    {
+      "name": "quality review appears in recipe editor",
+      "passed": true
+    },
+    {
+      "name": "per-serving nutrition and weight recalculate live",
+      "passed": true,
+      "result": "Revisión de calidad\n\nComprobaciones orientativas antes de guardar. No reemplazan una verificación de la etiqueta o la receta original.\n\nSin observaciones detectadas\nIngredientes\n1\nRinde\n2 porciones\nPeso por porción\n50 g\nEstimación por porción\nEnergía\n190 kcal\nProteínas\n6,5 g\nCarbohidratos\n34 g\nGrasas\n3,5 g\nFibra\n5 g\n✓\n\nLos controles básicos no detectaron problemas en los datos actuales.\n\nEl peso total se estima sumando los ingredientes. Si necesitás valores más precisos por 100 g, pesá la preparación terminada."
+    },
+    {
+      "name": "blocks submit when recipe has no ingredients",
+      "passed": true,
+      "result": {
+        "status": "No se puede guardar todavía: Agregá al menos un ingrediente con cantidad.",
+        "savedCount": 0
+      }
+    },
+    {
+      "name": "warnings ask for confirmation and preserve draft when declined",
+      "passed": true,
+      "result": {
+        "status": "Guardado pausado. Podés revisar los avisos y volver a guardar.",
+        "confirm": "Antes de guardar, revisá estos puntos:\n\n• La receta no tiene instrucciones paso a paso. Podés guardarla así, pero no estará disponible en el modo de cocina guiada.\n\n¿Querés guardar la receta de todas formas?",
+        "savedCount": 0
+      }
+    },
+    {
+      "name": "accepting advisory warnings continues through normal recipe save",
+      "passed": true,
+      "result": {
+        "savedName": "Avena de prueba",
+        "ingredientCount": 1
+      }
+    },
+    {
+      "name": "no horizontal overflow at six viewport widths",
+      "passed": true,
+      "result": [
+        {
+          "viewport": 320,
+          "document": 320,
+          "modal": 320,
+          "panel": 272
+        },
+        {
+          "viewport": 360,
+          "document": 360,
+          "modal": 360,
+          "panel": 312
+        },
+        {
+          "viewport": 390,
+          "document": 390,
+          "modal": 390,
+          "panel": 342
+        },
+        {
+          "viewport": 768,
+          "document": 768,
+          "modal": 768,
+          "panel": 682
+        },
+        {
+          "viewport": 1024,
+          "document": 1024,
+          "modal": 1024,
+          "panel": 682
+        },
+        {
+          "viewport": 1440,
+          "document": 1440,
+          "modal": 1440,
+          "panel": 682
+        }
+      ]
+    },
+    {
+      "name": "warning status preserves distinct light/dark theme contrast",
+      "passed": true,
+      "result": {
+        "dark": {
+          "className": "e53-recipe-quality-status has-warnings",
+          "background": "rgb(69, 54, 23)",
+          "color": "rgb(255, 223, 147)"
+        },
+        "light": {
+          "className": "e53-recipe-quality-status has-warnings",
+          "background": "rgb(255, 245, 220)",
+          "color": "rgb(128, 80, 10)"
+        }
+      }
+    }
+  ],
+  "passed": 7,
+  "total": 7,
+  "failures": [],
+  "screenshot": "tests/artifacts/e53-recipe-quality-mobile.png"
+}

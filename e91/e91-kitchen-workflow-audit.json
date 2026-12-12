@@ -1,0 +1,453 @@
+{
+  "stage": "E91 — Flujo integrado Planificar → Compras → Despensa",
+  "scope": "Modales simulados con APIs públicas existentes; navegación y semana seleccionada, sin llamadas de datos ni escrituras.",
+  "passed": 88,
+  "total": 88,
+  "failed": 0,
+  "screenshots": [
+    "tests/artifacts/e91/e91-plan-flow-mobile-light.png",
+    "tests/artifacts/e91/e91-plan-flow-desktop-light.png"
+  ],
+  "checks": [
+    {
+      "check": "dark 320px: planner flow mounts only once",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "dark 320px: plan is current step",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "dark 320px: main actions have 44px minimum height",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "dark 320px: flow does not overflow horizontally",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "dark 320px: plan → shopping preserves selected week",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "dark 320px: shopping marks step 2 as current",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "dark 320px: shopping → pantry opens matching shortage week",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "dark 320px: pantry marks step 3 as current",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "dark 320px: pantry → shopping preserves same week",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "dark 320px: shopping → plan restores matching week after load",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "dark 320px: plan → pantry opens current-week shortages",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "light 320px: planner flow mounts only once",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "light 320px: plan is current step",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "light 320px: main actions have 44px minimum height",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "light 320px: flow does not overflow horizontally",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "light 320px: plan → shopping preserves selected week",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "light 320px: shopping marks step 2 as current",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "light 320px: shopping → pantry opens matching shortage week",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "light 320px: pantry marks step 3 as current",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "light 320px: pantry → shopping preserves same week",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "light 320px: shopping → plan restores matching week after load",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "light 320px: plan → pantry opens current-week shortages",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "dark 390px: planner flow mounts only once",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "dark 390px: plan is current step",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "dark 390px: main actions have 44px minimum height",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "dark 390px: flow does not overflow horizontally",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "dark 390px: plan → shopping preserves selected week",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "dark 390px: shopping marks step 2 as current",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "dark 390px: shopping → pantry opens matching shortage week",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "dark 390px: pantry marks step 3 as current",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "dark 390px: pantry → shopping preserves same week",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "dark 390px: shopping → plan restores matching week after load",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "dark 390px: plan → pantry opens current-week shortages",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "light 390px: planner flow mounts only once",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "light 390px: plan is current step",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "light 390px: main actions have 44px minimum height",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "light 390px: flow does not overflow horizontally",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "light 390px: plan → shopping preserves selected week",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "light 390px: shopping marks step 2 as current",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "light 390px: shopping → pantry opens matching shortage week",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "light 390px: pantry marks step 3 as current",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "light 390px: pantry → shopping preserves same week",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "light 390px: shopping → plan restores matching week after load",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "light 390px: plan → pantry opens current-week shortages",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "dark 768px: planner flow mounts only once",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "dark 768px: plan is current step",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "dark 768px: main actions have 44px minimum height",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "dark 768px: flow does not overflow horizontally",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "dark 768px: plan → shopping preserves selected week",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "dark 768px: shopping marks step 2 as current",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "dark 768px: shopping → pantry opens matching shortage week",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "dark 768px: pantry marks step 3 as current",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "dark 768px: pantry → shopping preserves same week",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "dark 768px: shopping → plan restores matching week after load",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "dark 768px: plan → pantry opens current-week shortages",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "light 768px: planner flow mounts only once",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "light 768px: plan is current step",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "light 768px: main actions have 44px minimum height",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "light 768px: flow does not overflow horizontally",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "light 768px: plan → shopping preserves selected week",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "light 768px: shopping marks step 2 as current",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "light 768px: shopping → pantry opens matching shortage week",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "light 768px: pantry marks step 3 as current",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "light 768px: pantry → shopping preserves same week",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "light 768px: shopping → plan restores matching week after load",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "light 768px: plan → pantry opens current-week shortages",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "dark 1366px: planner flow mounts only once",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "dark 1366px: plan is current step",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "dark 1366px: main actions have 44px minimum height",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "dark 1366px: flow does not overflow horizontally",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "dark 1366px: plan → shopping preserves selected week",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "dark 1366px: shopping marks step 2 as current",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "dark 1366px: shopping → pantry opens matching shortage week",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "dark 1366px: pantry marks step 3 as current",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "dark 1366px: pantry → shopping preserves same week",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "dark 1366px: shopping → plan restores matching week after load",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "dark 1366px: plan → pantry opens current-week shortages",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "light 1366px: planner flow mounts only once",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "light 1366px: plan is current step",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "light 1366px: main actions have 44px minimum height",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "light 1366px: flow does not overflow horizontally",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "light 1366px: plan → shopping preserves selected week",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "light 1366px: shopping marks step 2 as current",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "light 1366px: shopping → pantry opens matching shortage week",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "light 1366px: pantry marks step 3 as current",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "light 1366px: pantry → shopping preserves same week",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "light 1366px: shopping → plan restores matching week after load",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "light 1366px: plan → pantry opens current-week shortages",
+      "passed": true,
+      "details": null
+    }
+  ]
+}

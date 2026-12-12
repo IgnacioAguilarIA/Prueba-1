@@ -1,0 +1,656 @@
+{
+  "passed": 74,
+  "total": 74,
+  "failures": [],
+  "checks": [
+    {
+      "name": "320px light: new meal opens catalog and focuses food search",
+      "passed": true,
+      "result": {
+        "catalogOpen": true,
+        "searchFocused": true
+      }
+    },
+    {
+      "name": "320px light: Add food action never closes an already-open catalog",
+      "passed": true,
+      "result": {
+        "stayedOpen": true,
+        "searchFocused": true
+      }
+    },
+    {
+      "name": "320px light: Add food action reopens a collapsed catalog",
+      "passed": true,
+      "result": {
+        "collapsedBefore": true,
+        "reopened": true
+      }
+    },
+    {
+      "name": "320px light: first food is added to draft and the visible selection resets safely",
+      "passed": true,
+      "result": {
+        "count": 1,
+        "searchEmpty": true,
+        "selectionHidden": true,
+        "actionsHidden": true,
+        "applyDisabled": true,
+        "selectedApiEmpty": true,
+        "searchFocused": true,
+        "searchVisible": true,
+        "status": "✓ Alimento agregado. 1 ingrediente en esta comida. Buscá el siguiente o guardá la comida."
+      }
+    },
+    {
+      "name": "320px light: selecting another food restores the selection controls",
+      "passed": true,
+      "result": {
+        "secondSelected": true,
+        "selectionVisible": true
+      }
+    },
+    {
+      "name": "320px light: second add preserves first ingredient and accumulates both in the same draft",
+      "passed": true,
+      "result": [
+        "Arroz",
+        "Banana"
+      ]
+    },
+    {
+      "name": "320px light: adding ingredients does not call the final persistence function",
+      "passed": true,
+      "result": 0
+    },
+    {
+      "name": "320px light: ml appears only when a positive density conversion is supplied",
+      "passed": true,
+      "result": [
+        "g",
+        "ml"
+      ]
+    },
+    {
+      "name": "320px light: entry flow has no horizontal overflow",
+      "passed": true,
+      "result": {
+        "viewport": 320,
+        "document": 320,
+        "modal": 288
+      }
+    },
+    {
+      "name": "320px dark: new meal opens catalog and focuses food search",
+      "passed": true,
+      "result": {
+        "catalogOpen": true,
+        "searchFocused": true
+      }
+    },
+    {
+      "name": "320px dark: Add food action never closes an already-open catalog",
+      "passed": true,
+      "result": {
+        "stayedOpen": true,
+        "searchFocused": true
+      }
+    },
+    {
+      "name": "320px dark: Add food action reopens a collapsed catalog",
+      "passed": true,
+      "result": {
+        "collapsedBefore": true,
+        "reopened": true
+      }
+    },
+    {
+      "name": "320px dark: first food is added to draft and the visible selection resets safely",
+      "passed": true,
+      "result": {
+        "count": 1,
+        "searchEmpty": true,
+        "selectionHidden": true,
+        "actionsHidden": true,
+        "applyDisabled": true,
+        "selectedApiEmpty": true,
+        "searchFocused": true,
+        "searchVisible": true,
+        "status": "✓ Alimento agregado. 1 ingrediente en esta comida. Buscá el siguiente o guardá la comida."
+      }
+    },
+    {
+      "name": "320px dark: selecting another food restores the selection controls",
+      "passed": true,
+      "result": {
+        "secondSelected": true,
+        "selectionVisible": true
+      }
+    },
+    {
+      "name": "320px dark: second add preserves first ingredient and accumulates both in the same draft",
+      "passed": true,
+      "result": [
+        "Arroz",
+        "Banana"
+      ]
+    },
+    {
+      "name": "320px dark: adding ingredients does not call the final persistence function",
+      "passed": true,
+      "result": 0
+    },
+    {
+      "name": "320px dark: ml appears only when a positive density conversion is supplied",
+      "passed": true,
+      "result": [
+        "g",
+        "ml"
+      ]
+    },
+    {
+      "name": "320px dark: entry flow has no horizontal overflow",
+      "passed": true,
+      "result": {
+        "viewport": 320,
+        "document": 320,
+        "modal": 288
+      }
+    },
+    {
+      "name": "390px light: new meal opens catalog and focuses food search",
+      "passed": true,
+      "result": {
+        "catalogOpen": true,
+        "searchFocused": true
+      }
+    },
+    {
+      "name": "390px light: Add food action never closes an already-open catalog",
+      "passed": true,
+      "result": {
+        "stayedOpen": true,
+        "searchFocused": true
+      }
+    },
+    {
+      "name": "390px light: Add food action reopens a collapsed catalog",
+      "passed": true,
+      "result": {
+        "collapsedBefore": true,
+        "reopened": true
+      }
+    },
+    {
+      "name": "390px light: first food is added to draft and the visible selection resets safely",
+      "passed": true,
+      "result": {
+        "count": 1,
+        "searchEmpty": true,
+        "selectionHidden": true,
+        "actionsHidden": true,
+        "applyDisabled": true,
+        "selectedApiEmpty": true,
+        "searchFocused": true,
+        "searchVisible": true,
+        "status": "✓ Alimento agregado. 1 ingrediente en esta comida. Buscá el siguiente o guardá la comida."
+      }
+    },
+    {
+      "name": "390px light: selecting another food restores the selection controls",
+      "passed": true,
+      "result": {
+        "secondSelected": true,
+        "selectionVisible": true
+      }
+    },
+    {
+      "name": "390px light: second add preserves first ingredient and accumulates both in the same draft",
+      "passed": true,
+      "result": [
+        "Arroz",
+        "Banana"
+      ]
+    },
+    {
+      "name": "390px light: adding ingredients does not call the final persistence function",
+      "passed": true,
+      "result": 0
+    },
+    {
+      "name": "390px light: ml appears only when a positive density conversion is supplied",
+      "passed": true,
+      "result": [
+        "g",
+        "ml"
+      ]
+    },
+    {
+      "name": "390px light: entry flow has no horizontal overflow",
+      "passed": true,
+      "result": {
+        "viewport": 390,
+        "document": 390,
+        "modal": 358
+      }
+    },
+    {
+      "name": "390px dark: new meal opens catalog and focuses food search",
+      "passed": true,
+      "result": {
+        "catalogOpen": true,
+        "searchFocused": true
+      }
+    },
+    {
+      "name": "390px dark: Add food action never closes an already-open catalog",
+      "passed": true,
+      "result": {
+        "stayedOpen": true,
+        "searchFocused": true
+      }
+    },
+    {
+      "name": "390px dark: Add food action reopens a collapsed catalog",
+      "passed": true,
+      "result": {
+        "collapsedBefore": true,
+        "reopened": true
+      }
+    },
+    {
+      "name": "390px dark: first food is added to draft and the visible selection resets safely",
+      "passed": true,
+      "result": {
+        "count": 1,
+        "searchEmpty": true,
+        "selectionHidden": true,
+        "actionsHidden": true,
+        "applyDisabled": true,
+        "selectedApiEmpty": true,
+        "searchFocused": true,
+        "searchVisible": true,
+        "status": "✓ Alimento agregado. 1 ingrediente en esta comida. Buscá el siguiente o guardá la comida."
+      }
+    },
+    {
+      "name": "390px dark: selecting another food restores the selection controls",
+      "passed": true,
+      "result": {
+        "secondSelected": true,
+        "selectionVisible": true
+      }
+    },
+    {
+      "name": "390px dark: second add preserves first ingredient and accumulates both in the same draft",
+      "passed": true,
+      "result": [
+        "Arroz",
+        "Banana"
+      ]
+    },
+    {
+      "name": "390px dark: adding ingredients does not call the final persistence function",
+      "passed": true,
+      "result": 0
+    },
+    {
+      "name": "390px dark: ml appears only when a positive density conversion is supplied",
+      "passed": true,
+      "result": [
+        "g",
+        "ml"
+      ]
+    },
+    {
+      "name": "390px dark: entry flow has no horizontal overflow",
+      "passed": true,
+      "result": {
+        "viewport": 390,
+        "document": 390,
+        "modal": 358
+      }
+    },
+    {
+      "name": "768px light: new meal opens catalog and focuses food search",
+      "passed": true,
+      "result": {
+        "catalogOpen": true,
+        "searchFocused": true
+      }
+    },
+    {
+      "name": "768px light: Add food action never closes an already-open catalog",
+      "passed": true,
+      "result": {
+        "stayedOpen": true,
+        "searchFocused": true
+      }
+    },
+    {
+      "name": "768px light: Add food action reopens a collapsed catalog",
+      "passed": true,
+      "result": {
+        "collapsedBefore": true,
+        "reopened": true
+      }
+    },
+    {
+      "name": "768px light: first food is added to draft and the visible selection resets safely",
+      "passed": true,
+      "result": {
+        "count": 1,
+        "searchEmpty": true,
+        "selectionHidden": true,
+        "actionsHidden": true,
+        "applyDisabled": true,
+        "selectedApiEmpty": true,
+        "searchFocused": true,
+        "searchVisible": true,
+        "status": "✓ Alimento agregado. 1 ingrediente en esta comida. Buscá el siguiente o guardá la comida."
+      }
+    },
+    {
+      "name": "768px light: selecting another food restores the selection controls",
+      "passed": true,
+      "result": {
+        "secondSelected": true,
+        "selectionVisible": true
+      }
+    },
+    {
+      "name": "768px light: second add preserves first ingredient and accumulates both in the same draft",
+      "passed": true,
+      "result": [
+        "Arroz",
+        "Banana"
+      ]
+    },
+    {
+      "name": "768px light: adding ingredients does not call the final persistence function",
+      "passed": true,
+      "result": 0
+    },
+    {
+      "name": "768px light: ml appears only when a positive density conversion is supplied",
+      "passed": true,
+      "result": [
+        "g",
+        "ml"
+      ]
+    },
+    {
+      "name": "768px light: entry flow has no horizontal overflow",
+      "passed": true,
+      "result": {
+        "viewport": 768,
+        "document": 768,
+        "modal": 712
+      }
+    },
+    {
+      "name": "768px dark: new meal opens catalog and focuses food search",
+      "passed": true,
+      "result": {
+        "catalogOpen": true,
+        "searchFocused": true
+      }
+    },
+    {
+      "name": "768px dark: Add food action never closes an already-open catalog",
+      "passed": true,
+      "result": {
+        "stayedOpen": true,
+        "searchFocused": true
+      }
+    },
+    {
+      "name": "768px dark: Add food action reopens a collapsed catalog",
+      "passed": true,
+      "result": {
+        "collapsedBefore": true,
+        "reopened": true
+      }
+    },
+    {
+      "name": "768px dark: first food is added to draft and the visible selection resets safely",
+      "passed": true,
+      "result": {
+        "count": 1,
+        "searchEmpty": true,
+        "selectionHidden": true,
+        "actionsHidden": true,
+        "applyDisabled": true,
+        "selectedApiEmpty": true,
+        "searchFocused": true,
+        "searchVisible": true,
+        "status": "✓ Alimento agregado. 1 ingrediente en esta comida. Buscá el siguiente o guardá la comida."
+      }
+    },
+    {
+      "name": "768px dark: selecting another food restores the selection controls",
+      "passed": true,
+      "result": {
+        "secondSelected": true,
+        "selectionVisible": true
+      }
+    },
+    {
+      "name": "768px dark: second add preserves first ingredient and accumulates both in the same draft",
+      "passed": true,
+      "result": [
+        "Arroz",
+        "Banana"
+      ]
+    },
+    {
+      "name": "768px dark: adding ingredients does not call the final persistence function",
+      "passed": true,
+      "result": 0
+    },
+    {
+      "name": "768px dark: ml appears only when a positive density conversion is supplied",
+      "passed": true,
+      "result": [
+        "g",
+        "ml"
+      ]
+    },
+    {
+      "name": "768px dark: entry flow has no horizontal overflow",
+      "passed": true,
+      "result": {
+        "viewport": 768,
+        "document": 768,
+        "modal": 712
+      }
+    },
+    {
+      "name": "1366px light: new meal opens catalog and focuses food search",
+      "passed": true,
+      "result": {
+        "catalogOpen": true,
+        "searchFocused": true
+      }
+    },
+    {
+      "name": "1366px light: Add food action never closes an already-open catalog",
+      "passed": true,
+      "result": {
+        "stayedOpen": true,
+        "searchFocused": true
+      }
+    },
+    {
+      "name": "1366px light: Add food action reopens a collapsed catalog",
+      "passed": true,
+      "result": {
+        "collapsedBefore": true,
+        "reopened": true
+      }
+    },
+    {
+      "name": "1366px light: first food is added to draft and the visible selection resets safely",
+      "passed": true,
+      "result": {
+        "count": 1,
+        "searchEmpty": true,
+        "selectionHidden": true,
+        "actionsHidden": true,
+        "applyDisabled": true,
+        "selectedApiEmpty": true,
+        "searchFocused": true,
+        "searchVisible": true,
+        "status": "✓ Alimento agregado. 1 ingrediente en esta comida. Buscá el siguiente o guardá la comida."
+      }
+    },
+    {
+      "name": "1366px light: selecting another food restores the selection controls",
+      "passed": true,
+      "result": {
+        "secondSelected": true,
+        "selectionVisible": true
+      }
+    },
+    {
+      "name": "1366px light: second add preserves first ingredient and accumulates both in the same draft",
+      "passed": true,
+      "result": [
+        "Arroz",
+        "Banana"
+      ]
+    },
+    {
+      "name": "1366px light: adding ingredients does not call the final persistence function",
+      "passed": true,
+      "result": 0
+    },
+    {
+      "name": "1366px light: ml appears only when a positive density conversion is supplied",
+      "passed": true,
+      "result": [
+        "g",
+        "ml"
+      ]
+    },
+    {
+      "name": "1366px light: entry flow has no horizontal overflow",
+      "passed": true,
+      "result": {
+        "viewport": 1366,
+        "document": 1366,
+        "modal": 820
+      }
+    },
+    {
+      "name": "1366px dark: new meal opens catalog and focuses food search",
+      "passed": true,
+      "result": {
+        "catalogOpen": true,
+        "searchFocused": true
+      }
+    },
+    {
+      "name": "1366px dark: Add food action never closes an already-open catalog",
+      "passed": true,
+      "result": {
+        "stayedOpen": true,
+        "searchFocused": true
+      }
+    },
+    {
+      "name": "1366px dark: Add food action reopens a collapsed catalog",
+      "passed": true,
+      "result": {
+        "collapsedBefore": true,
+        "reopened": true
+      }
+    },
+    {
+      "name": "1366px dark: first food is added to draft and the visible selection resets safely",
+      "passed": true,
+      "result": {
+        "count": 1,
+        "searchEmpty": true,
+        "selectionHidden": true,
+        "actionsHidden": true,
+        "applyDisabled": true,
+        "selectedApiEmpty": true,
+        "searchFocused": true,
+        "searchVisible": true,
+        "status": "✓ Alimento agregado. 1 ingrediente en esta comida. Buscá el siguiente o guardá la comida."
+      }
+    },
+    {
+      "name": "1366px dark: selecting another food restores the selection controls",
+      "passed": true,
+      "result": {
+        "secondSelected": true,
+        "selectionVisible": true
+      }
+    },
+    {
+      "name": "1366px dark: second add preserves first ingredient and accumulates both in the same draft",
+      "passed": true,
+      "result": [
+        "Arroz",
+        "Banana"
+      ]
+    },
+    {
+      "name": "1366px dark: adding ingredients does not call the final persistence function",
+      "passed": true,
+      "result": 0
+    },
+    {
+      "name": "1366px dark: ml appears only when a positive density conversion is supplied",
+      "passed": true,
+      "result": [
+        "g",
+        "ml"
+      ]
+    },
+    {
+      "name": "1366px dark: entry flow has no horizontal overflow",
+      "passed": true,
+      "result": {
+        "viewport": 1366,
+        "document": 1366,
+        "modal": 820
+      }
+    },
+    {
+      "name": "editing an existing meal does not force-open the catalog",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "recovering an unsent draft does not reset or force-open the catalog",
+      "passed": true,
+      "result": null
+    }
+  ],
+  "viewports": [
+    [
+      320,
+      740
+    ],
+    [
+      390,
+      844
+    ],
+    [
+      768,
+      900
+    ],
+    [
+      1366,
+      900
+    ]
+  ],
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "scope": "E83 local Chromium fixture; no Supabase requests"
+}

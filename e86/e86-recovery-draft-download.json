@@ -1,0 +1,37 @@
+{
+  "format": "agenda-fich-recipe-draft",
+  "version": 1,
+  "exportedAt": "2026-12-10T20:28:10.503Z",
+  "purpose": "Copia local de recuperación. No confirma que la receta se haya guardado en Supabase.",
+  "recipe": {
+    "name": "Avena y fruta",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Avena casera",
+        "brand": "Mi cocina",
+        "user_food_id": "food-1",
+        "source": "user_food",
+        "nutrition_quality_status": "user_verified",
+        "nutrition_missing_fields": [],
+        "quantity": 100,
+        "unit": "g",
+        "quantity_in_grams": 100,
+        "preparation_state": "raw"
+      },
+      {
+        "name": "Harina de ejemplo",
+        "catalog_id": "catalog-2",
+        "source": "catalog",
+        "nutrition_quality_status": "incomplete",
+        "nutrition_missing_fields": [
+          "fiber"
+        ],
+        "quantity": 1,
+        "unit": "portion",
+        "quantity_in_grams": null,
+        "preparation_state": "unspecified"
+      }
+    ]
+  }
+}

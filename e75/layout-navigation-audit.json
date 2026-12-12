@@ -1,0 +1,380 @@
+{
+  "stage": "E75 panels and navigation refinement",
+  "mode": "static Chromium fixture using E72 base CSS, E73 tokens, E74 components and E75 visual layer",
+  "passed": 74,
+  "total": 74,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "dark 320px: tokens y tema aplicados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 320px: navegación superior antigua continúa oculta como en E72",
+      "passed": true,
+      "detail": "none"
+    },
+    {
+      "name": "dark 320px: menú flotante visible, fijo y con cinco botones",
+      "passed": true,
+      "detail": "[{\"w\": 59.1875, \"h\": 59.8125, \"visible\": \"visible\"}, {\"w\": 59.203125, \"h\": 59.8125, \"visible\": \"visible\"}, {\"w\": 59.203125, \"h\": 59.8125, \"visible\": \"visible\"}, {\"w\": 59.203125, \"h\": 59.8125, \"visible\": \"visible\"}, {\"w\": 59.203125, \"h\": 59.8125, \"visible\": \"visible\"}]"
+    },
+    {
+      "name": "dark 320px: el estado activo del menú flotante se distingue",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 320px: panel principal y tarjetas usan superficies",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 320px: paneles semanales y de actividad tienen superficie",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 320px: grilla mantiene distribución responsive 1 col.",
+      "passed": true,
+      "detail": "1"
+    },
+    {
+      "name": "dark 320px: contenido sin desbordamiento y cuatro tarjetas presentes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 320px: movimiento reducido se respeta",
+      "passed": true,
+      "detail": "0s"
+    },
+    {
+      "name": "dark 390px: tokens y tema aplicados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 390px: navegación superior antigua continúa oculta como en E72",
+      "passed": true,
+      "detail": "none"
+    },
+    {
+      "name": "dark 390px: menú flotante visible, fijo y con cinco botones",
+      "passed": true,
+      "detail": "[{\"w\": 73.1875, \"h\": 56, \"visible\": \"visible\"}, {\"w\": 73.203125, \"h\": 56, \"visible\": \"visible\"}, {\"w\": 73.203125, \"h\": 56, \"visible\": \"visible\"}, {\"w\": 73.203125, \"h\": 56, \"visible\": \"visible\"}, {\"w\": 73.1875, \"h\": 56, \"visible\": \"visible\"}]"
+    },
+    {
+      "name": "dark 390px: el estado activo del menú flotante se distingue",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 390px: panel principal y tarjetas usan superficies",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 390px: paneles semanales y de actividad tienen superficie",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 390px: grilla mantiene distribución responsive 1 col.",
+      "passed": true,
+      "detail": "1"
+    },
+    {
+      "name": "dark 390px: contenido sin desbordamiento y cuatro tarjetas presentes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 390px: movimiento reducido se respeta",
+      "passed": true,
+      "detail": "0s"
+    },
+    {
+      "name": "dark 768px: tokens y tema aplicados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 768px: navegación superior antigua continúa oculta como en E72",
+      "passed": true,
+      "detail": "none"
+    },
+    {
+      "name": "dark 768px: menú flotante visible, fijo y con cinco botones",
+      "passed": true,
+      "detail": "[{\"w\": 136, \"h\": 58, \"visible\": \"visible\"}, {\"w\": 136, \"h\": 58, \"visible\": \"visible\"}, {\"w\": 136, \"h\": 58, \"visible\": \"visible\"}, {\"w\": 136, \"h\": 58, \"visible\": \"visible\"}, {\"w\": 136, \"h\": 58, \"visible\": \"visible\"}]"
+    },
+    {
+      "name": "dark 768px: el estado activo del menú flotante se distingue",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 768px: panel principal y tarjetas usan superficies",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 768px: paneles semanales y de actividad tienen superficie",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 768px: grilla mantiene distribución responsive 2 col.",
+      "passed": true,
+      "detail": "2"
+    },
+    {
+      "name": "dark 768px: contenido sin desbordamiento y cuatro tarjetas presentes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 768px: movimiento reducido se respeta",
+      "passed": true,
+      "detail": "0s"
+    },
+    {
+      "name": "dark 1366px: tokens y tema aplicados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 1366px: navegación superior antigua continúa oculta como en E72",
+      "passed": true,
+      "detail": "none"
+    },
+    {
+      "name": "dark 1366px: menú flotante visible, fijo y con cinco botones",
+      "passed": true,
+      "detail": "[{\"w\": 156, \"h\": 60, \"visible\": \"visible\"}, {\"w\": 156, \"h\": 60, \"visible\": \"visible\"}, {\"w\": 156, \"h\": 60, \"visible\": \"visible\"}, {\"w\": 156, \"h\": 60, \"visible\": \"visible\"}, {\"w\": 156, \"h\": 60, \"visible\": \"visible\"}]"
+    },
+    {
+      "name": "dark 1366px: el estado activo del menú flotante se distingue",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 1366px: panel principal y tarjetas usan superficies",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 1366px: paneles semanales y de actividad tienen superficie",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 1366px: grilla mantiene distribución responsive 4 col.",
+      "passed": true,
+      "detail": "4"
+    },
+    {
+      "name": "dark 1366px: contenido sin desbordamiento y cuatro tarjetas presentes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 1366px: movimiento reducido se respeta",
+      "passed": true,
+      "detail": "0s"
+    },
+    {
+      "name": "light 320px: tokens y tema aplicados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "light 320px: navegación superior antigua continúa oculta como en E72",
+      "passed": true,
+      "detail": "none"
+    },
+    {
+      "name": "light 320px: menú flotante visible, fijo y con cinco botones",
+      "passed": true,
+      "detail": "[{\"w\": 59.1875, \"h\": 59.8125, \"visible\": \"visible\"}, {\"w\": 59.203125, \"h\": 59.8125, \"visible\": \"visible\"}, {\"w\": 59.203125, \"h\": 59.8125, \"visible\": \"visible\"}, {\"w\": 59.203125, \"h\": 59.8125, \"visible\": \"visible\"}, {\"w\": 59.203125, \"h\": 59.8125, \"visible\": \"visible\"}]"
+    },
+    {
+      "name": "light 320px: el estado activo del menú flotante se distingue",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "light 320px: panel principal y tarjetas usan superficies",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "light 320px: paneles semanales y de actividad tienen superficie",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "light 320px: grilla mantiene distribución responsive 1 col.",
+      "passed": true,
+      "detail": "1"
+    },
+    {
+      "name": "light 320px: contenido sin desbordamiento y cuatro tarjetas presentes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "light 320px: movimiento reducido se respeta",
+      "passed": true,
+      "detail": "0s"
+    },
+    {
+      "name": "light 390px: tokens y tema aplicados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "light 390px: navegación superior antigua continúa oculta como en E72",
+      "passed": true,
+      "detail": "none"
+    },
+    {
+      "name": "light 390px: menú flotante visible, fijo y con cinco botones",
+      "passed": true,
+      "detail": "[{\"w\": 73.1875, \"h\": 56, \"visible\": \"visible\"}, {\"w\": 73.203125, \"h\": 56, \"visible\": \"visible\"}, {\"w\": 73.203125, \"h\": 56, \"visible\": \"visible\"}, {\"w\": 73.203125, \"h\": 56, \"visible\": \"visible\"}, {\"w\": 73.1875, \"h\": 56, \"visible\": \"visible\"}]"
+    },
+    {
+      "name": "light 390px: el estado activo del menú flotante se distingue",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "light 390px: panel principal y tarjetas usan superficies",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "light 390px: paneles semanales y de actividad tienen superficie",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "light 390px: grilla mantiene distribución responsive 1 col.",
+      "passed": true,
+      "detail": "1"
+    },
+    {
+      "name": "light 390px: contenido sin desbordamiento y cuatro tarjetas presentes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "light 390px: movimiento reducido se respeta",
+      "passed": true,
+      "detail": "0s"
+    },
+    {
+      "name": "light 768px: tokens y tema aplicados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "light 768px: navegación superior antigua continúa oculta como en E72",
+      "passed": true,
+      "detail": "none"
+    },
+    {
+      "name": "light 768px: menú flotante visible, fijo y con cinco botones",
+      "passed": true,
+      "detail": "[{\"w\": 136, \"h\": 58, \"visible\": \"visible\"}, {\"w\": 136, \"h\": 58, \"visible\": \"visible\"}, {\"w\": 136, \"h\": 58, \"visible\": \"visible\"}, {\"w\": 136, \"h\": 58, \"visible\": \"visible\"}, {\"w\": 136, \"h\": 58, \"visible\": \"visible\"}]"
+    },
+    {
+      "name": "light 768px: el estado activo del menú flotante se distingue",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "light 768px: panel principal y tarjetas usan superficies",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "light 768px: paneles semanales y de actividad tienen superficie",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "light 768px: grilla mantiene distribución responsive 2 col.",
+      "passed": true,
+      "detail": "2"
+    },
+    {
+      "name": "light 768px: contenido sin desbordamiento y cuatro tarjetas presentes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "light 768px: movimiento reducido se respeta",
+      "passed": true,
+      "detail": "0s"
+    },
+    {
+      "name": "light 1366px: tokens y tema aplicados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "light 1366px: navegación superior antigua continúa oculta como en E72",
+      "passed": true,
+      "detail": "none"
+    },
+    {
+      "name": "light 1366px: menú flotante visible, fijo y con cinco botones",
+      "passed": true,
+      "detail": "[{\"w\": 156, \"h\": 60, \"visible\": \"visible\"}, {\"w\": 156, \"h\": 60, \"visible\": \"visible\"}, {\"w\": 156, \"h\": 60, \"visible\": \"visible\"}, {\"w\": 156, \"h\": 60, \"visible\": \"visible\"}, {\"w\": 156, \"h\": 60, \"visible\": \"visible\"}]"
+    },
+    {
+      "name": "light 1366px: el estado activo del menú flotante se distingue",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "light 1366px: panel principal y tarjetas usan superficies",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "light 1366px: paneles semanales y de actividad tienen superficie",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "light 1366px: grilla mantiene distribución responsive 4 col.",
+      "passed": true,
+      "detail": "4"
+    },
+    {
+      "name": "light 1366px: contenido sin desbordamiento y cuatro tarjetas presentes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "light 1366px: movimiento reducido se respeta",
+      "passed": true,
+      "detail": "0s"
+    },
+    {
+      "name": "navegación: estilo activo responde al cambio de clase existente",
+      "passed": true,
+      "detail": "before=rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box; after=rgba(59, 130, 246, 0.12) none repeat scroll 0% 0% / auto padding-box border-box"
+    },
+    {
+      "name": "navegación: foco visible por teclado",
+      "passed": true,
+      "detail": "{\"outline\": \"solid\", \"width\": \"3px\"}"
+    }
+  ],
+  "limitations": "This is a local visual/layout fixture. It does not authenticate, run the application JavaScript, connect to Supabase, or certify synchronization on a production device."
+}

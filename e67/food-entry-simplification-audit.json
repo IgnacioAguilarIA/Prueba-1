@@ -1,0 +1,645 @@
+{
+  "passed": 96,
+  "total": 96,
+  "failures": [],
+  "checks": [
+    {
+      "name": "320px dark: recents and advanced custom-food tools start collapsed",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "320px dark: original quick access and custom-food controls remain inside the disclosures",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "320px dark: search remains primary with clearer full-catalog fallback",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "320px dark: three-step guide begins at search",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "320px dark: quantity and preparation help moves into optional details",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "320px dark: add action remains primary and save/favorite are optional",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "320px dark: moved controls retain their original click handlers",
+      "passed": true,
+      "result": {
+        "create": 1,
+        "manage": 1,
+        "save": 1,
+        "favorite": 1
+      }
+    },
+    {
+      "name": "320px dark: typing advances the guide from search to choosing",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "320px dark: choosing a food advances to quantity and closes quick access",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "320px dark: added food completes the guide",
+      "passed": true,
+      "result": [
+        "complete",
+        "complete",
+        "complete"
+      ]
+    },
+    {
+      "name": "320px dark: Enter prioritizes active autocomplete option and suppresses duplicate search",
+      "passed": true,
+      "result": {
+        "legacy": 0,
+        "selected": 1
+      }
+    },
+    {
+      "name": "320px dark: simplified catalog has no horizontal overflow",
+      "passed": true,
+      "result": {
+        "viewport": 320,
+        "document": 320,
+        "overlay": 288,
+        "steps": 199
+      }
+    },
+    {
+      "name": "320px light: recents and advanced custom-food tools start collapsed",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "320px light: original quick access and custom-food controls remain inside the disclosures",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "320px light: search remains primary with clearer full-catalog fallback",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "320px light: three-step guide begins at search",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "320px light: quantity and preparation help moves into optional details",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "320px light: add action remains primary and save/favorite are optional",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "320px light: moved controls retain their original click handlers",
+      "passed": true,
+      "result": {
+        "create": 1,
+        "manage": 1,
+        "save": 1,
+        "favorite": 1
+      }
+    },
+    {
+      "name": "320px light: typing advances the guide from search to choosing",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "320px light: choosing a food advances to quantity and closes quick access",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "320px light: added food completes the guide",
+      "passed": true,
+      "result": [
+        "complete",
+        "complete",
+        "complete"
+      ]
+    },
+    {
+      "name": "320px light: Enter prioritizes active autocomplete option and suppresses duplicate search",
+      "passed": true,
+      "result": {
+        "legacy": 0,
+        "selected": 1
+      }
+    },
+    {
+      "name": "320px light: simplified catalog has no horizontal overflow",
+      "passed": true,
+      "result": {
+        "viewport": 320,
+        "document": 320,
+        "overlay": 288,
+        "steps": 199
+      }
+    },
+    {
+      "name": "390px dark: recents and advanced custom-food tools start collapsed",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "390px dark: original quick access and custom-food controls remain inside the disclosures",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "390px dark: search remains primary with clearer full-catalog fallback",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "390px dark: three-step guide begins at search",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "390px dark: quantity and preparation help moves into optional details",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "390px dark: add action remains primary and save/favorite are optional",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "390px dark: moved controls retain their original click handlers",
+      "passed": true,
+      "result": {
+        "create": 1,
+        "manage": 1,
+        "save": 1,
+        "favorite": 1
+      }
+    },
+    {
+      "name": "390px dark: typing advances the guide from search to choosing",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "390px dark: choosing a food advances to quantity and closes quick access",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "390px dark: added food completes the guide",
+      "passed": true,
+      "result": [
+        "complete",
+        "complete",
+        "complete"
+      ]
+    },
+    {
+      "name": "390px dark: Enter prioritizes active autocomplete option and suppresses duplicate search",
+      "passed": true,
+      "result": {
+        "legacy": 0,
+        "selected": 1
+      }
+    },
+    {
+      "name": "390px dark: simplified catalog has no horizontal overflow",
+      "passed": true,
+      "result": {
+        "viewport": 390,
+        "document": 390,
+        "overlay": 358,
+        "steps": 263
+      }
+    },
+    {
+      "name": "390px light: recents and advanced custom-food tools start collapsed",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "390px light: original quick access and custom-food controls remain inside the disclosures",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "390px light: search remains primary with clearer full-catalog fallback",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "390px light: three-step guide begins at search",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "390px light: quantity and preparation help moves into optional details",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "390px light: add action remains primary and save/favorite are optional",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "390px light: moved controls retain their original click handlers",
+      "passed": true,
+      "result": {
+        "create": 1,
+        "manage": 1,
+        "save": 1,
+        "favorite": 1
+      }
+    },
+    {
+      "name": "390px light: typing advances the guide from search to choosing",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "390px light: choosing a food advances to quantity and closes quick access",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "390px light: added food completes the guide",
+      "passed": true,
+      "result": [
+        "complete",
+        "complete",
+        "complete"
+      ]
+    },
+    {
+      "name": "390px light: Enter prioritizes active autocomplete option and suppresses duplicate search",
+      "passed": true,
+      "result": {
+        "legacy": 0,
+        "selected": 1
+      }
+    },
+    {
+      "name": "390px light: simplified catalog has no horizontal overflow",
+      "passed": true,
+      "result": {
+        "viewport": 390,
+        "document": 390,
+        "overlay": 358,
+        "steps": 263
+      }
+    },
+    {
+      "name": "768px dark: recents and advanced custom-food tools start collapsed",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "768px dark: original quick access and custom-food controls remain inside the disclosures",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "768px dark: search remains primary with clearer full-catalog fallback",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "768px dark: three-step guide begins at search",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "768px dark: quantity and preparation help moves into optional details",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "768px dark: add action remains primary and save/favorite are optional",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "768px dark: moved controls retain their original click handlers",
+      "passed": true,
+      "result": {
+        "create": 1,
+        "manage": 1,
+        "save": 1,
+        "favorite": 1
+      }
+    },
+    {
+      "name": "768px dark: typing advances the guide from search to choosing",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "768px dark: choosing a food advances to quantity and closes quick access",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "768px dark: added food completes the guide",
+      "passed": true,
+      "result": [
+        "complete",
+        "complete",
+        "complete"
+      ]
+    },
+    {
+      "name": "768px dark: Enter prioritizes active autocomplete option and suppresses duplicate search",
+      "passed": true,
+      "result": {
+        "legacy": 0,
+        "selected": 1
+      }
+    },
+    {
+      "name": "768px dark: simplified catalog has no horizontal overflow",
+      "passed": true,
+      "result": {
+        "viewport": 768,
+        "document": 768,
+        "overlay": 736,
+        "steps": 631.21875
+      }
+    },
+    {
+      "name": "768px light: recents and advanced custom-food tools start collapsed",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "768px light: original quick access and custom-food controls remain inside the disclosures",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "768px light: search remains primary with clearer full-catalog fallback",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "768px light: three-step guide begins at search",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "768px light: quantity and preparation help moves into optional details",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "768px light: add action remains primary and save/favorite are optional",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "768px light: moved controls retain their original click handlers",
+      "passed": true,
+      "result": {
+        "create": 1,
+        "manage": 1,
+        "save": 1,
+        "favorite": 1
+      }
+    },
+    {
+      "name": "768px light: typing advances the guide from search to choosing",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "768px light: choosing a food advances to quantity and closes quick access",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "768px light: added food completes the guide",
+      "passed": true,
+      "result": [
+        "complete",
+        "complete",
+        "complete"
+      ]
+    },
+    {
+      "name": "768px light: Enter prioritizes active autocomplete option and suppresses duplicate search",
+      "passed": true,
+      "result": {
+        "legacy": 0,
+        "selected": 1
+      }
+    },
+    {
+      "name": "768px light: simplified catalog has no horizontal overflow",
+      "passed": true,
+      "result": {
+        "viewport": 768,
+        "document": 768,
+        "overlay": 736,
+        "steps": 631.21875
+      }
+    },
+    {
+      "name": "1366px dark: recents and advanced custom-food tools start collapsed",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "1366px dark: original quick access and custom-food controls remain inside the disclosures",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "1366px dark: search remains primary with clearer full-catalog fallback",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "1366px dark: three-step guide begins at search",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "1366px dark: quantity and preparation help moves into optional details",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "1366px dark: add action remains primary and save/favorite are optional",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "1366px dark: moved controls retain their original click handlers",
+      "passed": true,
+      "result": {
+        "create": 1,
+        "manage": 1,
+        "save": 1,
+        "favorite": 1
+      }
+    },
+    {
+      "name": "1366px dark: typing advances the guide from search to choosing",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "1366px dark: choosing a food advances to quantity and closes quick access",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "1366px dark: added food completes the guide",
+      "passed": true,
+      "result": [
+        "complete",
+        "complete",
+        "complete"
+      ]
+    },
+    {
+      "name": "1366px dark: Enter prioritizes active autocomplete option and suppresses duplicate search",
+      "passed": true,
+      "result": {
+        "legacy": 0,
+        "selected": 1
+      }
+    },
+    {
+      "name": "1366px dark: simplified catalog has no horizontal overflow",
+      "passed": true,
+      "result": {
+        "viewport": 1366,
+        "document": 1366,
+        "overlay": 1334,
+        "steps": 725
+      }
+    },
+    {
+      "name": "1366px light: recents and advanced custom-food tools start collapsed",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "1366px light: original quick access and custom-food controls remain inside the disclosures",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "1366px light: search remains primary with clearer full-catalog fallback",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "1366px light: three-step guide begins at search",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "1366px light: quantity and preparation help moves into optional details",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "1366px light: add action remains primary and save/favorite are optional",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "1366px light: moved controls retain their original click handlers",
+      "passed": true,
+      "result": {
+        "create": 1,
+        "manage": 1,
+        "save": 1,
+        "favorite": 1
+      }
+    },
+    {
+      "name": "1366px light: typing advances the guide from search to choosing",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "1366px light: choosing a food advances to quantity and closes quick access",
+      "passed": true,
+      "result": null
+    },
+    {
+      "name": "1366px light: added food completes the guide",
+      "passed": true,
+      "result": [
+        "complete",
+        "complete",
+        "complete"
+      ]
+    },
+    {
+      "name": "1366px light: Enter prioritizes active autocomplete option and suppresses duplicate search",
+      "passed": true,
+      "result": {
+        "legacy": 0,
+        "selected": 1
+      }
+    },
+    {
+      "name": "1366px light: simplified catalog has no horizontal overflow",
+      "passed": true,
+      "result": {
+        "viewport": 1366,
+        "document": 1366,
+        "overlay": 1334,
+        "steps": 725
+      }
+    }
+  ],
+  "viewports": [
+    [
+      320,
+      740
+    ],
+    [
+      390,
+      844
+    ],
+    [
+      768,
+      1024
+    ],
+    [
+      1366,
+      768
+    ]
+  ],
+  "themes": [
+    "dark",
+    "light"
+  ]
+}

@@ -1,0 +1,156 @@
+{
+  "stage": "E79",
+  "passed": 22,
+  "total": 22,
+  "failures": [],
+  "checks": [
+    {
+      "name": "manager opens from Alimentación launcher",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "four summary metrics render with foods, recipes, review and duplicate counts",
+      "passed": true,
+      "detail": [
+        "Alimentos propios\n4\nRegistros de tu cuenta",
+        "Recetas guardadas\n2\n1 con instrucciones",
+        "Datos por revisar\n3\nOrigen o nutrientes pendientes",
+        "Posibles duplicados\n1\nCoincidencias para comprobar"
+      ]
+    },
+    {
+      "name": "quality badges distinguish verified, source and incomplete data",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "food card links related recipe when ingredient name matches",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "recipes show ingredient and instruction counts",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "global search can find a recipe by name",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "review filter only shows foods requiring review",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "possible duplicates are shown with explicit non-automatic review warning",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "duplicate review exposes both source records independently",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "duplicate review displays preparation, unit and quality for each candidate",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "second candidate opens in the existing custom-food editor API",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "first candidate opens in the existing custom-food editor API",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "opening manager and reviewing either candidate does not write or delete data",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "all-recipes action reuses existing recipe manager",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Escape closes manager and restores page scroll",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "account switch during async load blocks rendering stale account data",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "light theme fits viewport 320px",
+      "passed": true,
+      "detail": {
+        "width": 320,
+        "doc": 320,
+        "dialog": 306,
+        "body": 304
+      }
+    },
+    {
+      "name": "light theme fits viewport 360px",
+      "passed": true,
+      "detail": {
+        "width": 360,
+        "doc": 360,
+        "dialog": 346,
+        "body": 344
+      }
+    },
+    {
+      "name": "light theme fits viewport 390px",
+      "passed": true,
+      "detail": {
+        "width": 390,
+        "doc": 390,
+        "dialog": 376,
+        "body": 374
+      }
+    },
+    {
+      "name": "light theme fits viewport 768px",
+      "passed": true,
+      "detail": {
+        "width": 768,
+        "doc": 768,
+        "dialog": 726,
+        "body": 724
+      }
+    },
+    {
+      "name": "light theme fits viewport 1366px",
+      "passed": true,
+      "detail": {
+        "width": 1366,
+        "doc": 1366,
+        "dialog": 982,
+        "body": 980
+      }
+    },
+    {
+      "name": "dark theme uses resolved surfaces/text and minimum-size actions",
+      "passed": true,
+      "detail": {
+        "bg": "rgb(17, 24, 39)",
+        "fg": "rgb(255, 255, 255)",
+        "button": "39px"
+      }
+    }
+  ],
+  "screenshots": [
+    "tests/artifacts/e79/e79-library-light-390px.png",
+    "tests/artifacts/e79/e79-library-dark-390px.png"
+  ]
+}

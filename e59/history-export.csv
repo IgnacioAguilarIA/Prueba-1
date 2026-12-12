@@ -1,0 +1,2 @@
+﻿"ID evento","Fecha UTC","Operación","Alimento","ID alimento","Cuenta actora","Campos modificados","Antes (JSON)","Después (JSON)"
+"205","2026-10-22T23:59:00.000Z","Creación de alimento","'=Formula guard","food-0","user-a","Nombre; Calorías (kcal/100 g); Procedencia","{""name"":""Anterior 205"",""calories_per_100g"":100,""data_source_label"":""Fuente anterior""}","{""name"":""=Formula guard"",""calories_per_100g"":120,""data_source_label"":""Fuente nueva""}"

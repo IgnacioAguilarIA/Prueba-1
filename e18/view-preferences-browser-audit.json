@@ -1,0 +1,111 @@
+{
+  "passed": true,
+  "checks": 8,
+  "failures": [],
+  "results": [
+    {
+      "viewport": "320x740-mobile",
+      "theme": "light",
+      "autoDetailsOpen": false,
+      "detailsAfterDetailedMode": true,
+      "daySummaryOpenAfterDetailedMode": true,
+      "newCardUsesPreference": true,
+      "manualTogglePreserved": true,
+      "prefsSavedForAccount": true,
+      "lastToolShortcutWorks": true,
+      "accountIsolation": true,
+      "overflow": false
+    },
+    {
+      "viewport": "320x740-mobile",
+      "theme": "dark",
+      "autoDetailsOpen": false,
+      "detailsAfterDetailedMode": true,
+      "daySummaryOpenAfterDetailedMode": true,
+      "newCardUsesPreference": true,
+      "manualTogglePreserved": true,
+      "prefsSavedForAccount": true,
+      "lastToolShortcutWorks": true,
+      "accountIsolation": true,
+      "overflow": false
+    },
+    {
+      "viewport": "390x844-mobile",
+      "theme": "light",
+      "autoDetailsOpen": false,
+      "detailsAfterDetailedMode": true,
+      "daySummaryOpenAfterDetailedMode": true,
+      "newCardUsesPreference": true,
+      "manualTogglePreserved": true,
+      "prefsSavedForAccount": true,
+      "lastToolShortcutWorks": true,
+      "accountIsolation": true,
+      "overflow": false
+    },
+    {
+      "viewport": "390x844-mobile",
+      "theme": "dark",
+      "autoDetailsOpen": false,
+      "detailsAfterDetailedMode": true,
+      "daySummaryOpenAfterDetailedMode": true,
+      "newCardUsesPreference": true,
+      "manualTogglePreserved": true,
+      "prefsSavedForAccount": true,
+      "lastToolShortcutWorks": true,
+      "accountIsolation": true,
+      "overflow": false
+    },
+    {
+      "viewport": "768x1024-tablet",
+      "theme": "light",
+      "autoDetailsOpen": false,
+      "detailsAfterDetailedMode": true,
+      "daySummaryOpenAfterDetailedMode": true,
+      "newCardUsesPreference": true,
+      "manualTogglePreserved": true,
+      "prefsSavedForAccount": true,
+      "lastToolShortcutWorks": true,
+      "accountIsolation": true,
+      "overflow": false
+    },
+    {
+      "viewport": "768x1024-tablet",
+      "theme": "dark",
+      "autoDetailsOpen": false,
+      "detailsAfterDetailedMode": true,
+      "daySummaryOpenAfterDetailedMode": true,
+      "newCardUsesPreference": true,
+      "manualTogglePreserved": true,
+      "prefsSavedForAccount": true,
+      "lastToolShortcutWorks": true,
+      "accountIsolation": true,
+      "overflow": false
+    },
+    {
+      "viewport": "1366x768-desktop",
+      "theme": "light",
+      "autoDetailsOpen": false,
+      "detailsAfterDetailedMode": true,
+      "daySummaryOpenAfterDetailedMode": true,
+      "newCardUsesPreference": true,
+      "manualTogglePreserved": true,
+      "prefsSavedForAccount": true,
+      "lastToolShortcutWorks": true,
+      "accountIsolation": true,
+      "overflow": false
+    },
+    {
+      "viewport": "1366x768-desktop",
+      "theme": "dark",
+      "autoDetailsOpen": false,
+      "detailsAfterDetailedMode": true,
+      "daySummaryOpenAfterDetailedMode": true,
+      "newCardUsesPreference": true,
+      "manualTogglePreserved": true,
+      "prefsSavedForAccount": true,
+      "lastToolShortcutWorks": true,
+      "accountIsolation": true,
+      "overflow": false
+    }
+  ]
+}

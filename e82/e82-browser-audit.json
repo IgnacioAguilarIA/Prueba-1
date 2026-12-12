@@ -1,0 +1,203 @@
+{
+  "stage": "E82",
+  "passed": 23,
+  "total": 23,
+  "failures": [],
+  "checks": [
+    {
+      "name": "entire four-card goals disclosure is visually removed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "four goal cards and live summary node remain in DOM for legacy updates",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "legacy goal renderer targets can still update hidden nodes safely",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "goal settings action remains present for dependent views",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "the same goal-card class outside Alimentación is unaffected",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "possible duplicate shows two separately reviewable records",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "each record displays its preparation, unit and quality state",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "review action A keeps the existing editor workflow",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "review action B keeps the existing editor workflow",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "duplicate guidance explicitly prevents automatic merge or deletion",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "second candidate opens the correct existing editor",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "first candidate opens the correct existing editor",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "reviewing duplicate suggestions performs no data writes",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "dark theme duplicate review fits viewport 320px",
+      "passed": true,
+      "detail": {
+        "width": 320,
+        "doc": 320,
+        "dialog": 306,
+        "records": [
+          246,
+          246
+        ]
+      }
+    },
+    {
+      "name": "dark theme duplicate review fits viewport 360px",
+      "passed": true,
+      "detail": {
+        "width": 360,
+        "doc": 360,
+        "dialog": 346,
+        "records": [
+          286,
+          286
+        ]
+      }
+    },
+    {
+      "name": "dark theme duplicate review fits viewport 390px",
+      "passed": true,
+      "detail": {
+        "width": 390,
+        "doc": 390,
+        "dialog": 376,
+        "records": [
+          316,
+          316
+        ]
+      }
+    },
+    {
+      "name": "dark theme duplicate review fits viewport 768px",
+      "passed": true,
+      "detail": {
+        "width": 768,
+        "doc": 768,
+        "dialog": 726,
+        "records": [
+          277.078125,
+          277.078125
+        ]
+      }
+    },
+    {
+      "name": "dark theme duplicate review fits viewport 1366px",
+      "passed": true,
+      "detail": {
+        "width": 1366,
+        "doc": 1366,
+        "dialog": 982,
+        "records": [
+          277.078125,
+          277.078125
+        ]
+      }
+    },
+    {
+      "name": "light theme duplicate review fits viewport 320px",
+      "passed": true,
+      "detail": {
+        "width": 320,
+        "doc": 320,
+        "dialog": 306,
+        "records": [
+          246,
+          246
+        ]
+      }
+    },
+    {
+      "name": "light theme duplicate review fits viewport 360px",
+      "passed": true,
+      "detail": {
+        "width": 360,
+        "doc": 360,
+        "dialog": 346,
+        "records": [
+          286,
+          286
+        ]
+      }
+    },
+    {
+      "name": "light theme duplicate review fits viewport 390px",
+      "passed": true,
+      "detail": {
+        "width": 390,
+        "doc": 390,
+        "dialog": 376,
+        "records": [
+          316,
+          316
+        ]
+      }
+    },
+    {
+      "name": "light theme duplicate review fits viewport 768px",
+      "passed": true,
+      "detail": {
+        "width": 768,
+        "doc": 768,
+        "dialog": 726,
+        "records": [
+          277.078125,
+          277.078125
+        ]
+      }
+    },
+    {
+      "name": "light theme duplicate review fits viewport 1366px",
+      "passed": true,
+      "detail": {
+        "width": 1366,
+        "doc": 1366,
+        "dialog": 982,
+        "records": [
+          277.078125,
+          277.078125
+        ]
+      }
+    }
+  ]
+}

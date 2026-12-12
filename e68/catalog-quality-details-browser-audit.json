@@ -1,0 +1,153 @@
+{
+  "audit": "E68 catalog quality and full meal-card disclosure",
+  "passed": true,
+  "checks": 112,
+  "viewThemeCases": 8,
+  "failures": [],
+  "results": [
+    {
+      "viewport": "320-mobile",
+      "theme": "light",
+      "initialDetailsOpen": false,
+      "firstToggle": {
+        "detailsOpen": true,
+        "previewHidden": false,
+        "bodyText": "Avena 50 g, yogur 150 g y banana 80 gDescripción del desayuno que debe ocultarse junto con el resumenCal: 350Prot: 19 gHora: 08:00"
+      },
+      "secondToggle": {
+        "detailsOpen": false,
+        "previewHidden": true,
+        "previewDisplay": "none"
+      },
+      "dynamicCardSync": true,
+      "customFoodAdvisory": "core required + fiber optional; create persists unknown; edit clears filled fields and keeps/clears fiber marker correctly",
+      "passed": true
+    },
+    {
+      "viewport": "320-mobile",
+      "theme": "dark",
+      "initialDetailsOpen": false,
+      "firstToggle": {
+        "detailsOpen": true,
+        "previewHidden": false,
+        "bodyText": "Avena 50 g, yogur 150 g y banana 80 gDescripción del desayuno que debe ocultarse junto con el resumenCal: 350Prot: 19 gHora: 08:00"
+      },
+      "secondToggle": {
+        "detailsOpen": false,
+        "previewHidden": true,
+        "previewDisplay": "none"
+      },
+      "dynamicCardSync": true,
+      "customFoodAdvisory": "core required + fiber optional; create persists unknown; edit clears filled fields and keeps/clears fiber marker correctly",
+      "passed": true
+    },
+    {
+      "viewport": "390-mobile",
+      "theme": "light",
+      "initialDetailsOpen": false,
+      "firstToggle": {
+        "detailsOpen": true,
+        "previewHidden": false,
+        "bodyText": "Avena 50 g, yogur 150 g y banana 80 gDescripción del desayuno que debe ocultarse junto con el resumenCal: 350Prot: 19 gHora: 08:00"
+      },
+      "secondToggle": {
+        "detailsOpen": false,
+        "previewHidden": true,
+        "previewDisplay": "none"
+      },
+      "dynamicCardSync": true,
+      "customFoodAdvisory": "core required + fiber optional; create persists unknown; edit clears filled fields and keeps/clears fiber marker correctly",
+      "passed": true
+    },
+    {
+      "viewport": "390-mobile",
+      "theme": "dark",
+      "initialDetailsOpen": false,
+      "firstToggle": {
+        "detailsOpen": true,
+        "previewHidden": false,
+        "bodyText": "Avena 50 g, yogur 150 g y banana 80 gDescripción del desayuno que debe ocultarse junto con el resumenCal: 350Prot: 19 gHora: 08:00"
+      },
+      "secondToggle": {
+        "detailsOpen": false,
+        "previewHidden": true,
+        "previewDisplay": "none"
+      },
+      "dynamicCardSync": true,
+      "customFoodAdvisory": "core required + fiber optional; create persists unknown; edit clears filled fields and keeps/clears fiber marker correctly",
+      "passed": true
+    },
+    {
+      "viewport": "768-tablet",
+      "theme": "light",
+      "initialDetailsOpen": false,
+      "firstToggle": {
+        "detailsOpen": true,
+        "previewHidden": false,
+        "bodyText": "Avena 50 g, yogur 150 g y banana 80 gDescripción del desayuno que debe ocultarse junto con el resumenCal: 350Prot: 19 gHora: 08:00"
+      },
+      "secondToggle": {
+        "detailsOpen": false,
+        "previewHidden": true,
+        "previewDisplay": "none"
+      },
+      "dynamicCardSync": true,
+      "customFoodAdvisory": "core required + fiber optional; create persists unknown; edit clears filled fields and keeps/clears fiber marker correctly",
+      "passed": true
+    },
+    {
+      "viewport": "768-tablet",
+      "theme": "dark",
+      "initialDetailsOpen": false,
+      "firstToggle": {
+        "detailsOpen": true,
+        "previewHidden": false,
+        "bodyText": "Avena 50 g, yogur 150 g y banana 80 gDescripción del desayuno que debe ocultarse junto con el resumenCal: 350Prot: 19 gHora: 08:00"
+      },
+      "secondToggle": {
+        "detailsOpen": false,
+        "previewHidden": true,
+        "previewDisplay": "none"
+      },
+      "dynamicCardSync": true,
+      "customFoodAdvisory": "core required + fiber optional; create persists unknown; edit clears filled fields and keeps/clears fiber marker correctly",
+      "passed": true
+    },
+    {
+      "viewport": "1366-desktop",
+      "theme": "light",
+      "initialDetailsOpen": false,
+      "firstToggle": {
+        "detailsOpen": true,
+        "previewHidden": false,
+        "bodyText": "Avena 50 g, yogur 150 g y banana 80 gDescripción del desayuno que debe ocultarse junto con el resumenCal: 350Prot: 19 gHora: 08:00"
+      },
+      "secondToggle": {
+        "detailsOpen": false,
+        "previewHidden": true,
+        "previewDisplay": "none"
+      },
+      "dynamicCardSync": true,
+      "customFoodAdvisory": "core required + fiber optional; create persists unknown; edit clears filled fields and keeps/clears fiber marker correctly",
+      "passed": true
+    },
+    {
+      "viewport": "1366-desktop",
+      "theme": "dark",
+      "initialDetailsOpen": false,
+      "firstToggle": {
+        "detailsOpen": true,
+        "previewHidden": false,
+        "bodyText": "Avena 50 g, yogur 150 g y banana 80 gDescripción del desayuno que debe ocultarse junto con el resumenCal: 350Prot: 19 gHora: 08:00"
+      },
+      "secondToggle": {
+        "detailsOpen": false,
+        "previewHidden": true,
+        "previewDisplay": "none"
+      },
+      "dynamicCardSync": true,
+      "customFoodAdvisory": "core required + fiber optional; create persists unknown; edit clears filled fields and keeps/clears fiber marker correctly",
+      "passed": true
+    }
+  ]
+}

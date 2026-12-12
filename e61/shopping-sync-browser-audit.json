@@ -1,0 +1,92 @@
+{
+  "stage": "E61",
+  "checks": [
+    {
+      "name": "preview precedes RPC or mutation",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "review describes planned changes",
+      "passed": true,
+      "details": "Revisar cambios antes de sincronizar\n\n2 nuevos · 0 reactivados · 2 actualizaciones · 1 pendientes a archivar · 1 cantidades compradas para revisar.\n\nSe agregarán\nEspecias — Cantidad no definida\nBanana — 3 unidad\nSe actualizarán\nAvena: 400 g → 750 g\nLeche: 1 L → 2 L\nSe archivarán pendientes que ya no están en el plan\nPan — 1 unidad (se archivará; no se elimina del historial)\n\nAtención: 1 producto tiene cantidad o unidad no verificable. Se conservará la advertencia; no se inventará una cantidad.\n\n"
+    },
+    {
+      "name": "cancel leaves server untouched",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "stale preview has no RPC write",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "ambiguous response preserves preview and operation key",
+      "passed": true,
+      "details": "{'calls': 1, 'mutations': 4, 'key': 'e61-shopping-sync:mxkkyq1c-sc35dyn4ag-w7y3kwunhna'}"
+    },
+    {
+      "name": "retry reuses the same operation key",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "retry replays result without a second write",
+      "passed": true,
+      "details": "{'calls': 2, 'mutations': 4, 'ledger': 1}"
+    },
+    {
+      "name": "confirmed transaction is not misreported as uncommitted if list refresh fails",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "sync updates generated pending item",
+      "passed": true,
+      "details": "{'id': '101', 'user_id': 'e27-user', 'week_start': '2026-10-19', 'item_key': 'generated:avena||unspecified|g|quantity-known', 'name': 'Avena', 'brand': '', 'quantity': 750, 'quantity_known': True, 'unit': 'g', 'preparation_state': 'unspecified', 'category': 'Almacén', 'checked': False, 'active': True, 'source': 'generated', 'source_meals': ['m1', 'm2'], 'updated_at': 'e61'}"
+    },
+    {
+      "name": "purchased item keeps original quantity by default",
+      "passed": true,
+      "details": "{'id': '102', 'user_id': 'e27-user', 'week_start': '2026-10-19', 'item_key': 'generated:leche|marca|unspecified|l|quantity-known', 'name': 'Leche', 'brand': 'Marca', 'quantity': 1, 'quantity_known': True, 'unit': 'l', 'preparation_state': 'unspecified', 'category': 'Lácteos', 'checked': True, 'active': True, 'source': 'generated', 'source_meals': ['m1'], 'updated_at': 't-leche'}"
+    },
+    {
+      "name": "obsolete generated pending item is archived, not deleted",
+      "passed": true,
+      "details": "{'id': '103', 'user_id': 'e27-user', 'week_start': '2026-10-19', 'item_key': 'generated:pan||unspecified|unit|quantity-known', 'name': 'Pan', 'brand': '', 'quantity': 1, 'quantity_known': True, 'unit': 'unit', 'preparation_state': 'unspecified', 'category': 'Panadería', 'checked': False, 'active': False, 'source': 'generated', 'source_meals': ['old-meal'], 'updated_at': 'e61'}"
+    },
+    {
+      "name": "new product inserted and manual item preserved",
+      "passed": true,
+      "details": "[{'id': 'e61-2', 'user_id': 'e27-user', 'week_start': '2026-10-19', 'item_key': 'generated:banana||unspecified|unit|quantity-known', 'name': 'Banana', 'brand': '', 'quantity': 3, 'quantity_known': True, 'unit': 'unit', 'preparation_state': 'unspecified', 'category': 'Verdulería', 'checked': False, 'source': 'generated', 'source_meals': ['m3'], 'active': True, 'updated_at': 'e61'}, {'id': '104', 'user_id': 'e27-user', 'week_start': '2026-10-19', 'item_key': 'manual:eggs', 'name': 'Huevos', 'brand': '', 'quantity': 6, 'quantity_known': True, 'unit': 'unit', 'preparation_state': 'unspecified', 'category': 'Otros', 'checked': False, 'active': True, 'source': 'manual', 'source_meals': [], 'updated_at': 't-eggs'}]"
+    },
+    {
+      "name": "unknown quantity remains unknown",
+      "passed": true,
+      "details": "{'id': 'e61-3', 'user_id': 'e27-user', 'week_start': '2026-10-19', 'item_key': 'generated:especias||unspecified|g|quantity-unknown', 'name': 'Especias', 'brand': '', 'quantity': 0, 'quantity_known': False, 'unit': 'g', 'preparation_state': 'unspecified', 'category': 'Almacén', 'checked': False, 'source': 'generated', 'source_meals': ['m4'], 'active': True, 'updated_at': 'e61'}"
+    },
+    {
+      "name": "no horizontal overflow at 320px",
+      "passed": true,
+      "details": "{'doc': 320, 'viewport': 320}"
+    },
+    {
+      "name": "no horizontal overflow at 390px",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "no horizontal overflow at 768px",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "no horizontal overflow at 1440px",
+      "passed": true,
+      "details": ""
+    }
+  ],
+  "passed": 17,
+  "failed": 0
+}
